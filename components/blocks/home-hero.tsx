@@ -47,7 +47,7 @@ export function HomeHero() {
           </div>
           <Reveal delay={0.14} className="lg:col-span-4 lg:pb-3">
             <p className="max-w-[32ch] text-[length:var(--fs-lead)] leading-[1.45] text-ink-foreground/85">
-              A film supplier shouldn&apos;t be the reason a build date slips. Samples in days, runs sized to your program.
+              The real question is which supplier will make your film, in your quantity, and still pick up the phone. We will.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <ActionLink href={primaryCta.href} tone="light" size="lg">

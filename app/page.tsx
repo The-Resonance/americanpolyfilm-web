@@ -6,6 +6,7 @@ import { HomeHero } from "@/components/blocks/home-hero";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { IndustryMosaic } from "@/components/blocks/industry-mosaic";
 import { SpecForm } from "@/components/blocks/spec-form";
+import { FitCheck } from "@/components/blocks/fit-check";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { SpecReadout } from "@/components/elements/spec-readout";
@@ -138,7 +139,7 @@ export default function HomePage() {
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div data-fx="wipe" className="relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image data-fx="parallax" src="/media/winder.webp" alt="Film winding onto cores at the end of the line in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
+              <Image data-fx="parallax" src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />
             </div>
           </Reveal>
@@ -160,11 +161,28 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {/* Honest fit, from the copy doc */}
+      <Section bg="#ffffff" className="bg-white">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <p className="label text-muted-foreground">Let&apos;s be honest about fit</p>
+            <h2 data-fx="words" className="display mt-6 max-w-[14ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">We&apos;d rather tell you now than waste your week.</h2>
+            <p className="mt-8 max-w-[34ch] text-pretty leading-[1.6] text-muted-foreground">Either way, you&apos;ll know within a few minutes.</p>
+          </Reveal>
+          <div className="lg:col-span-8">
+            <FitCheck
+              good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
+              notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
+            />
+          </div>
+        </div>
+      </Section>
+
       <Section tone="card" id="spec" bg="#f3f8fc">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <SectionHeading size="lg" title="Start your project. Get a quote and a sample." intro="Half a spec is fine. Most people who reach out have a product and a material that didn't work." />
+              <SectionHeading size="lg" title="Start your project. Get a quote and a sample." intro="Don't have a full spec yet? That's normal. Tell us what the film has to do, what it touches and what it has to survive. We'll recommend a film, a thickness and a hardness, then send samples you can test yourself." />
               <ol className="mt-12 grid gap-8 border-t border-border pt-8">
                 {steps.map((s, i) => (
                   <Reveal as="li" key={s.title} delay={i * 0.06} className="grid grid-cols-[3rem_1fr] gap-4">
