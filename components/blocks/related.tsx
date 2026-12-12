@@ -6,7 +6,7 @@ import { Section } from "./section";
 /** Related questions: the next thing a buyer usually asks, as full row links. */
 export function Related({ keys, title = "Related questions" }: { keys: PageKey[]; title?: string }) {
   return (
-    <Section tone="card" tight>
+    <Section tight>
       <div className="grid gap-10 lg:grid-cols-12">
         <h2 className="label text-muted-foreground lg:col-span-3">{title}</h2>
         <ul className="lg:col-span-9">
