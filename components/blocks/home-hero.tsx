@@ -1,43 +1,43 @@
 import Image from "next/image";
 import { pages, primaryCta } from "@/lib/site";
 import { ActionLink, TextLink } from "@/components/site/action-link";
-import { ApiMark } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
+import { FilmStack } from "@/components/elements/film-stack";
+import { RotatingWord } from "@/components/blocks/rotating-word";
+
+const markets = ["medical devices", "industrial parts", "textile laminates", "outdoor gear", "inflatables", "defense programs"];
 
 /**
- * Home hero. The image is cut on the mark's slant, and a blue field carries the
- * mark across the seam so the brand sits in the composition, not on top of it.
+ * Home hero, from the portal wireframe. The line rotates through the six end
+ * markets. The photo is a 64 px cut panel (R1) and the film stack sits across
+ * its seam, so the material is in the composition, not a caption.
  */
 export function HomeHero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="shell grid gap-12 pb-16 pt-12 lg:min-h-[calc(100dvh-108px)] lg:grid-cols-12 lg:items-stretch lg:gap-0 lg:pb-0 lg:pt-0">
-        <div className="flex flex-col justify-center lg:col-span-6 lg:py-20 lg:pr-10">
+      <div className="shell grid gap-14 pb-20 pt-10 md:pt-16 lg:min-h-[calc(100dvh-80px)] lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-16">
+        <div className="lg:col-span-6">
           <Reveal>
-            <p className="flex items-baseline gap-3 font-mono text-[0.9375rem] leading-snug text-muted-foreground">
-              <span aria-hidden className="label shrink-0 bg-ink px-1.5 py-0.5 text-ink-foreground">
+            <p className="flex items-baseline gap-3 font-mono text-[0.875rem] leading-snug text-muted-foreground">
+              <span aria-hidden className="label cut-8 shrink-0 bg-ink py-0.5 pl-2 pr-1.5 text-ink-foreground">
                 Q
               </span>
-              <span className="max-w-[44ch]">{pages.home.question}</span>
+              <span className="max-w-[42ch]">{pages.home.question}</span>
             </p>
           </Reveal>
           <Reveal delay={0.06}>
-            <h1 className="display display-tight mt-8 text-[length:clamp(2.75rem,0.9rem+5.4vw,5.25rem)]">
-              TPU film,
+            <h1 className="display mt-8 text-[length:clamp(2.5rem,1.2rem+4.2vw,4.5rem)] leading-[1.02]">
+              TPU film for
               <br />
-              <span className="sm:whitespace-nowrap">made to order.</span>
+              <RotatingWord words={markets} />
             </h1>
           </Reveal>
-          <Reveal delay={0.1}>
-            <p className="display mt-6 text-[length:var(--step-3)] text-primary">From your first sample to full production.</p>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="measure mt-8 text-[length:var(--step-1)] leading-[1.5] text-muted-foreground">
-              You&apos;ve got a product, a spec or half of one, and a short list of suppliers. The real question is which one will make your film, in
-              your quantity, and still pick up the phone. We will.
+          <Reveal delay={0.12}>
+            <p className="mt-8 max-w-[34ch] text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">
+              Made to order in the run size you need. Family run in Branford, Connecticut, since 1998.
             </p>
           </Reveal>
-          <Reveal delay={0.22}>
+          <Reveal delay={0.18}>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
               <ActionLink href={primaryCta.href} size="lg">
                 {primaryCta.label}
@@ -47,26 +47,18 @@ export function HomeHero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.08} className="relative min-h-[420px] lg:col-span-6 lg:-mr-[max(0px,calc((100vw-1360px)/2+3rem))]">
-          <div
-            className="absolute inset-0 bg-ink"
-            style={{ clipPath: "polygon(19% 0, 100% 0, 100% 100%, 0 100%)" }}
-          >
+        <Reveal delay={0.1} className="relative lg:col-span-6 lg:-mr-[max(0px,calc((100vw-1360px)/2))]">
+          <div className="cut-64 relative aspect-[4/3] overflow-hidden bg-ink lg:aspect-[4/5] lg:max-h-[calc(100dvh-160px)]">
             <Image
-              src="/media/rolls.webp"
-              alt="Finished rolls of clear TPU film on the plant floor in Branford"
+              src="/media/tower.webp"
+              alt="The blown film tower in Branford, with clear TPU film rising off the die"
               fill
               priority
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[40%_50%]"
             />
-          </div>
-          <div
-            className="on-brand absolute bottom-0 left-0 flex w-[62%] flex-col gap-5 bg-brand p-7 text-brand-foreground sm:w-[48%] md:p-9"
-            style={{ clipPath: "polygon(0 0, 100% 0, calc(100% - 3.2rem) 100%, 0 100%)" }}
-          >
-            <ApiMark className="w-24 md:w-28" />
-            <p className="max-w-[22ch] pr-8 text-[0.9375rem] leading-snug">Extruded in Branford, Connecticut. Family owned since 1998.</p>
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(195deg,transparent_50%,rgba(15,18,44,0.7))]" />
+            <FilmStack className="absolute bottom-6 left-6 w-[42%] max-w-[260px] md:bottom-10 md:left-10" />
           </div>
         </Reveal>
       </div>

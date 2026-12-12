@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { AlertCircle, Paperclip, X } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import { contact } from "@/lib/site";
+import { SpecTicket, type TicketRow } from "@/components/elements/spec-ticket";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "sending" | "sent";
@@ -33,6 +34,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
   const [where, setWhere] = useState<string>("");
   const [sample, setSample] = useState(true);
   const [ref, setRef] = useState("");
+  const [rows, setRows] = useState<TicketRow[]>([]);
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
 
@@ -50,9 +52,24 @@ export function SpecForm({ compact }: { compact?: boolean }) {
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
+    const field = (k: string) => String(data.get(k) ?? "").trim();
+    const withUnit = (v: string, unit: string) => {
+      if (!v) return "Open";
+      const n = Number(v.replace(/,/g, ""));
+      return `${Number.isFinite(n) ? n.toLocaleString("en-US") : v} ${unit}`;
+    };
+    setRows([
+      { label: "Going into", value: field("application") || "Not described yet" },
+      { label: "Thickness", value: withUnit(field("thickness"), "mil") },
+      { label: "Width", value: withUnit(field("width"), "in") },
+      { label: "First order", value: withUnit(field("firstOrder"), "lb") },
+      { label: "Sample", value: sample ? "Yes, please" : "Not this time" },
+    ]);
     setStatus("sending");
     window.setTimeout(() => {
-      setRef(`APi-${Date.now().toString(36).slice(-6).toUpperCase()}`);
+      const d = new Date();
+      const pad = (n: number) => String(n).padStart(2, "0");
+      setRef(`API ${String(d.getFullYear()).slice(-2)} ${pad(d.getMonth() + 1)}${pad(d.getDate())} ${pad(d.getSeconds())}`);
       setStatus("sent");
     }, 900);
   };
@@ -69,10 +86,10 @@ export function SpecForm({ compact }: { compact?: boolean }) {
 
   if (status === "sent") {
     return (
-      <div className="on-ink bg-ink p-8 text-ink-foreground md:p-14" role="status">
-        <p className="label text-brand">Spec received</p>
-        <h3 className="display mt-6 text-[length:var(--step-4)]">Thanks. It&apos;s with the team.</h3>
-        <ul className="mt-8 flex flex-col gap-3 text-[1.0625rem] text-ink-muted">
+      <div className="on-ink bg-ink p-6 text-ink-foreground md:p-12" role="status">
+        <h3 className="display text-[length:var(--step-4)]">Thanks. It&apos;s with the team.</h3>
+        <SpecTicket className="mt-8" reference={ref} rows={rows} />
+        <ul className="mt-10 flex flex-col gap-3 text-[1.0625rem] text-ink-muted">
           <li>A person at American Polyfilm replies within one business day.</li>
           <li>Your quote states the minimum, the price and the ship date.</li>
           {sample ? <li>You asked for a sample. In stock film ships within two business days.</li> : null}
@@ -84,8 +101,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             .
           </li>
         </ul>
-        <p className="num mt-10 font-mono text-[0.9375rem]">Your reference: {ref}</p>
-        <p className="mt-6 border-t border-ink-line pt-6 text-[0.875rem] text-ink-muted">
+        <p className="mt-8 border-t border-ink-line pt-6 text-[0.875rem] text-ink-muted">
           Prototype build. This form isn&apos;t connected yet, so nothing was sent.
         </p>
         <button
@@ -95,7 +111,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             formRef.current?.reset();
             setFile(null);
           }}
-          className="mt-8 font-medium text-ink-foreground underline underline-offset-4"
+          className="mt-8 font-medium text-ink-foreground underline underline-offset-4 transition-colors hover:text-brand"
         >
           Start another spec
         </button>

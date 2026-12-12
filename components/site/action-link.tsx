@@ -8,7 +8,7 @@ const tones: Record<Tone, string> = {
   primary: "bg-primary text-primary-foreground hover:bg-ink",
   ink: "bg-ink text-ink-foreground hover:bg-primary",
   light: "bg-ink-foreground text-ink hover:bg-brand hover:text-brand-foreground",
-  quiet: "bg-transparent text-foreground shadow-[inset_0_0_0_1px_var(--input)] hover:shadow-[inset_0_0_0_1px_var(--foreground)]",
+  quiet: "bg-accent text-foreground hover:bg-film",
 };
 
 /**
