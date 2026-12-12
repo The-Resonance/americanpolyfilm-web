@@ -47,7 +47,7 @@ export function FilmStack() {
   );
 
   return (
-    <section ref={root} aria-labelledby="stack-heading" className="on-ink relative text-white">
+    <section ref={root} aria-labelledby="stack-heading" className="on-ink relative overflow-x-clip bg-ink text-white">
       <div data-pin className="shell grid min-h-[100svh] content-center gap-12 py-24 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-8 lg:gap-y-12">
           <h2 id="stack-heading" className="display lg:col-span-5 lg:row-start-1 lg:self-end text-balance text-[length:var(--fs-h2)] leading-[1.04]">
             The layer nobody sees. <span className="text-white/45">It does the job the fabric can&apos;t.</span>

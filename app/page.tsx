@@ -4,14 +4,13 @@ import { Droplet, FlaskConical, Sun } from "lucide-react";
 import { pages } from "@/lib/site";
 import { HomeHero } from "@/components/blocks/home-hero";
 import { Section, SectionHeading } from "@/components/blocks/section";
-import { IndustryIndex } from "@/components/blocks/industry-index";
+import { IndustryGrid } from "@/components/blocks/industry-grid";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
 import { FilmStack } from "@/components/blocks/film-stack";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { SpecReadout } from "@/components/elements/spec-readout";
-import { ScrollFX } from "@/components/motion/scroll-fx";
 
 const grades = [
   { icon: Sun, name: "Aliphatic", plain: "Stays clear and never yellows", survives: "Sunlight", uses: "Outdoor use and clear applications", swatch: "linear-gradient(135deg, rgba(220,236,246,0.30), rgba(220,236,246,0.08))" },
@@ -36,44 +35,20 @@ const faqs = [
 
 export default function HomePage() {
   return (
-    <ScrollFX>
-      <div className="blueprint">
+    <>
       <HomeHero />
 
-      <Section>
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading size="lg" title="Where our film ends up." intro="Most of it goes into single use medical products. The rest ends up in jackets, inflatables and industrial parts." />
-          <TextLink href={pages.industries.href} className="shrink-0">
-            All industries
-          </TextLink>
-        </div>
-        <div className="mt-14">
-          <IndustryIndex />
-        </div>
-      </Section>
+      <IndustryGrid />
 
       <FilmStack />
 
-      {/* Honest fit, from the copy doc */}
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
-              We&apos;d rather tell you now than waste your week. <span className="text-muted-foreground/70">Either way, you&apos;ll know in a few minutes.</span>
-            </h2>
-          </Reveal>
-          <div className="lg:col-span-8">
-            <FitCheck
-              good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
-              notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
-            />
-          </div>
-        </div>
-      </Section>
-
       {/* The three grades as a selection table (after Formlabs): swatch, grade, what it survives, what it is used for */}
-      <section className="on-ink text-ink-foreground">
-        <div className="shell py-24 md:py-36">
+      <section className="on-ink relative border-t border-white/10 bg-ink text-ink-foreground">
+        {/* The vertical band from the brand slide */}
+        <p aria-hidden className="absolute inset-y-0 right-0 hidden w-12 bg-brand xl:block">
+          <span className="absolute left-1/2 top-10 -translate-x-1/2 font-mono text-[0.8125rem] uppercase tracking-[0.12em] text-white [writing-mode:vertical-rl]">American Polyfilm</span>
+        </p>
+        <div className="shell py-24 md:py-36 xl:pr-[calc(var(--gutter)+3rem)]">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-8">
               <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
@@ -133,21 +108,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Proof: the plant, and the line the team says about quality */}
+      {/* Honest fit, from the copy doc */}
       <Section>
-        <div className="grid items-end gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
-              <div aria-hidden className="photo-tint" />
-              <div aria-hidden className="photo-lift" />
-            </div>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
+              We&apos;d rather tell you now than waste your week. <span className="text-muted-foreground/70">Either way, you&apos;ll know in a few minutes.</span>
+            </h2>
           </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-5">
-            <p className="display text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
+          <div className="lg:col-span-8">
+            <FitCheck
+              good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
+              notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
+            />
+          </div>
+        </div>
+      </Section>
+
+      {/* Proof, as a row of the brand grid: the plant photo and an ice cell */}
+      <section className="grid lg:grid-cols-3">
+        <div className="relative aspect-[4/3] overflow-hidden bg-ink lg:col-span-2 lg:aspect-auto lg:min-h-[36rem]">
+          <Image src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 66vw, 100vw" className="photo-grade object-cover" />
+          <div aria-hidden className="photo-tint" />
+        </div>
+        <div className="flex flex-col justify-between bg-ice p-6 text-ink md:p-10">
+          <p className="display max-w-[14ch] text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
+          <div className="mt-12">
             <SpecReadout
               tone="paper"
-              className="mt-12 border-t border-border pt-8"
+              className="border-t border-ink/15 pt-8"
               items={[
                 { label: "Certified to", value: "ISO 9001:2015" },
                 { label: "ISO certified since", value: "2007" },
@@ -156,9 +145,9 @@ export default function HomePage() {
             <TextLink href={pages.quality.href} className="mt-10">
               How we check every run
             </TextLink>
-          </Reveal>
+          </div>
         </div>
-      </Section>
+      </section>
 
       <Section id="spec">
         <div className="grid gap-14 lg:grid-cols-12">
@@ -207,7 +196,6 @@ export default function HomePage() {
           </dl>
         </div>
       </Section>
-      </div>
-    </ScrollFX>
+    </>
   );
 }

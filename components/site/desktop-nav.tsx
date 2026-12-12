@@ -44,13 +44,13 @@ export function DesktopNav() {
                 onMouseEnter={() => setOpen(group.label)}
                 onClick={() => setOpen(open === group.label ? null : group.label)}
                 className={cn(
-                  "group inline-flex h-10 items-center gap-1.5 px-3 font-mono text-[0.75rem] uppercase tracking-[0.06em] transition-colors duration-150 xl:px-4",
-                  open === group.label || current ? "text-white" : "text-ink-foreground/70 hover:text-white",
+                  "group inline-flex h-10 items-center gap-1.5 px-3 text-[0.9375rem] tracking-[-0.005em] transition-colors duration-150 xl:px-4",
+                  open === group.label || current ? "text-ink" : "text-ink/70 hover:text-ink",
                 )}
               >
                 <span className="relative">
                   {group.label}
-                  {current ? <span aria-hidden className="absolute -bottom-[23px] left-0 right-0 h-px bg-film md:-bottom-[27px]" /> : null}
+                  {current ? <span aria-hidden className="absolute -bottom-[23px] left-0 right-0 h-px bg-brand md:-bottom-[27px]" /> : null}
                 </span>
                 <ChevronDown aria-hidden strokeWidth={1.25} className={cn("size-3 opacity-70 transition-transform duration-200", open === group.label && "rotate-180")} />
               </button>
