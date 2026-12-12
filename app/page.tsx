@@ -9,6 +9,7 @@ import { SpecForm } from "@/components/blocks/spec-form";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { SpecReadout } from "@/components/elements/spec-readout";
+import { ScrollFX } from "@/components/motion/scroll-fx";
 
 const grades = [
   { icon: Sun, mark: "UV", name: "Aliphatic", survives: "Sunlight", line: "UV stable and optically clear. It doesn't yellow or degrade under UV light." },
@@ -55,10 +56,10 @@ const tools = [
 
 export default function HomePage() {
   return (
-    <>
+    <ScrollFX>
       <HomeHero />
 
-      <Section>
+      <Section bg="#ffffff" className="bg-white">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading size="lg" title="Where our film ends up." intro="Most of it goes into single use medical products. The rest ends up in jackets, inflatables and industrial parts." />
           <TextLink href={pages.industries.href} className="shrink-0">
@@ -71,13 +72,13 @@ export default function HomePage() {
       </Section>
 
       {/* The three grades, as a spec table rather than three cards */}
-      <section className="on-ink relative overflow-hidden bg-ink text-ink-foreground">
+      <section data-bg="#020e1d" className="on-ink relative overflow-hidden bg-ink text-ink-foreground">
         <Image src="/media/film-navy.webp" alt="" fill sizes="100vw" className="object-cover opacity-70" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.6),rgba(2,14,29,0.92))]" />
         <div className="shell relative py-24 md:py-36">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <h2 className="display text-[length:var(--fs-h2)] leading-[1.02]">Three grades. Pick by what the product has to survive.</h2>
+              <h2 data-fx="words" className="display text-[length:var(--fs-h2)] leading-[1.02]">Three grades. Pick by what the product has to survive.</h2>
             </Reveal>
             <Reveal delay={0.06} className="lg:col-span-4 lg:col-start-9">
               <p className="leading-[1.6] text-ink-foreground/80">Every grade runs from 70 to 95 Shore A, 1 to 40 mil, clear, frosted or matte.</p>
@@ -88,6 +89,7 @@ export default function HomePage() {
               <Reveal key={g.name} delay={i * 0.05}>
                 <Link
                   href={pages.filmFinder.href}
+                  data-fx="wipe"
                   className="group grid items-center gap-4 border-b border-ink-foreground/25 py-8 transition-colors hover:bg-white/[0.04] md:grid-cols-12 md:gap-8 md:py-10"
                 >
                   <span className="flex items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.04em] text-film md:col-span-2">
@@ -114,10 +116,10 @@ export default function HomePage() {
       </section>
 
       {/* Problems, struck through, answered */}
-      <section className="bg-ice">
+      <section data-bg="#dcecf6" className="bg-ice">
         <div className="shell py-24 md:py-36">
           <Reveal>
-            <h2 className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.02]">A film supplier shouldn&apos;t be the reason a build date slips.</h2>
+            <h2 data-fx="words" className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.02]">A film supplier shouldn&apos;t be the reason a build date slips.</h2>
           </Reveal>
           <ol className="mt-16 grid gap-px bg-ink/15 md:mt-20 md:grid-cols-3">
             {answers.map((a, i) => (
@@ -132,11 +134,11 @@ export default function HomePage() {
       </section>
 
       {/* Proof: the plant, and the line the team says about quality */}
-      <Section>
+      <Section bg="#ffffff" className="bg-white">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image src="/media/winder.webp" alt="Film winding onto cores at the end of the line in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+            <div data-fx="wipe" className="relative aspect-[4/3] overflow-hidden bg-ink">
+              <Image data-fx="parallax" src="/media/winder.webp" alt="Film winding onto cores at the end of the line in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
             </div>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-5">
@@ -157,7 +159,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section tone="card" id="spec">
+      <Section tone="card" id="spec" bg="#f3f8fc">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -181,9 +183,9 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section>
+      <Section tone="ink" bg="#020e1d">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading size="lg" title="Tools to finish your spec." intro="Free, and built from the questions buyers ask us every week." />
+          <SectionHeading size="lg" muted="text-ink-muted" title="Tools to finish your spec." intro="Free, and built from the questions buyers ask us every week." />
           <TextLink href={pages.resources.href} className="shrink-0">
             All resources
           </TextLink>
@@ -192,7 +194,7 @@ export default function HomePage() {
           {tools.map((t, i) => (
             <Reveal key={t.k} delay={i * 0.05}>
               <Link href={pages[t.k].href} className="group on-ink relative flex aspect-[4/5] flex-col justify-between overflow-hidden bg-ink p-8 text-ink-foreground md:aspect-[3/4]">
-                <Image src={t.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04]" />
+                <Image data-fx="parallax" src={t.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.85),rgba(2,14,29,0.15)_55%,rgba(2,14,29,0.6))]" />
                 <h3 className="display relative max-w-[16ch] text-[length:clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-[1.08]">{t.title}</h3>
                 <span className="relative inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.04em]">
@@ -205,7 +207,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section tone="card">
+      <Section tone="card" bg="#f3f8fc">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading title="Questions buyers ask first." />
@@ -239,6 +241,6 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
-    </>
+    </ScrollFX>
   );
 }

@@ -1,89 +1,85 @@
-import Image from "next/image";
 import { pages, primaryCta } from "@/lib/site";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { RotatingWord } from "@/components/blocks/rotating-word";
+import { HeroVideo } from "@/components/blocks/hero-video";
 import { ResistanceMarks, SpecReadout } from "@/components/elements/spec-readout";
 import { Seal } from "@/components/elements/seal";
 
 const markets = ["medical devices.", "industrial parts.", "textile laminates.", "outdoor gear.", "inflatables.", "defense programs."];
 
 /**
- * Home hero, composed from the Figma homepage (Final Design Study, Concept 02):
- * the film render full bleed, the headline in Telegraf, a real plant photo with
- * the two asks under it, and the spec block in Plex Mono along the bottom.
+ * Home hero. One cinematic piece of film motion, full bleed, with the headline
+ * anchored low on the left and the ask low on the right, the way the strongest
+ * industrial sites stage it (Anduril, Machina, Hadrian). The specs sit in a
+ * strip directly under it instead of competing inside it.
  */
 export function HomeHero() {
   return (
-    <section className="on-ink relative overflow-hidden bg-ink text-ink-foreground">
-      <Image src="/media/film-light.webp" alt="" fill priority sizes="100vw" className="object-cover object-[70%_40%]" />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgba(2,14,29,0.92)_0%,rgba(2,14,29,0.7)_38%,rgba(2,14,29,0.05)_75%)]" />
+    <>
+      <section data-bg="#020e1d" className="on-ink relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden bg-ink text-ink-foreground lg:h-[calc(100dvh-72px)] lg:max-h-[1000px]">
+        <HeroVideo src="/media/hero-film.mp4" poster="/media/hero-film-poster.jpg" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.35)_0%,rgba(2,14,29,0)_35%,rgba(2,14,29,0.55)_70%,rgba(2,14,29,0.92)_100%)]" />
 
-      <div className="shell relative grid gap-12 pb-0 pt-16 md:pt-24 lg:grid-cols-12 lg:gap-8 lg:pt-28">
-        <div className="lg:col-span-7">
-          <Reveal>
-            <p className="label flex items-center gap-3 text-ink-foreground/80">
-              <span aria-hidden className="inline-block h-px w-6 bg-film" />
-              Blown TPU film, made to order in Branford, CT
+        <div className="shell relative grid gap-10 pb-14 pt-40 md:pb-20 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <p className="label flex items-center gap-3 text-ink-foreground/80">
+                <span aria-hidden className="inline-block h-px w-6 bg-film" />
+                Made to order in Branford, Connecticut, since 1998
+              </p>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <h1 data-fx="lines" className="display mt-7 text-[length:clamp(2.75rem,1.2rem+5.6vw,6.5rem)] leading-[0.95] text-white">
+                <span className="block overflow-hidden pb-[0.04em]">
+                  <span data-line className="block">TPU film made</span>
+                </span>
+                <span className="block overflow-hidden pb-[0.04em]">
+                  <span data-line className="block">to order for</span>
+                </span>
+                <span className="block overflow-hidden pb-[0.08em]">
+                  <span data-line className="block">
+                    <RotatingWord words={markets} />
+                  </span>
+                </span>
+              </h1>
+            </Reveal>
+          </div>
+          <Reveal delay={0.14} className="lg:col-span-4 lg:pb-3">
+            <p className="max-w-[32ch] text-[length:var(--fs-lead)] leading-[1.45] text-ink-foreground/85">
+              A film supplier shouldn&apos;t be the reason a build date slips. Samples in days, runs sized to your program.
             </p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h1 className="display mt-8 text-[length:var(--fs-h1)] leading-[0.98] text-white">
-              TPU film made
-              <br />
-              to order for
-              <br />
-              <RotatingWord words={markets} />
-            </h1>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mt-8 max-w-[30ch] text-[length:var(--fs-lead)] leading-[1.45] text-ink-foreground/85">
-              A film supplier shouldn&apos;t be the reason a build date slips.
-            </p>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <ActionLink href={primaryCta.href} tone="light" size="lg">
                 {primaryCta.label}
               </ActionLink>
               <TextLink href={pages.checklist.href} className="text-white">
-                Get the spec checklist
+                Spec checklist
               </TextLink>
             </div>
           </Reveal>
         </div>
+      </section>
 
-        <Reveal delay={0.1} className="hidden lg:col-span-4 lg:col-start-9 lg:block lg:self-end">
-          <figure className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden bg-ink">
-              <Image src="/media/tower.webp" alt="Clear TPU film rising off the die in the blown film tower in Branford" fill sizes="30vw" className="object-cover object-[40%_50%]" />
-            </div>
-            <figcaption className="label mt-3 text-ink-foreground/70">The blown film tower, Branford</figcaption>
-          </figure>
-        </Reveal>
-      </div>
-
-      {/* The spec block, sitting on the bottom edge of the hero */}
-      <div className="shell relative mt-16 md:mt-24">
-        <Reveal delay={0.2} className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="hidden lg:col-span-2 lg:block">
-            <Seal className="w-32 text-white/90" />
+      {/* The spec strip: the numbers a buyer screens on, right under the hero */}
+      <section data-bg="#020e1d" className="on-ink border-t border-ink-line bg-ink text-ink-foreground">
+        <div className="shell grid items-center gap-10 py-10 md:py-12 lg:grid-cols-12">
+          <div className="lg:col-span-9">
+            <SpecReadout
+              items={[
+                { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
+                { label: "Width", value: "Up to 100 in", note: "Blown film" },
+                { label: "Hardness", value: "70 to 95 A", note: "Shore A scale" },
+                { label: "Production run", value: "From 1,500 lb", note: "Samples in 2 days" },
+              ]}
+            />
+            <ResistanceMarks withGrade className="mt-8 text-ink-foreground/75" />
           </div>
-          <div className="bg-ink/90 px-6 py-8 sm:px-10 lg:col-span-10 lg:py-10">
-            <div className="flex flex-col gap-8">
-              <SpecReadout
-                items={[
-                  { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
-                  { label: "Width", value: "Up to 100 in", note: "Blown film" },
-                  { label: "Hardness", value: "70 to 95 A", note: "Shore A scale" },
-                  { label: "Production run", value: "From 1,500 lb" },
-                ]}
-              />
-              <ResistanceMarks withGrade className="border-t border-ink-foreground/15 pt-6 text-ink-foreground/85" />
-            </div>
+          <div className="hidden justify-end lg:col-span-3 lg:flex">
+            <Seal className="w-28 text-ink-foreground/80" />
           </div>
-        </Reveal>
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

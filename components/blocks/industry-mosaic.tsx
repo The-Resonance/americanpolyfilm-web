@@ -37,7 +37,8 @@ export function IndustryMosaic() {
               alt={industryImages[k].alt}
               fill
               sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
-              className="object-cover opacity-85 transition-[transform,opacity] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04] group-hover:opacity-60"
+              data-fx="parallax"
+              className="object-cover opacity-85 transition-opacity duration-500 group-hover:opacity-65"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
             <div className="on-ink absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 text-ink-foreground md:p-8">
