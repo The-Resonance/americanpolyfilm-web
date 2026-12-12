@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { contact, nav, pages, primaryCta, type PageKey } from "@/lib/site";
@@ -23,12 +22,12 @@ export function SiteFooter() {
       {/* Lead magnets: one row, always in reach */}
       <div className="border-b border-ink-line">
         <ul className="shell grid sm:grid-cols-2 lg:grid-cols-4">
-          {magnets.map((m) => (
+          {magnets.map((m, i) => (
             <li key={m.k} className="border-ink-line max-sm:border-b sm:max-lg:[&:nth-child(-n+2)]:border-b lg:border-l lg:first:border-l-0">
-              <Link href={pages[m.k].href} className="group flex h-full flex-col justify-between gap-8 py-8 transition-colors hover:bg-white/[0.03] lg:px-8 lg:first:pl-0">
+              <Link href={pages[m.k].href} className={`group flex h-full flex-col justify-between gap-8 py-8 transition-colors hover:bg-white/[0.03] ${i === 0 ? "lg:pr-8" : "lg:px-8"}`}>
                 <span className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-film">{m.label}</span>
-                <span className="flex items-end justify-between gap-6">
-                  <span className="max-w-[22ch] text-[1.1875rem] leading-[1.25] tracking-[-0.015em] text-white">{m.line}</span>
+                <span className="flex items-end justify-between gap-6 lg:items-start">
+                  <span className="max-w-[17ch] text-[1.1875rem] leading-[1.25] tracking-[-0.015em] text-white lg:min-h-[2.5em]">{m.line}</span>
                   <ArrowRight aria-hidden className="size-5 shrink-0 text-ink-foreground/60 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-white" strokeWidth={1.25} />
                 </span>
               </Link>
@@ -56,9 +55,9 @@ export function SiteFooter() {
 
       {/* Hairline grid: address and every page */}
       <div className="shell">
-        <div className="grid grid-cols-2 border-t border-ink-line lg:grid-cols-7">
+        <div className="grid grid-cols-2 border-t border-ink-line lg:grid-cols-[1.35fr_repeat(6,1fr)]">
           <address className="col-span-2 border-b border-ink-line py-8 not-italic lg:col-span-1 lg:py-10 lg:border-b-0 lg:border-r lg:pr-8">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-muted">Branford, CT</p>
+            <p className="font-mono text-[0.6875rem] uppercase leading-normal tracking-[0.06em] text-ink-muted">Branford, CT</p>
             <p className="mt-5 text-[0.9375rem] leading-[1.6]">
               {contact.company}
               <br />
@@ -78,10 +77,10 @@ export function SiteFooter() {
               key={group.label}
               className={`border-b border-ink-line py-8 lg:border-b-0 lg:border-r lg:px-6 lg:py-10 lg:last:border-r-0 ${i % 2 === 0 ? "border-r pr-4 lg:pr-6" : "pl-4 lg:pl-6"}`}
             >
-              <Link href={group.href} className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-muted transition-colors hover:text-white">
+              <Link href={group.href} className="block font-mono text-[0.6875rem] uppercase leading-normal tracking-[0.06em] text-ink-muted transition-colors hover:text-white">
                 {group.label}
               </Link>
-              <ul className="mt-5 flex flex-col gap-2.5 text-[0.875rem] leading-snug">
+              <ul className="mt-5 flex flex-col gap-2.5 text-balance text-[0.875rem] leading-snug">
                 {group.items.map((k) => (
                   <li key={k}>
                     <Link href={pages[k].href} className="text-ink-foreground/80 transition-colors hover:text-white">
@@ -95,29 +94,25 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Film band and the mark on the bottom edge */}
-      <div className="relative mt-4 overflow-hidden">
-        <div aria-hidden className="relative h-40 md:h-56">
-          <Image src="/media/film-light.webp" alt="" fill sizes="100vw" className="object-cover object-[50%_62%] opacity-80" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--ink)_0%,rgba(2,14,29,0.2)_45%,var(--ink)_100%)]" />
-        </div>
-        <div className="shell relative -mt-16 md:-mt-24">
-          <div className="flex flex-col justify-between gap-3 border-t border-ink-line py-5 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-muted sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} American Polyfilm, Inc. ISO 9001:2015</p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <a href={contact.paymentPortal} className="transition-colors hover:text-white">
-                Payment portal
-              </a>
-              <Link href={pages.contact.href} className="transition-colors hover:text-white">
-                Contact
-              </Link>
-              <a href="#main" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
-                Back to top
-                <ArrowUp aria-hidden className="size-3" strokeWidth={1.5} />
-              </a>
-            </div>
+      {/* Legal row, then the full mark closing the page */}
+      <div className="shell">
+        <div className="flex flex-col justify-between gap-3 border-t border-ink-line py-5 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-muted sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} American Polyfilm, Inc. ISO 9001:2015</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a href={contact.paymentPortal} className="transition-colors hover:text-white">
+              Payment portal
+            </a>
+            <Link href={pages.contact.href} className="transition-colors hover:text-white">
+              Contact
+            </Link>
+            <a href="#main" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+              Back to top
+              <ArrowUp aria-hidden className="size-3" strokeWidth={1.5} />
+            </a>
           </div>
-          <ApiMark className="w-full translate-y-[18%] text-white" title="APi, American Polyfilm" />
+        </div>
+        <div className="pb-8 pt-10 md:pb-12 md:pt-16">
+          <ApiMark className="w-full text-ink-line" title="APi, American Polyfilm" />
         </div>
       </div>
     </footer>
