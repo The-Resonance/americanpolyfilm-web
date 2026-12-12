@@ -31,7 +31,7 @@ export function IndustryMosaic() {
     <ul className="grid gap-3 md:auto-rows-[260px] md:grid-cols-12 lg:auto-rows-[300px]">
       {industryKeys.map((k, i) => (
         <Reveal as="li" key={k} delay={i * 0.04} className={cn("relative", layout[i])}>
-          <Link href={pages[k].href} className="group absolute inset-0 block overflow-hidden bg-ink">
+          <Link href={pages[k].href} className="group cut-32 absolute inset-0 block overflow-hidden bg-ink">
             <Image
               src={industryImages[k].src}
               alt={industryImages[k].alt}

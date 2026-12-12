@@ -48,6 +48,13 @@ export const pages = {
   processing: { href: "/processing-and-fabricating", title: "Processing and fabricating", question: "How do I die cut, laminate or seal TPU film?" },
   faq: { href: "/faq", title: "Questions people ask", question: "What do buyers ask before ordering TPU film?" },
   contact: { href: "/contact", title: "Contact", question: "How do I reach American Polyfilm?" },
+  resources: { href: "/resources", title: "Resources", question: "What should I know before I order TPU film?" },
+  filmFinder: { href: "/resources/film-finder", title: "Film finder", question: "Which TPU film fits my product?" },
+  supplierPacket: { href: "/resources/supplier-packet", title: "Supplier packet", question: "What will my quality team ask a new film supplier for?" },
+  tpuVsOther: { href: "/resources/tpu-vs-other-films", title: "TPU vs other films", question: "Should my product use TPU film, or PVC, silicone or polyethylene?" },
+  secondSource: { href: "/resources/second-source-guide", title: "Qualify a second source", question: "How do I qualify a second TPU film supplier without stopping production?" },
+  pilotRun: { href: "/resources/pilot-run-planner", title: "Pilot run planner", question: "How much film does my pilot run need?" },
+  glossary: { href: "/resources/tpu-film-glossary", title: "TPU film glossary", question: "What do mil, Shore A, MVTR and the rest mean?" },
 } satisfies Record<string, PageEntry>;
 
 export type PageKey = keyof typeof pages;
@@ -55,7 +62,7 @@ export type PageKey = keyof typeof pages;
 export const industryKeys = ["medical", "industrial", "textiles", "outdoor", "inflatables", "defense"] as const satisfies readonly PageKey[];
 
 export const industryImages: Record<(typeof industryKeys)[number], { src: string; alt: string }> = {
-  medical: { src: "/media/bubble-frost.webp", alt: "Clear TPU film rising through the frost line of the blown film tower" },
+  medical: { src: "/media/rolls-tall.webp", alt: "Rolls of clear TPU film wrapped and staged on a pallet" },
   industrial: { src: "/media/roller-steel.webp", alt: "Steel roller and bearing on the take off deck" },
   textiles: { src: "/media/winder.webp", alt: "Film winding onto cores at the end of the line" },
   outdoor: { src: "/media/roller-blue.webp", alt: "TPU film running over a blue roller" },
@@ -72,11 +79,11 @@ export type NavGroup = {
 
 export const nav: NavGroup[] = [
   { label: "Industries", href: "/industries", blurb: "Film for products where other materials didn't work.", items: ["medical", "industrial", "textiles", "outdoor", "inflatables", "defense"] },
-  { label: "Films", href: "/films", blurb: "Made to your thickness, width, hardness and color.", items: ["films", "matte", "processing", "checklist"] },
-  { label: "Quality", href: "/quality", blurb: "A supplier you can defend to quality and purchasing.", items: ["quality", "faq"] },
+  { label: "Films", href: "/films", blurb: "Made to your thickness, width, hardness and color.", items: ["films", "matte", "processing"] },
   { label: "Compare", href: "/compare", blurb: "The questions to ask any TPU film supplier.", items: ["compare", "bigVsMto", "argotec"] },
   { label: "Ordering", href: "/pricing", blurb: "Minimums, lead times and what happens after yes.", items: ["pricing", "minimum", "leadTime", "sizeFirst", "firstOrder"] },
-  { label: "Company", href: "/company", blurb: "Family owned, and still answering the phone.", items: ["company", "customers", "contact"] },
+  { label: "Resources", href: "/resources", blurb: "Free tools and guides to finish your spec.", items: ["filmFinder", "supplierPacket", "checklist", "pilotRun", "tpuVsOther", "secondSource", "glossary", "faq"] },
+  { label: "Company", href: "/company", blurb: "Family owned, and still answering the phone.", items: ["company", "quality", "customers", "contact"] },
 ];
 
 export const facts = {

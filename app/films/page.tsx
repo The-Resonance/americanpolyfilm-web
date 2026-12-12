@@ -4,7 +4,8 @@ import { Section, SectionHeading } from "@/components/blocks/section";
 import { DataTable } from "@/components/blocks/data-table";
 import { FactRows } from "@/components/blocks/fact-rows";
 import { LoopVideo } from "@/components/blocks/loop-video";
-import { HardnessScale } from "@/components/blocks/hardness-scale";
+import { DurometerDial } from "@/components/elements/durometer-dial";
+import { WidthRuler } from "@/components/elements/width-ruler";
 import { MilConverter } from "@/components/blocks/mil-converter";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
@@ -99,12 +100,17 @@ export default function FilmsPage() {
             intro="Durometer measures how hard or soft a material is. We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not your supplier, and we'd rather tell you now."
           />
           <div className="lg:col-span-7 lg:col-start-6">
-            <HardnessScale />
+            <DurometerDial />
           </div>
         </div>
       </Section>
 
       <Section>
+        <SectionHeading title="Widths, on one ruler." intro="Blown film runs up to about 100 inches wide on our lines. Narrower than 6 inches, a slitting partner cuts it down for you." />
+        <WidthRuler className="mt-12" />
+      </Section>
+
+      <Section className="pt-0 md:pt-0">
         <div className="grid gap-16 lg:grid-cols-2">
           <Reveal>
             <h2 className="display text-[length:var(--step-3)]">UV protection, two ways.</h2>

@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/reveal";
 
 /** One large sentence, given room. Used sparingly, at most once per page. */

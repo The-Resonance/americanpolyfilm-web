@@ -47,7 +47,7 @@ export function PageIntro({
           ) : null}
           <Reveal>
             <p className={cn("mt-10 flex max-w-[52ch] items-baseline gap-3 font-mono text-[0.9375rem] leading-snug md:mt-16", blue ? "text-brand-foreground/90" : "text-muted-foreground")}>
-              <span aria-hidden className={cn("label shrink-0 px-1.5 py-0.5", blue ? "bg-ink text-ink-foreground" : "bg-ink text-ink-foreground")}>
+              <span aria-hidden className="label cut-8 shrink-0 bg-ink py-0.5 pl-2 pr-1.5 text-ink-foreground">
                 Q
               </span>
               <span>{question}</span>
@@ -69,7 +69,7 @@ export function PageIntro({
         </div>
         {variant === "split" && media ? (
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
+            <div className="cut-64 relative aspect-[4/5] w-full overflow-hidden bg-muted">
               <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </div>
           </Reveal>
@@ -77,7 +77,7 @@ export function PageIntro({
       </div>
       {variant === "plain" && media ? (
         <div className="shell">
-          <div className="relative aspect-[21/9] w-full overflow-hidden bg-muted">
+          <div className="cut-64 relative aspect-[21/9] w-full overflow-hidden bg-muted">
             <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="100vw" className="object-cover" />
           </div>
         </div>

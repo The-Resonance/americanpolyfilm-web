@@ -4,20 +4,23 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 
-// Self hosted: Archivo variable with the width axis (62 to 125) and weight 100 to 900.
-const archivo = localFont({
-  src: [{ path: "./fonts/Archivo-Variable.woff2", weight: "100 900", style: "normal" }],
-  variable: "--font-archivo",
+// Brand type from the APi system: Telegraf for headlines, Heaven for body, Geist for UI and labels.
+// Heaven is a trial cut and needs a license before launch.
+const telegraf = localFont({
+  src: [{ path: "./fonts/Telegraf-Regular.woff2", weight: "400", style: "normal" }],
+  variable: "--font-telegraf",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
-const plexMono = localFont({
-  src: [
-    { path: "./fonts/PlexMono-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/PlexMono-500.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-plex-mono",
+const heaven = localFont({
+  src: [{ path: "./fonts/Heaven-Variable.woff2", weight: "300 700", style: "normal" }],
+  variable: "--font-heaven",
+  display: "swap",
+});
+
+const geist = localFont({
+  src: [{ path: "./fonts/Geist-Variable.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -37,13 +40,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1222",
+  themeColor: "#0f122c",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${archivo.variable} ${plexMono.variable} antialiased`}>
+      <body className={`${telegraf.variable} ${heaven.variable} ${geist.variable} antialiased`}>
         <SiteHeader />
         <main id="main" className="min-h-[60dvh]">
           {children}
