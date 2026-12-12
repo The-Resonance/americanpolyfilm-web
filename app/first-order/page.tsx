@@ -46,7 +46,7 @@ export default function FirstOrderPage() {
         </div>
       </Section>
 
-      <CtaBand title="Start with the quote." action="Send your spec" />
+      <CtaBand title="Start with the quote." />
       <Related keys={["leadTime", "spec", "quality"]} />
     </>
   );

@@ -8,21 +8,25 @@ export function Section({
   className,
   id,
   tight,
+  bg,
 }: {
   children: React.ReactNode;
   tone?: "paper" | "card" | "ink" | "blue";
   className?: string;
   id?: string;
   tight?: boolean;
+  /** Background the page fades to while this section is in view (home scroll effect) */
+  bg?: string;
 }) {
   return (
     <section
       id={id}
+      data-bg={bg}
       className={cn(
-        tight ? "py-16 md:py-20" : "py-20 md:py-28",
+        tight ? "py-16 md:py-24" : "py-24 md:py-36",
         tone === "card" && "bg-card",
-        tone === "ink" && "on-ink grain bg-ink text-ink-foreground",
-        tone === "blue" && "on-brand bg-brand text-brand-foreground",
+        tone === "ink" && "on-ink bg-ink text-ink-foreground",
+        tone === "blue" && "on-brand bg-primary text-primary-foreground",
         className,
       )}
     >

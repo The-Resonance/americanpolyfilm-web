@@ -42,7 +42,7 @@ export function DataTable({
             <tr key={ri} className="group">
               {r.map((cell, ci) =>
                 ci === 0 ? (
-                  <th key={ci} scope="row" className="border-b border-border py-5 pr-6 align-top font-semibold">
+                  <th key={ci} scope="row" className="border-b border-border py-5 pr-6 align-top">
                     {cell}
                   </th>
                 ) : (

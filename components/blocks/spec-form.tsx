@@ -111,7 +111,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             formRef.current?.reset();
             setFile(null);
           }}
-          className="mt-8 font-medium text-ink-foreground underline underline-offset-4 transition-colors hover:text-brand"
+          className="mt-8 font-medium text-ink-foreground underline underline-offset-4 transition-colors hover:text-primary"
         >
           Start another spec
         </button>
@@ -122,7 +122,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="bg-card shadow-[0_1px_2px_rgba(11,18,34,0.04),0_12px_32px_-12px_rgba(11,18,34,0.12)]">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="bg-white shadow-[inset_0_0_0_1px_var(--border)]">
       {hasErrors ? (
         <div ref={summaryRef} tabIndex={-1} className="flex gap-3 border-b border-destructive/30 bg-destructive/5 px-8 py-5 text-destructive md:px-12" role="alert">
           <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />
@@ -226,14 +226,14 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             type="submit"
             disabled={status === "sending"}
             aria-busy={status === "sending"}
-            className="slant-both inline-flex h-14 min-w-[220px] items-center justify-center gap-3 bg-primary pl-8 pr-7 font-medium text-primary-foreground transition-colors duration-200 hover:bg-ink active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-14 min-w-[220px] items-center justify-center gap-3 bg-primary pl-8 pr-7 font-medium text-primary-foreground transition-colors duration-200 hover:bg-ink active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
           >
             {status === "sending" ? (
               <>
                 <Spinner className="size-4" /> Sending
               </>
             ) : (
-              "Send your spec"
+              "Start your project"
             )}
           </button>
           <p className="text-[0.9375rem] text-muted-foreground">A person replies within one business day, not an auto reply.</p>
@@ -248,7 +248,7 @@ function Step({ n, title, hint }: { n: string; title: string; hint?: string }) {
     <div className="flex gap-5">
       <span className="num font-mono text-[0.9375rem] text-primary">{n}</span>
       <div>
-        <p className="text-[length:var(--step-1)] font-semibold leading-snug">{title}</p>
+        <p className="text-[length:var(--step-1)] leading-snug">{title}</p>
         {hint ? <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">{hint}</p> : null}
       </div>
     </div>

@@ -3,41 +3,32 @@ import { cn } from "@/lib/utils";
 export type TicketRow = { label: string; value: string };
 
 /**
- * Element 17, the spec ticket. What the buyer sent, handed back with a
- * reference number and a perforated stub. Hover lifts the stub along the
- * perforation. Cut top left (R1), rules on the gap (R4).
+ * What the buyer sent, handed back as a spec card in the Figma brand style:
+ * Plex Mono labels, a reference number, and short rules between values.
  */
 export function SpecTicket({ reference, rows, className }: { reference: string; rows: TicketRow[]; className?: string }) {
-  const stub = reference.slice(-2);
+  const [first, ...rest] = rows;
   return (
-    <div className={cn("group/ticket grid grid-cols-[1fr_auto] text-ink", className)}>
-      <div className="cut-32 bg-card p-7 shadow-[0_1px_0_rgba(15,18,44,0.04),0_24px_48px_-28px_rgba(1,53,239,0.45)] md:p-9">
-        <div className="flex items-baseline justify-between gap-6">
-          <p className="label text-primary">Spec received</p>
-          <p className="num font-mono text-[0.875rem] text-muted-foreground">{reference}</p>
+    <div className={cn("bg-white p-7 text-ink md:p-9", className)}>
+      <div className="flex items-baseline justify-between gap-6 border-b border-border pb-5 font-mono text-[0.75rem] uppercase tracking-[0.04em]">
+        <span className="text-[#0066dd]">Project received</span>
+        <span className="num text-muted-foreground">{reference}</span>
+      </div>
+      {first ? (
+        <div className="mt-6">
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-muted-foreground">{first.label}</p>
+          <p className="display mt-2 text-[length:var(--step-2)]">{first.value}</p>
         </div>
-        <dl className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          {rows.map((r, i) => (
-            <div key={r.label} className={cn(i === 0 && "sm:col-span-2")}>
-              <dt className="label text-muted-foreground">{r.label}</dt>
-              <dd className={cn("mt-1.5", i === 0 ? "display text-[length:var(--step-2)]" : "num text-[1.0625rem]")}>{r.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-8 text-[0.8125rem] text-muted-foreground">American Polyfilm, Branford, Connecticut</p>
-      </div>
-      <div
-        className="relative flex w-20 flex-col items-center justify-between bg-brand py-7 text-brand-foreground transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover/ticket:-translate-y-2 md:w-24"
-        style={{
-          WebkitMaskImage: "radial-gradient(circle at 0 6px, transparent 2.5px, #000 3px)",
-          WebkitMaskSize: "100% 12px",
-          maskImage: "radial-gradient(circle at 0 6px, transparent 2.5px, #000 3px)",
-          maskSize: "100% 12px",
-        }}
-      >
-        <span className="label text-brand-foreground/80">Ref</span>
-        <span className="display num text-[length:var(--step-5)]">{stub}</span>
-      </div>
+      ) : null}
+      <dl className="mt-7 grid grid-cols-2 gap-6 font-mono sm:grid-cols-4 sm:gap-0">
+        {rest.map((r) => (
+          <div key={r.label} className="sm:border-l-[3px] sm:border-ink sm:px-5 sm:first:border-l-0 sm:first:pl-0">
+            <dt className="text-[0.6875rem] uppercase tracking-[0.04em] text-muted-foreground">{r.label}</dt>
+            <dd className="num mt-1.5 text-[1.0625rem] uppercase">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-8 font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-muted-foreground">American Polyfilm, Branford, CT</p>
     </div>
   );
 }

@@ -78,7 +78,7 @@ export default function TpuVsOtherPage() {
           <div className="grid grid-cols-[14rem_repeat(4,minmax(0,1fr))] gap-px bg-border">
             <div className="bg-background" />
             {materials.map((m) => (
-              <div key={m.name} className={cn("p-6", m.ours ? "on-brand bg-brand text-brand-foreground" : "bg-card")}>
+              <div key={m.name} className={cn("p-6", m.ours ? "on-brand bg-primary text-brand-foreground" : "bg-card")}>
                 <p className="display text-[length:var(--fs-h3)]">{m.name}</p>
               </div>
             ))}
@@ -102,7 +102,7 @@ export default function TpuVsOtherPage() {
         </div>
         <div className="grid gap-3 lg:hidden">
           {materials.map((m, i) => (
-            <Reveal key={m.name} delay={i * 0.04} className={cn("cut-32 p-7", m.ours ? "on-brand bg-brand text-brand-foreground" : "bg-card shadow-[inset_0_0_0_1px_var(--border)]")}>
+            <Reveal key={m.name} delay={i * 0.04} className={cn("p-7", m.ours ? "on-brand bg-primary text-brand-foreground" : "bg-card shadow-[inset_0_0_0_1px_var(--border)]")}>
               <h2 className="display text-[length:var(--fs-h3)]">{m.name}</h2>
               <p className={cn("mt-2 font-medium", m.ours ? "text-brand-foreground" : "")}>{m.best}</p>
               <dl className="mt-6 grid gap-4">
@@ -143,7 +143,7 @@ export default function TpuVsOtherPage() {
         </div>
       </Section>
 
-      <CtaBand title="Not sure TPU fits? Ask before you spec it." body="Tell us what the product does. We'll say so if another film is the better call." action="Send your spec" secondary={{ label: "Try the film finder", href: pages.filmFinder.href }} />
+      <CtaBand title="Not sure TPU fits? Ask before you spec it." body="Tell us what the product does. We'll say so if another film is the better call." secondary={{ label: "Try the film finder", href: pages.filmFinder.href }} />
       <Related keys={["filmFinder", "films", "glossary"]} />
     </>
   );

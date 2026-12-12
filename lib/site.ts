@@ -12,7 +12,7 @@ export const contact = {
 } as const;
 
 /** The one primary action, worded the same everywhere. */
-export const primaryCta = { label: "Send your spec", href: "/send-your-spec" } as const;
+export const primaryCta = { label: "Start your project", href: "/send-your-spec" } as const;
 
 export type PageEntry = {
   href: string;
@@ -62,12 +62,12 @@ export type PageKey = keyof typeof pages;
 export const industryKeys = ["medical", "industrial", "textiles", "outdoor", "inflatables", "defense"] as const satisfies readonly PageKey[];
 
 export const industryImages: Record<(typeof industryKeys)[number], { src: string; alt: string }> = {
-  medical: { src: "/media/rolls-tall.webp", alt: "Rolls of clear TPU film wrapped and staged on a pallet" },
+  medical: { src: "/media/bubble-top.webp", alt: "Looking down into the blown film bubble from the tower platform" },
   industrial: { src: "/media/roller-steel.webp", alt: "Steel roller and bearing on the take off deck" },
   textiles: { src: "/media/winder.webp", alt: "Film winding onto cores at the end of the line" },
   outdoor: { src: "/media/roller-blue.webp", alt: "TPU film running over a blue roller" },
-  inflatables: { src: "/media/bubble-top.webp", alt: "Looking down into the blown film bubble from the tower platform" },
-  defense: { src: "/media/rolls.webp", alt: "Finished rolls of heavy gauge TPU film" },
+  inflatables: { src: "/media/film-ribbon.webp", alt: "Clear film curving like an inflated structure" },
+  defense: { src: "/media/rolls-crop.webp", alt: "Finished rolls of heavy gauge TPU film" },
 };
 
 export type NavGroup = {

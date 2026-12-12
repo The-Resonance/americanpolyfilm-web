@@ -20,7 +20,7 @@ export function ChecklistTool({ items }: { items: ChecklistItem[] }) {
       <div className="sticky top-[72px] z-10 md:top-[108px] -mx-5 border-b border-border bg-background/95 px-5 py-4 backdrop-blur md:mx-0 md:px-0">
         <div className="flex items-center justify-between gap-6">
           <p className="text-[0.9375rem]">
-            <span className="num font-semibold">{count}</span> of {items.length} known
+            <span className="num">{count}</span> of {items.length} known
             <span className="text-muted-foreground"> · blanks are fine on a first request</span>
           </p>
           <button type="button" onClick={() => window.print()} className="text-[0.9375rem] font-medium text-primary underline-offset-4 hover:underline">
@@ -38,7 +38,7 @@ export function ChecklistTool({ items }: { items: ChecklistItem[] }) {
             <li key={it.k} className="grid gap-4 border-b border-border py-8 md:grid-cols-[4rem_1fr_auto] md:gap-8">
               <span className="num font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="text-[length:var(--step-2)] font-semibold tracking-[-0.01em]">{it.k}</h3>
+                <h3 className="text-[length:var(--step-2)] tracking-[-0.01em]">{it.k}</h3>
                 <p className="measure mt-3 leading-[1.65] text-muted-foreground">{it.body}</p>
               </div>
               <button

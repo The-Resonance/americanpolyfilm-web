@@ -145,7 +145,7 @@ export function FilmFinder() {
     : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -10 }, transition: { duration: 0.35, ease: [0.2, 0.7, 0.2, 1] as const } };
 
   return (
-    <div className="cut-64 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] sm:p-10 md:p-14">
+    <div className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] sm:p-10 md:p-14">
       <div className="flex items-center justify-between gap-6">
         <div className="flex gap-1.5" aria-hidden>
           {questions.map((_, i) => (
@@ -170,7 +170,7 @@ export function FilmFinder() {
                   onClick={() => pick(o.id)}
                   aria-pressed={answers[q.id] === o.id}
                   className={cn(
-                    "cut-16 min-h-16 bg-background px-6 py-4 text-left text-[1.0625rem] font-medium shadow-[inset_0_0_0_1px_var(--input)] transition-[box-shadow,background-color,color,transform] duration-200 hover:bg-accent hover:shadow-[inset_0_0_0_1px_var(--brand)] active:scale-[0.99]",
+                    " min-h-16 bg-background px-6 py-4 text-left text-[1.0625rem] font-medium shadow-[inset_0_0_0_1px_var(--input)] transition-[box-shadow,background-color,color,transform] duration-200 hover:bg-accent hover:shadow-[inset_0_0_0_1px_var(--brand)] active:scale-[0.99]",
                     answers[q.id] === o.id && "bg-accent shadow-[inset_0_0_0_1.5px_var(--brand)]",
                   )}
                 >
@@ -204,7 +204,7 @@ export function FilmFinder() {
               ].map((r) => (
                 <div key={r.k} className="bg-card p-6 first:pl-0 sm:first:pl-0">
                   <dt className="text-[0.8125rem] text-muted-foreground">{r.k}</dt>
-                  <dd className={cn("mt-2 leading-[1.5]", r.n && "font-semibold")}>{r.v}</dd>
+                  <dd className={cn("mt-2 leading-[1.5]", r.n && "")}>{r.v}</dd>
                   {r.n ? <dd className="mt-2 text-[0.9375rem] leading-[1.5] text-muted-foreground">{r.n}</dd> : null}
                 </div>
               ))}
@@ -216,7 +216,7 @@ export function FilmFinder() {
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
               <ActionLink href={pages.spec.href} size="lg">
-                Send your spec
+                Start your project
               </ActionLink>
               <button
                 type="button"

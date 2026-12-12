@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { contact, crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section } from "@/components/blocks/section";
@@ -25,19 +25,19 @@ export default function ContactPage() {
         lede="For a quote, send your spec through the form. A person replies within one business day."
       />
 
-      <section className="on-ink grain bg-ink text-ink-foreground">
+      <section className="on-ink bg-ink text-ink-foreground">
         <div className="shell grid lg:grid-cols-12">
           <div className="grid gap-px py-16 sm:grid-cols-2 md:py-20 lg:col-span-7 lg:pr-12">
             <Reveal className="border-t border-ink-line py-8 sm:pr-8">
               <p className="label text-ink-muted">Phone</p>
-              <a href={contact.phoneHref} className="num display mt-4 block text-[length:var(--step-3)] hover:text-brand">
+              <a href={contact.phoneHref} className="num display mt-4 block text-[length:var(--step-3)] hover:text-primary">
                 {contact.phone}
               </a>
               <p className="num mt-2 text-ink-muted">Fax {contact.fax}</p>
             </Reveal>
             <Reveal delay={0.04} className="border-t border-ink-line py-8">
               <p className="label text-ink-muted">Email</p>
-              <a href={contact.emailHref} className="mt-4 block break-words text-[length:var(--step-2)] font-medium hover:text-brand">
+              <a href={contact.emailHref} className="mt-4 block break-words text-[length:var(--step-2)] font-medium hover:text-primary">
                 {contact.email}
               </a>
               <p className="mt-2 text-ink-muted">Drawings and spec sheets welcome</p>
@@ -66,13 +66,13 @@ export default function ContactPage() {
                 <a href={w.href} className="group grid gap-2 py-7 md:grid-cols-[1fr_1fr_auto] md:items-center md:gap-8">
                   <span className="display text-[length:var(--step-3)] group-hover:text-primary">{w.k}</span>
                   <span className="text-muted-foreground">{w.v}</span>
-                  <ArrowUpRight aria-hidden className="hidden size-5 md:block" strokeWidth={1.5} />
+                  <ArrowRight aria-hidden className="hidden size-5 md:block" strokeWidth={1.5} />
                 </a>
               ) : (
                 <Link href={w.href} className="group grid gap-2 py-7 md:grid-cols-[1fr_1fr_auto] md:items-center md:gap-8">
                   <span className="display text-[length:var(--step-3)] group-hover:text-primary">{w.k}</span>
                   <span className="text-muted-foreground">{w.v}</span>
-                  <ArrowUpRight aria-hidden className="hidden size-5 md:block" strokeWidth={1.5} />
+                  <ArrowRight aria-hidden className="hidden size-5 md:block" strokeWidth={1.5} />
                 </Link>
               )}
             </li>

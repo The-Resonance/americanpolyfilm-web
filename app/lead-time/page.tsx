@@ -58,7 +58,7 @@ export default function LeadTimePage() {
         />
       </Section>
 
-      <CtaBand tone="blue" title="Put your needed by date on the form." action="Send your spec" />
+      <CtaBand tone="blue" title="Put your needed by date on the form." />
       <Related keys={["firstOrder", "minimum", "spec"]} />
     </>
   );

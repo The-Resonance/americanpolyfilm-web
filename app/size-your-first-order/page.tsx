@@ -51,7 +51,7 @@ export default function SizeFirstPage() {
         </Reveal>
       </Section>
 
-      <CtaBand title="Send the first order and the yearly estimate." action="Send your spec" />
+      <CtaBand title="Send the first order and the yearly estimate." />
       <Related keys={["minimum", "pricing", "firstOrder"]} />
     </>
   );

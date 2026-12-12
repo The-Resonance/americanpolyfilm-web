@@ -35,11 +35,11 @@ export function PacketForm() {
 
   if (status === "sent") {
     return (
-      <div className="cut-32 on-ink bg-ink p-8 text-ink-foreground md:p-10" role="status">
+      <div className="on-ink bg-ink p-8 text-ink-foreground md:p-10" role="status">
         <h3 className="display text-[length:var(--fs-h2)] leading-[1.08]">The packet is on its way.</h3>
         <p className="mt-5 leading-[1.6] text-ink-muted">A person at American Polyfilm sends it within one business day, addressed to your company.</p>
         <p className="mt-8 border-t border-ink-line pt-6 text-[0.875rem] text-ink-muted">Prototype build. This form isn&apos;t connected yet, so nothing was sent.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-6 font-medium underline underline-offset-4 transition-colors hover:text-brand">
+        <button type="button" onClick={() => setStatus("idle")} className="mt-6 font-medium underline underline-offset-4 transition-colors hover:text-primary">
           Request another
         </button>
       </div>
@@ -59,7 +59,7 @@ export function PacketForm() {
         aria-invalid={errors[name] ? true : undefined}
         aria-describedby={errors[name] ? `${id}-${name}-err` : undefined}
         className={cn(
-          "cut-8 h-12 bg-background px-4 text-[1.0625rem] shadow-[inset_0_0_0_1px_var(--input)] outline-none transition-shadow focus:shadow-[inset_0_0_0_1.5px_var(--brand)]",
+          " h-12 bg-background px-4 text-[1.0625rem] shadow-[inset_0_0_0_1px_var(--input)] outline-none transition-shadow focus:shadow-[inset_0_0_0_1.5px_var(--brand)]",
           errors[name] && "shadow-[inset_0_0_0_1.5px_var(--destructive)]",
         )}
       />
@@ -73,14 +73,14 @@ export function PacketForm() {
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="cut-32 grid gap-6 bg-card p-8 shadow-[inset_0_0_0_1px_var(--border)] md:p-10">
+    <form onSubmit={onSubmit} noValidate className="grid gap-6 bg-card p-8 shadow-[inset_0_0_0_1px_var(--border)] md:p-10">
       {input("name", "Name", "text", "name")}
       {input("email", "Work email", "email", "email")}
       {input("company", "Company", "text", "organization")}
       <button
         type="submit"
         disabled={status === "sending"}
-        className="slant-both mt-2 inline-flex h-14 items-center justify-center gap-3 bg-primary px-8 font-medium text-primary-foreground transition-colors duration-200 hover:bg-ink active:translate-y-px disabled:opacity-70"
+        className="mt-2 inline-flex h-14 items-center justify-center gap-3 bg-primary px-8 font-medium text-primary-foreground transition-colors duration-200 hover:bg-ink active:translate-y-px disabled:opacity-70"
       >
         {status === "sending" ? <Spinner className="size-4" /> : null}
         {status === "sending" ? "Sending" : "Send me the packet"}

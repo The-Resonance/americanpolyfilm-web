@@ -28,7 +28,7 @@ export function PageIntro({
 }) {
   const blue = variant === "blue";
   return (
-    <section className={cn("relative", blue ? "on-brand bg-brand text-brand-foreground" : "")}>
+    <section className={cn("relative", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
       <div className={cn("shell grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14", variant === "split" && media ? "lg:grid-cols-12 lg:items-end" : "")}>
         <div className={cn(variant === "split" && media ? "lg:col-span-7" : "")}>
           {crumbs.length ? (
@@ -46,15 +46,13 @@ export function PageIntro({
             </nav>
           ) : null}
           <Reveal>
-            <p className={cn("mt-10 flex max-w-[52ch] items-baseline gap-3 font-mono text-[0.9375rem] leading-snug md:mt-16", blue ? "text-brand-foreground/90" : "text-muted-foreground")}>
-              <span aria-hidden className="label cut-8 shrink-0 bg-ink py-0.5 pl-2 pr-1.5 text-ink-foreground">
-                Q
-              </span>
+            <p className={cn("label mt-10 flex max-w-[60ch] items-baseline gap-3 md:mt-16", blue ? "text-brand-foreground/85" : "text-muted-foreground")}>
+              <span aria-hidden className={cn("inline-block h-px w-6 shrink-0 translate-y-[-0.3em]", blue ? "bg-brand-foreground/70" : "bg-brand")} />
               <span>{question}</span>
             </p>
           </Reveal>
           <Reveal delay={0.06}>
-            <h1 className="display mt-6 max-w-[18ch] text-[length:var(--step-6)] md:mt-8">{title}</h1>
+            <h1 className="display mt-6 max-w-[16ch] text-[length:var(--fs-h1)] leading-[1] md:mt-8">{title}</h1>
           </Reveal>
           {lede ? (
             <Reveal delay={0.12}>
@@ -69,16 +67,18 @@ export function PageIntro({
         </div>
         {variant === "split" && media ? (
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="cut-64 relative aspect-[4/5] w-full overflow-hidden bg-muted">
-              <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
+              <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="(min-width: 1024px) 40vw, 100vw" className="photo-grade object-cover" />
+              <div aria-hidden className="photo-tint" />
             </div>
           </Reveal>
         ) : null}
       </div>
       {variant === "plain" && media ? (
         <div className="shell">
-          <div className="cut-64 relative aspect-[21/9] w-full overflow-hidden bg-muted">
-            <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="100vw" className="object-cover" />
+          <div className="relative aspect-[21/9] w-full overflow-hidden bg-muted">
+            <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="100vw" className="photo-grade object-cover" />
+              <div aria-hidden className="photo-tint" />
           </div>
         </div>
       ) : null}

@@ -40,7 +40,7 @@ export default function IndustriesPage() {
           <ol className="lg:col-span-4 lg:col-start-9">
             {["What it does", "What it touches", "What it has to survive"].map((t, i) => (
               <li key={t} className="flex items-baseline gap-5 border-t border-ink-line py-4">
-                <span className="num font-mono text-brand">{String(i + 1).padStart(2, "0")}</span>
+                <span className="num font-mono text-primary">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[length:var(--step-1)] font-medium">{t}</span>
               </li>
             ))}

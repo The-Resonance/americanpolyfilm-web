@@ -1,67 +1,85 @@
-import Image from "next/image";
 import { pages, primaryCta } from "@/lib/site";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
-import { FilmStack } from "@/components/elements/film-stack";
 import { RotatingWord } from "@/components/blocks/rotating-word";
+import { HeroVideo } from "@/components/blocks/hero-video";
+import { ResistanceMarks, SpecReadout } from "@/components/elements/spec-readout";
+import { Seal } from "@/components/elements/seal";
 
-const markets = ["medical devices", "industrial parts", "textile laminates", "outdoor gear", "inflatables", "defense programs"];
+const markets = ["medical devices.", "industrial parts.", "textile laminates.", "outdoor gear.", "inflatables.", "defense programs."];
 
 /**
- * Home hero, from the portal wireframe. The line rotates through the six end
- * markets. The photo is a 64 px cut panel (R1) and the film stack sits across
- * its seam, so the material is in the composition, not a caption.
+ * Home hero. One cinematic piece of film motion, full bleed, with the headline
+ * anchored low on the left and the ask low on the right, the way the strongest
+ * industrial sites stage it (Anduril, Machina, Hadrian). The specs sit in a
+ * strip directly under it instead of competing inside it.
  */
 export function HomeHero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="shell grid gap-14 pb-20 pt-10 md:pt-16 lg:min-h-[calc(100dvh-80px)] lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-16">
-        <div className="lg:col-span-6">
-          <Reveal>
-            <p className="flex items-baseline gap-3 font-mono text-[0.875rem] leading-snug text-muted-foreground">
-              <span aria-hidden className="label cut-8 shrink-0 bg-ink py-0.5 pl-2 pr-1.5 text-ink-foreground">
-                Q
-              </span>
-              <span className="max-w-[42ch]">{pages.home.question}</span>
+    <>
+      <section data-bg="#020e1d" className="on-ink relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden bg-ink text-ink-foreground lg:h-[calc(100dvh-72px)] lg:max-h-[1000px]">
+        <HeroVideo src="/media/hero-film.mp4" poster="/media/hero-film-poster.jpg" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.35)_0%,rgba(2,14,29,0)_35%,rgba(2,14,29,0.55)_70%,rgba(2,14,29,0.92)_100%)]" />
+
+        <div className="shell relative grid gap-10 pb-14 pt-40 md:pb-20 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <p className="label flex items-center gap-3 text-ink-foreground/80">
+                <span aria-hidden className="inline-block h-px w-6 bg-film" />
+                Made to order in Branford, Connecticut, since 1998
+              </p>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <h1 data-fx="lines" className="display mt-7 text-[length:clamp(2.75rem,1.2rem+5.6vw,6.5rem)] leading-[0.95] text-white">
+                <span className="block overflow-hidden pb-[0.04em]">
+                  <span data-line className="block">TPU film made</span>
+                </span>
+                <span className="block overflow-hidden pb-[0.04em]">
+                  <span data-line className="block">to order for</span>
+                </span>
+                <span className="block overflow-hidden pb-[0.08em]">
+                  <span data-line className="block">
+                    <RotatingWord words={markets} />
+                  </span>
+                </span>
+              </h1>
+            </Reveal>
+          </div>
+          <Reveal delay={0.14} className="lg:col-span-4 lg:pb-3">
+            <p className="max-w-[32ch] text-[length:var(--fs-lead)] leading-[1.45] text-ink-foreground/85">
+              The real question is which supplier will make your film, in your quantity, and still pick up the phone. We will.
             </p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h1 className="display mt-8 text-[length:clamp(2.5rem,1.2rem+4.2vw,4.5rem)] leading-[1.02]">
-              TPU film for
-              <br />
-              <RotatingWord words={markets} />
-            </h1>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mt-8 max-w-[34ch] text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">
-              Made to order in the run size you need. Family run in Branford, Connecticut, since 1998.
-            </p>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <ActionLink href={primaryCta.href} size="lg">
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <ActionLink href={primaryCta.href} tone="light" size="lg">
                 {primaryCta.label}
               </ActionLink>
-              <TextLink href={pages.checklist.href}>Get the spec checklist</TextLink>
+              <TextLink href={pages.checklist.href} className="text-white">
+                Spec checklist
+              </TextLink>
             </div>
           </Reveal>
         </div>
+      </section>
 
-        <Reveal delay={0.1} className="relative lg:col-span-6 lg:-mr-[max(0px,calc((100vw-1360px)/2))]">
-          <div className="cut-64 relative aspect-[4/3] overflow-hidden bg-ink lg:aspect-[4/5] lg:max-h-[calc(100dvh-160px)]">
-            <Image
-              src="/media/tower.webp"
-              alt="The blown film tower in Branford, with clear TPU film rising off the die"
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[40%_50%]"
+      {/* The spec strip: the numbers a buyer screens on, right under the hero */}
+      <section data-bg="#020e1d" className="on-ink border-t border-ink-line bg-ink text-ink-foreground">
+        <div className="shell grid items-center gap-10 py-10 md:py-12 lg:grid-cols-12">
+          <div className="lg:col-span-9">
+            <SpecReadout
+              items={[
+                { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
+                { label: "Width", value: "Up to 100 in", note: "Blown film" },
+                { label: "Hardness", value: "70 to 95 A", note: "Shore A scale" },
+                { label: "Production run", value: "From 1,500 lb", note: "Samples in 2 days" },
+              ]}
             />
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(195deg,transparent_50%,rgba(15,18,44,0.7))]" />
-            <FilmStack className="absolute bottom-6 left-6 w-[42%] max-w-[260px] md:bottom-10 md:left-10" />
+            <ResistanceMarks withGrade className="mt-8 text-ink-foreground/75" />
           </div>
-        </Reveal>
-      </div>
-    </section>
+          <div className="hidden justify-end lg:col-span-3 lg:flex">
+            <Seal className="w-28 text-ink-foreground/80" />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

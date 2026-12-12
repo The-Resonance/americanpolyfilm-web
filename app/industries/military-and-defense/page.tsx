@@ -17,7 +17,7 @@ export default function DefensePage() {
         question={pages.defense.question}
         title="TPU film for defense programs, made in the U.S."
         lede="Every roll is extruded in our facility in Branford, Connecticut. If your program needs domestic supply and a supplier that answers the phone, that's a good place to start."
-        media={{ src: "/media/rolls.webp", alt: "Finished rolls of heavy gauge TPU film", priority: true }}
+        media={{ src: "/media/rolls-crop.webp", alt: "Finished rolls of heavy gauge TPU film", priority: true }}
       />
 
       <Section tone="ink">

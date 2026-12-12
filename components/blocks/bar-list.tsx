@@ -5,7 +5,7 @@ export function BarList({
   items,
   columns = 1,
   className,
-  markClass = "text-brand",
+  markClass = "text-primary",
 }: {
   items: React.ReactNode[];
   columns?: 1 | 2;

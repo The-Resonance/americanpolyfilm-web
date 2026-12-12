@@ -47,7 +47,7 @@ export default function GlossaryPage() {
       <Section className="pt-0 md:pt-0">
         <nav aria-label="Glossary letters" className="sticky top-[72px] z-10 -mx-[var(--gutter)] mb-10 flex flex-wrap gap-1 bg-background/95 px-[var(--gutter)] py-3 lg:top-[80px]">
           {letters.map((l) => (
-            <a key={l} href={`#letter-${l}`} className="cut-8 num flex size-9 items-center justify-center font-mono text-[0.875rem] text-muted-foreground transition-colors hover:bg-accent hover:text-primary">
+            <a key={l} href={`#letter-${l}`} className="num flex size-9 items-center justify-center font-mono text-[0.875rem] text-muted-foreground transition-colors hover:bg-accent hover:text-primary">
               {l}
             </a>
           ))}

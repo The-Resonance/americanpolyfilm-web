@@ -34,7 +34,7 @@ export default function PilotRunPage() {
         <dl className="mt-12 grid gap-10 md:grid-cols-3">
           {tips.map((t, i) => (
             <Reveal key={t.k} delay={i * 0.05}>
-              <dt className="text-[length:var(--fs-h3)] font-semibold tracking-[-0.01em]">{t.k}</dt>
+              <dt className="text-[length:var(--fs-h3)] tracking-[-0.01em]">{t.k}</dt>
               <dd className="mt-3 leading-[1.6] text-muted-foreground">{t.v}</dd>
             </Reveal>
           ))}

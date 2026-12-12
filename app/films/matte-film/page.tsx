@@ -28,11 +28,11 @@ export default function MattePage() {
         media={{ src: "/media/film-rollers.webp", alt: "Flat film running across rollers on the flat die line", priority: true }}
       />
 
-      <section className="on-ink grain bg-ink text-ink-foreground">
+      <section className="on-ink bg-ink text-ink-foreground">
         <div className="shell grid md:grid-cols-3">
           {diffs.map((d, i) => (
             <Reveal key={d.k} delay={i * 0.05} className="border-t border-ink-line py-12 md:border-l md:border-t-0 md:px-8 md:py-20 md:first:border-l-0 md:first:pl-0">
-              <p className="num font-mono text-brand">{String(i + 1).padStart(2, "0")}</p>
+              <p className="num font-mono text-primary">{String(i + 1).padStart(2, "0")}</p>
               <h2 className="display mt-6 text-[length:var(--step-3)]">{d.k}</h2>
               <p className="mt-4 text-[1.0625rem] leading-[1.6] text-ink-muted">{d.v}</p>
             </Reveal>

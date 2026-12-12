@@ -6,9 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-heaven), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-telegraf), "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-telegraf), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -33,45 +33,47 @@
   --color-ink-muted: var(--ink-muted);
   --color-ink-line: var(--ink-line);
   --color-film: var(--film);
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --color-ice: var(--ice);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --radius: 4px;
-  /* One cool gray family, tuned against the APi blue */
-  --background: #f3f4fa;
-  --foreground: #0f122c;
-  --card: #fdfdff;
-  --card-foreground: #0f122c;
-  --popover: #fdfdff;
-  --popover-foreground: #0f122c;
-  /* Interactive blue: the brand hue, one step deeper so text on it passes AA */
-  --primary: #0135ef;
-  --primary-foreground: #fdfdff;
-  --secondary: #e9edff;
-  --secondary-foreground: #0f122c;
-  --muted: #e4e6f2;
-  --muted-foreground: #565b7e;
-  --accent: #e9edff;
-  --accent-foreground: #0f122c;
-  --destructive: #b42318;
-  --border: #cfd2e8;
-  --input: #b9bddb;
-  --ring: #0135ef;
-  /* Brand blue straight from the Final mark, for large fields and the mark */
-  --brand: #0135ef;
-  --brand-foreground: #fdfdff;
-  --ink: #0f122c;
-  --ink-foreground: #f3f4fa;
-  --ink-muted: #b4bae0;
-  --ink-line: #2c3156;
-  --film: #d5deff;
+  --radius: 0px;
+  /* APi palette, from the Final Design Study (Concept 02) in Figma:
+     deep navy #020E1D, electric blue #0077FF, film blue #63C4F4, ice #DCECF6 */
+  --background: #ffffff;
+  --foreground: #020e1d;
+  --card: #f3f8fc;
+  --card-foreground: #020e1d;
+  --popover: #ffffff;
+  --popover-foreground: #020e1d;
+  /* Electric blue, one step deeper so white text and blue links pass AA */
+  --primary: #0066dd;
+  --primary-foreground: #ffffff;
+  --secondary: #dcecf6;
+  --secondary-foreground: #020e1d;
+  --muted: #eaf1f7;
+  --muted-foreground: #4b5768;
+  --accent: #dcecf6;
+  --accent-foreground: #020e1d;
+  --destructive: #c4321a;
+  --border: #d5dee7;
+  --input: #b8c4d1;
+  --ring: #0077ff;
+  /* Electric blue at full strength, for fields, the mark and large type */
+  --brand: #0077ff;
+  --brand-foreground: #ffffff;
+  --ink: #020e1d;
+  --ink-foreground: #eaf2f8;
+  --ink-muted: #9fb0c3;
+  --ink-line: #1c2b3e;
+  --film: #63c4f4;
+  --ice: #dcecf6;
 
-  /* Type scale, 1.25 ratio, fluid at the top end */
   --step--1: 0.8125rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
@@ -81,18 +83,12 @@
   --step-5: clamp(2.2rem, 1.3rem + 3.2vw, 3.052rem);
   --step-6: clamp(2.6rem, 1.2rem + 4.8vw, 3.815rem);
   --step-7: clamp(3rem, 0.9rem + 7vw, 5.96rem);
-
-  --brand-strong: #0027b8;
-  --fs-h1: clamp(2.25rem, 1.414rem + 3.429vw, 4.125rem);
-  --fs-h2: clamp(1.875rem, 1.457rem + 1.714vw, 3rem);
-  --fs-h3: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
-  --fs-lead: clamp(1.0625rem, 0.993rem + 0.286vw, 1.25rem);
-  --fs-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
-  --periwinkle: #8e9afb;
-  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
-
-  /* The grammar, measured off the mark: R1 the cut (45 degrees, top left only), R2 the lean */
-  --slant: 10.7deg;
+  --fs-h1: clamp(2.5rem, 1.3rem + 4.6vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --fs-lead: clamp(1.0625rem, 0.99rem + 0.3vw, 1.25rem);
+  --fs-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
 }
 
 @layer base {
@@ -105,8 +101,9 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-feature-settings: "ss01";
+    font-synthesis: none;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
   h1,
   h2,
@@ -127,9 +124,15 @@
     outline-offset: 3px;
     border-radius: 1px;
   }
+  /* On navy, links and accents switch to film blue so they read */
   .on-ink {
-    --brand: var(--periwinkle);
-    --brand-foreground: var(--ink);
+    --primary: var(--film);
+    --primary-foreground: var(--ink);
+  }
+  /* On a blue field, links and buttons turn white so they read */
+  .on-brand > * {
+    --primary: #ffffff;
+    --primary-foreground: var(--ink);
   }
   .on-ink :focus-visible,
   .on-brand :focus-visible {
@@ -138,22 +141,21 @@
 }
 
 @layer components {
-  /* Wide display face: Archivo on its expanded width axis echoes the wordmark */
+  /* Display: PP Telegraf Regular, set tight like the Figma brand boards */
   .display {
     font-family: var(--font-telegraf), "Helvetica Neue", Arial, sans-serif;
     font-weight: 400;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     line-height: 1.02;
     text-wrap: balance;
   }
-  .display-tight {
-    line-height: 0.94;
-  }
+  /* Labels and spec data: IBM Plex Mono, uppercase, as on the spec boards */
   .label {
-    font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-plex-mono), ui-monospace, Menlo, monospace;
     font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.09em;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
     text-transform: uppercase;
   }
   .num {
@@ -161,48 +163,32 @@
   }
   .shell {
     width: 100%;
-    max-width: 1360px;
+    max-width: 1440px;
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
-  /* Full bleed halves whose text still lands on the page grid */
   .bleed-l {
-    padding-left: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter)));
+    padding-left: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
     padding-right: var(--gutter);
   }
   .bleed-r {
-    padding-right: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter)));
+    padding-right: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
     padding-left: var(--gutter);
   }
   .measure {
     max-width: 64ch;
   }
 
-  /* R1, the cut: one corner per shape, always top left, at the A's 45 degrees.
-     Four sizes that double: chips, buttons, cards, panels. */
-  .cut-8 { clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px); }
-  .cut-16 { clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px); }
-  .cut-32 { clip-path: polygon(32px 0, 100% 0, 100% 100%, 0 100%, 0 32px); }
-  .cut-64 { clip-path: polygon(clamp(32px, 4vw, 64px) 0, 100% 0, 100% 100%, 0 100%, 0 clamp(32px, 4vw, 64px)); }
-  .slant-both { clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px); transition: clip-path 200ms var(--ease-out-expo); }
-  @media (hover: hover) {
-    .slant-both:hover { clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px); }
+  /* One art direction for the plant photos: desaturated, cooled toward navy */
+  .photo-grade {
+    filter: grayscale(0.9) contrast(1.12) brightness(0.9);
   }
-  .slant-edge-top {
-    clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
-  }
-
-  /* The two I bars of the mark, used as a list marker and rule ornament */
-  .bars {
-    display: inline-flex;
-    gap: 3px;
-    transform: skewX(calc(var(--slant) * -1));
-  }
-  .bars > i {
-    display: block;
-    width: 3px;
-    height: 0.9em;
-    background: currentColor;
+  .photo-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 119, 255, 0.28), rgba(2, 14, 29, 0.45));
+    mix-blend-mode: multiply;
   }
 
   .link-underline {
@@ -215,43 +201,6 @@
   @media (hover: hover) {
     .link-underline:hover {
       background-size: 100% 1px;
-    }
-  }
-
-  /* Faint film grain on ink sections so large dark fields don't read flat */
-  .grain {
-    position: relative;
-    isolation: isolate;
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.06;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* R6, the film: frost and matte read from a fine grain baked into the sheet */
-  .film-frost,
-  .film-matte {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .film-matte {
-    background-blend-mode: multiply;
-  }
-  /* Hover fans the stack out along its own diagonal */
-  @media (hover: hover) {
-    .group\/stack:hover [data-sheet] {
-      transform: translate3d(calc(var(--fan) * -1), var(--fan), 0);
-    }
-  }
-
-  /* Element 02, the letter crop: hover slides the crop along the A's diagonal */
-  @media (hover: hover) {
-    .group\/crop:hover .crop-a {
-      transform: translate3d(-3%, 3%, 0);
     }
   }
 }
