@@ -15,7 +15,7 @@ const lines: Record<(typeof industryKeys)[number], string> = {
 };
 
 /**
- * Industries option B, after Radian: the six industries as a stack of large
+ * Home industries, after Radian (chosen over the brand grid): the six industries as a stack of large
  * titles on the left, the one you point at in full ink and the rest grey, and
  * one photo card on the right that follows along with its line underneath.
  */

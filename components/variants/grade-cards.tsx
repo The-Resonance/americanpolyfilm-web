@@ -9,7 +9,7 @@ const grades = [
 ];
 
 /**
- * Grades option B, after Infinite Machine's product cards: three cells split
+ * Home grades, after Infinite Machine's product cards (chosen over the table): three cells split
  * by hairlines. Name top left, a short mono spec list top right, the film as
  * the picture, and the plain line with the ask along the bottom.
  */
