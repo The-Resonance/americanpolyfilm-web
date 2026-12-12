@@ -12,8 +12,9 @@ const tones: Record<Tone, string> = {
 };
 
 /**
- * The button from the Figma homepage: a square block, the label in Telegraf,
- * and an arrow that slides on hover. No radius, no shadow.
+ * The split button (after Q-Industrial and Seasats): the label block and the
+ * arrow in its own square tile, two pieces of one color with a hairline gap.
+ * On hover the arrow leaves its tile and a new one slides in behind it.
  */
 export function ActionLink({
   href,
@@ -30,20 +31,19 @@ export function ActionLink({
   className?: string;
   external?: boolean;
 }) {
+  const piece = cn("transition-[background-color,color,box-shadow] duration-200 ease-out", tones[tone]);
   const body = (
     <>
-      <span>{children}</span>
-      <ArrowRight
-        aria-hidden
-        className="size-4 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-1"
-        strokeWidth={1.5}
-      />
+      <span className={cn("flex flex-1 items-center", size === "sm" ? "px-4" : size === "md" ? "px-5" : "px-6", piece)}>{children}</span>
+      <span className={cn("relative grid aspect-square h-full shrink-0 place-items-center overflow-hidden", piece)} aria-hidden>
+        <ArrowRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-[300%]" strokeWidth={1.5} />
+        <ArrowRight className="absolute size-4 -translate-x-[300%] transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-0" strokeWidth={1.5} />
+      </span>
     </>
   );
   const cls = cn(
-    "group inline-flex items-center justify-between gap-6 whitespace-nowrap tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-200 ease-out active:translate-y-px",
-    size === "sm" ? "h-10 gap-4 px-4 text-[0.875rem]" : size === "md" ? "h-12 px-5 text-[0.875rem]" : "h-14 px-6 text-base",
-    tones[tone],
+    "group inline-flex items-stretch gap-[2px] whitespace-nowrap tracking-[-0.01em] active:translate-y-px",
+    size === "sm" ? "h-10 text-[0.875rem]" : size === "md" ? "h-12 text-[0.875rem]" : "h-14 text-base",
     className,
   );
   if (external) {

@@ -71,6 +71,7 @@ export function PageIntro({
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
               <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="(min-width: 1024px) 40vw, 100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />
+              <div aria-hidden className="photo-lift" />
             </div>
           </Reveal>
         ) : null}
@@ -80,6 +81,7 @@ export function PageIntro({
           <div className="relative aspect-[21/9] w-full overflow-hidden bg-muted">
             <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />
+              <div aria-hidden className="photo-lift" />
           </div>
         </div>
       ) : null}

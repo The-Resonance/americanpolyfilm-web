@@ -184,15 +184,24 @@
   }
 
   /* One art direction for the plant photos: desaturated, cooled toward navy */
+  /* Duotone for every plant photo (after Varda and Hadrian): the photo goes
+     gray, film blue takes the highlights, navy takes the shadows. */
   .photo-grade {
-    filter: grayscale(0.9) contrast(1.12) brightness(0.9);
+    filter: grayscale(1) contrast(1.08) brightness(0.98);
   }
   .photo-tint {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(0, 119, 255, 0.28), rgba(2, 14, 29, 0.45));
+    background: #cfe2f0;
     mix-blend-mode: multiply;
+  }
+  .photo-lift {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #0c2340;
+    mix-blend-mode: lighten;
   }
 
   .link-underline {

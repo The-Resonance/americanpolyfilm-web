@@ -40,6 +40,7 @@ export function IndustryMosaic() {
               className="photo-grade object-cover"
             />
             <div aria-hidden className="photo-tint transition-opacity duration-500 group-hover:opacity-60" />
+            <div aria-hidden className="photo-lift transition-opacity duration-500 group-hover:opacity-60" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
             <div className="on-ink absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 text-ink-foreground md:p-8">
               <div>

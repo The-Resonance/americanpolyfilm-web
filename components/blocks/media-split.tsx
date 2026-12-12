@@ -22,6 +22,7 @@ export function MediaSplit({
         <div className={cn("relative w-full overflow-hidden bg-muted", ratio)}>
           <Image src={media.src} alt={media.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />
+              <div aria-hidden className="photo-lift" />
         </div>
       </Reveal>
       <Reveal delay={0.08} className={cn("lg:col-span-5", flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8")}>
