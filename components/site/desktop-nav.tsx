@@ -32,7 +32,7 @@ export function DesktopNav() {
 
   return (
     <nav aria-label="Main" className="hidden flex-1 lg:block" onMouseLeave={release} onMouseEnter={hold}>
-      <ul className="flex items-center justify-center gap-1">
+      <ul className="ml-auto flex w-fit items-center gap-1 px-1 transition-colors duration-300 group-data-[over=true]/h:bg-ink/55 group-data-[over=true]/h:backdrop-blur-md">
         {nav.map((group) => {
           const current = group.items.some((k) => pathname?.startsWith(pages[k].href)) || pathname?.startsWith(group.href);
           return (
@@ -45,7 +45,7 @@ export function DesktopNav() {
                 onClick={() => setOpen(open === group.label ? null : group.label)}
                 className={cn(
                   "group inline-flex h-10 items-center gap-1.5 px-3 text-[0.9375rem] tracking-[-0.005em] transition-colors duration-150 xl:px-4",
-                  open === group.label || current ? "text-ink" : "text-ink/70 hover:text-ink",
+                  open === group.label || current ? "text-ink group-data-[over=true]/h:text-white" : "text-ink/70 hover:text-ink group-data-[over=true]/h:text-white/85 group-data-[over=true]/h:hover:text-white",
                 )}
               >
                 <span className="relative">
