@@ -26,11 +26,12 @@ export function HomeHero() {
             <Reveal>
               <p className="label flex items-center gap-3 text-ink-foreground/80">
                 <span aria-hidden className="inline-block h-px w-6 bg-film" />
-                Made to order in Branford, Connecticut, since 1998
+                <span className="sm:hidden">Branford, CT, since 1998</span>
+                <span className="hidden sm:inline">Made to order in Branford, Connecticut, since 1998</span>
               </p>
             </Reveal>
             <Reveal delay={0.06}>
-              <h1 data-fx="lines" className="display mt-7 text-[length:clamp(2.75rem,1.2rem+5.6vw,6.5rem)] leading-[0.95] text-white">
+              <h1 data-fx="lines" className="display mt-7 text-[length:clamp(2.375rem,1.2rem+5.6vw,6.5rem)] leading-[0.95] text-white">
                 <span className="block overflow-hidden pb-[0.04em]">
                   <span data-line className="block">TPU film made</span>
                 </span>

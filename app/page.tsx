@@ -79,7 +79,7 @@ export default function HomePage() {
         <div className="shell relative py-24 md:py-36">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <h2 data-fx="words" className="display text-[length:var(--fs-h2)] leading-[1.02]">Three grades. Pick by what the product has to survive.</h2>
+              <h2 className="display text-[length:var(--fs-h2)] leading-[1.02]">Three grades. Pick by what the product has to survive.</h2>
             </Reveal>
             <Reveal delay={0.06} className="lg:col-span-4 lg:col-start-9">
               <p className="leading-[1.6] text-ink-foreground/80">Every grade runs from 70 to 95 Shore A, 1 to 40 mil, clear, frosted or matte.</p>
@@ -90,7 +90,7 @@ export default function HomePage() {
               <Reveal key={g.name} delay={i * 0.05}>
                 <Link
                   href={pages.filmFinder.href}
-                  data-fx="wipe"
+                 
                   className="group grid items-center gap-4 border-b border-ink-foreground/25 py-8 transition-colors hover:bg-white/[0.04] md:grid-cols-12 md:gap-8 md:py-10"
                 >
                   <span className="flex items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.04em] text-film md:col-span-2">
@@ -120,7 +120,7 @@ export default function HomePage() {
       <section data-bg="#dcecf6" className="bg-ice">
         <div className="shell py-24 md:py-36">
           <Reveal>
-            <h2 data-fx="words" className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.02]">A film supplier shouldn&apos;t be the reason a build date slips.</h2>
+            <h2 className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.02]">A film supplier shouldn&apos;t be the reason a build date slips.</h2>
           </Reveal>
           <ol className="mt-16 grid gap-px bg-ink/15 md:mt-20 md:grid-cols-3">
             {answers.map((a, i) => (
@@ -138,8 +138,8 @@ export default function HomePage() {
       <Section bg="#ffffff" className="bg-white">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <div data-fx="wipe" className="relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image data-fx="parallax" src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
+            <div className="relative aspect-[4/3] overflow-hidden bg-ink">
+              <Image src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />
             </div>
           </Reveal>
@@ -166,7 +166,7 @@ export default function HomePage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <p className="label text-muted-foreground">Let&apos;s be honest about fit</p>
-            <h2 data-fx="words" className="display mt-6 max-w-[14ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">We&apos;d rather tell you now than waste your week.</h2>
+            <h2 className="display mt-6 max-w-[14ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">We&apos;d rather tell you now than waste your week.</h2>
             <p className="mt-8 max-w-[34ch] text-pretty leading-[1.6] text-muted-foreground">Either way, you&apos;ll know within a few minutes.</p>
           </Reveal>
           <div className="lg:col-span-8">
@@ -213,7 +213,7 @@ export default function HomePage() {
           {tools.map((t, i) => (
             <Reveal key={t.k} delay={i * 0.05}>
               <Link href={pages[t.k].href} className="group on-ink relative flex aspect-[4/5] flex-col justify-between overflow-hidden bg-ink p-8 text-ink-foreground md:aspect-[3/4]">
-                <Image data-fx="parallax" src={t.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                <Image src={t.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.85),rgba(2,14,29,0.15)_55%,rgba(2,14,29,0.6))]" />
                 <h3 className="display relative max-w-[16ch] text-[length:clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-[1.08]">{t.title}</h3>
                 <span className="relative inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.04em]">

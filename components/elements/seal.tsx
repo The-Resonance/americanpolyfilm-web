@@ -9,7 +9,7 @@ export function Seal({ className }: { className?: string }) {
   const text = "SINCE 1998 · BRANFORD · CONNECTICUT · ";
   return (
     <div className={cn("relative aspect-square", className)} role="img" aria-label="American Polyfilm, since 1998, Branford, Connecticut">
-      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full motion-safe:animate-[spin_28s_linear_infinite]" aria-hidden>
+      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" aria-hidden>
         <defs>
           <path id="seal-ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
         </defs>

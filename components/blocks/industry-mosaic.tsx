@@ -37,7 +37,7 @@ export function IndustryMosaic() {
               alt={industryImages[k].alt}
               fill
               sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
-              data-fx="parallax"
+             
               className="photo-grade object-cover"
             />
             <div aria-hidden className="photo-tint transition-opacity duration-500 group-hover:opacity-60" />
