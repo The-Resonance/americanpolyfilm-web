@@ -1,23 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Droplet, FlaskConical, Sun } from "lucide-react";
+import { Droplet, FlaskConical, Sun } from "lucide-react";
 import { pages } from "@/lib/site";
 import { HomeHero } from "@/components/blocks/home-hero";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { IndustryIndex } from "@/components/blocks/industry-index";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
-import { PinnedProof } from "@/components/blocks/pinned-proof";
+import { FilmStack } from "@/components/blocks/film-stack";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { SpecReadout } from "@/components/elements/spec-readout";
 import { ScrollFX } from "@/components/motion/scroll-fx";
 
 const grades = [
-  { icon: Sun, mark: "UV", name: "Aliphatic", survives: "Sunlight", line: "UV stable and optically clear. It doesn't yellow or degrade under UV light." },
-  { icon: Droplet, mark: "H₂O", name: "Polyether", survives: "Moisture and cold", line: "Resists hydrolysis and stays flexible at low temperatures. It welds easily." },
-  { icon: FlaskConical, mark: "Chem.", name: "Polyester", survives: "Fuels, solvents, wear", line: "High tear and puncture resistance, and it stands up to fuels and solvents." },
+  { icon: Sun, name: "Aliphatic", plain: "Stays clear and never yellows", survives: "Sunlight", uses: "Outdoor use and clear applications", swatch: "linear-gradient(135deg, rgba(220,236,246,0.30), rgba(220,236,246,0.08))" },
+  { icon: Droplet, name: "Polyether", plain: "Softer, stretchier, holds up to moisture", survives: "Moisture and cold", uses: "Skin contact products, textiles, products that get wet", swatch: "linear-gradient(135deg, rgba(220,236,246,0.62), rgba(159,176,195,0.42))" },
+  { icon: FlaskConical, name: "Polyester", plain: "Tough and economical", survives: "Fuels, solvents, wear", uses: "High volume single use medical, industrial, inflatables that hold helium", swatch: "linear-gradient(135deg, rgba(99,196,244,0.45), rgba(0,119,255,0.28))" },
 ];
+
 
 const steps = [
   { title: "Start your project", body: "What it goes into, then thickness, width and how much, if you know them. Gaps are fine." },
@@ -50,15 +51,15 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <PinnedProof />
+      <FilmStack />
 
       {/* Honest fit, from the copy doc */}
       <Section bg="#ffffff" className="bg-white">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <p className="label text-muted-foreground">Let&apos;s be honest about fit</p>
-            <h2 className="display mt-6 max-w-[14ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">We&apos;d rather tell you now than waste your week.</h2>
-            <p className="mt-8 max-w-[34ch] text-pretty leading-[1.6] text-muted-foreground">Either way, you&apos;ll know within a few minutes.</p>
+            <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
+              We&apos;d rather tell you now than waste your week. <span className="text-muted-foreground/70">Either way, you&apos;ll know in a few minutes.</span>
+            </h2>
           </Reveal>
           <div className="lg:col-span-8">
             <FitCheck
@@ -69,39 +70,57 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* The three grades, as a spec table rather than three cards */}
-      <section data-bg="#020e1d" className="on-ink relative overflow-hidden bg-ink text-ink-foreground">
-        <Image src="/media/film-navy.webp" alt="" fill sizes="100vw" className="object-cover opacity-70" />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.6),rgba(2,14,29,0.92))]" />
-        <div className="shell relative py-24 md:py-36">
+      {/* The three grades as a selection table (after Formlabs): swatch, grade, what it survives, what it is used for */}
+      <section data-bg="#020e1d" className="on-ink bg-ink text-ink-foreground">
+        <div className="shell py-24 md:py-36">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <Reveal className="lg:col-span-7">
-              <h2 className="display text-[length:var(--fs-h2)] leading-[1.02]">Three grades. Pick by what the product has to survive.</h2>
+            <Reveal className="lg:col-span-8">
+              <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
+                Three grades. <span className="text-white/45">Pick by what the product has to survive.</span>
+              </h2>
             </Reveal>
-            <Reveal delay={0.06} className="lg:col-span-4 lg:col-start-9">
-              <p className="leading-[1.6] text-ink-foreground/80">Every grade runs from 70 to 95 Shore A, 1 to 40 mil, clear, frosted or matte.</p>
+            <Reveal delay={0.06} className="lg:col-span-4">
+              <p className="text-pretty leading-[1.6] text-ink-foreground/75">Every grade runs from 70 to 95 Shore A and 1 to 40 mil. Not sure? We send more than one so you can test side by side.</p>
             </Reveal>
           </div>
-          <div className="mt-16 border-t border-ink-foreground/25">
-            {grades.map((g, i) => (
-              <Reveal key={g.name} delay={i * 0.05}>
-                <Link
-                  href={pages.filmFinder.href}
-                 
-                  className="group grid items-center gap-4 border-b border-ink-foreground/25 py-8 transition-colors hover:bg-white/[0.04] md:grid-cols-12 md:gap-8 md:py-10"
-                >
-                  <span className="flex items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.04em] text-film md:col-span-2">
-                    <g.icon aria-hidden className="size-5" strokeWidth={1.25} />
-                    {g.mark}
+
+          <div className="mt-16 border border-white/15" role="table" aria-label="TPU film grades">
+            <div role="row" className="hidden grid-cols-12 gap-8 border-b border-white/15 px-6 py-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/50 md:grid">
+              <span role="columnheader" className="col-span-4">Grade</span>
+              <span role="columnheader" className="col-span-3">Survives</span>
+              <span role="columnheader" className="col-span-4">Often used for</span>
+              <span role="columnheader" className="col-span-1 text-right">Sample</span>
+            </div>
+            {grades.map((g) => (
+              <Link
+                key={g.name}
+                role="row"
+                href={pages.spec.href}
+                className="group grid grid-cols-[3.5rem_1fr] items-center gap-x-5 gap-y-3 border-b border-white/15 px-5 py-6 transition-colors last:border-b-0 hover:bg-white/[0.04] focus-visible:bg-white/[0.06] focus-visible:outline-none md:grid-cols-12 md:gap-8 md:px-6 md:py-7"
+              >
+                <span role="cell" className="row-span-2 flex items-center gap-5 md:col-span-4 md:row-span-1">
+                  <span aria-hidden className="relative block size-14 shrink-0 overflow-hidden shadow-[0_0_0_1px_rgba(220,236,246,0.35)]" style={{ background: g.swatch }}>
+                    <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent_35%,rgba(255,255,255,0.5)_48%,transparent_60%)] opacity-70 transition-transform duration-700 group-hover:translate-x-3" />
                   </span>
-                  <span className="display text-[length:var(--fs-h2)] leading-none md:col-span-3">{g.name}</span>
-                  <span className="font-mono text-[0.875rem] uppercase tracking-[0.04em] text-ink-foreground/70 md:col-span-2">{g.survives}</span>
-                  <span className="max-w-[46ch] leading-[1.55] text-ink-foreground/85 md:col-span-4">{g.line}</span>
-                  <ArrowRight aria-hidden className="hidden size-5 justify-self-end text-film transition-transform duration-300 group-hover:translate-x-1 md:col-span-1 md:block" strokeWidth={1.25} />
-                </Link>
-              </Reveal>
+                  <span className="hidden md:block">
+                    <span className="display block text-[length:var(--step-3)] leading-none">{g.name}</span>
+                    <span className="mt-2 block text-[0.875rem] text-white/60">{g.plain}</span>
+                  </span>
+                </span>
+                <span role="cell" className="md:hidden">
+                  <span className="display block text-[length:var(--step-3)] leading-none">{g.name}</span>
+                  <span className="mt-1 block text-[0.875rem] text-white/60">{g.plain}</span>
+                </span>
+                <span role="cell" className="col-start-2 flex items-center gap-2.5 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-film md:col-span-3 md:col-start-auto">
+                  <g.icon aria-hidden className="size-4" strokeWidth={1.25} />
+                  {g.survives}
+                </span>
+                <span role="cell" className="col-span-2 text-pretty leading-[1.55] text-white/80 md:col-span-4">{g.uses}</span>
+                <span role="cell" className="col-span-2 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/60 transition-colors group-hover:text-white md:col-span-1 md:text-right">Request</span>
+              </Link>
             ))}
           </div>
+
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
             <ActionLink href={pages.filmFinder.href} tone="light">
               Find your grade
@@ -120,11 +139,11 @@ export default function HomePage() {
             <div className="relative aspect-[4/3] overflow-hidden bg-ink">
               <Image src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />
+              <div aria-hidden className="photo-lift" />
             </div>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-5">
-            <p className="label text-muted-foreground">Making TPU film in Branford since 1998</p>
-            <p className="display mt-6 text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
+            <p className="display text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
             <SpecReadout
               tone="paper"
               className="mt-12 border-t border-border pt-8"

@@ -1,11 +1,7 @@
-import { BrandBars } from "@/components/elements/brand-bars";
-import { pages, primaryCta } from "@/lib/site";
+import { pages } from "@/lib/site";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
-import { RotatingWord } from "@/components/blocks/rotating-word";
 import { HeroVideo } from "@/components/blocks/hero-video";
-
-const markets = ["medical devices.", "industrial parts.", "textile laminates.", "outdoor gear.", "inflatables.", "defense programs."];
 
 const specs = [
   { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
@@ -25,36 +21,29 @@ export function HomeHero() {
       <div className="shell pb-16 pt-16 md:pb-24 md:pt-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <Reveal className="lg:col-span-8">
-            <h1 data-fx="lines" className="display text-[length:var(--fs-display)] leading-[0.95] text-white">
+            <h1 data-fx="lines" className="display text-[length:var(--fs-display)] leading-[0.98] text-white">
               <span className="block overflow-hidden pb-[0.04em]">
-                <span data-line className="block">TPU film made</span>
+                <span data-line className="block">TPU film,</span>
               </span>
               <span className="block overflow-hidden pb-[0.04em]">
-                <span data-line className="block">to order for</span>
-              </span>
-              <span className="block overflow-hidden pb-[0.04em]">
-                <span data-line className="block">
-                  <RotatingWord words={markets} />
-                </span>
+                <span data-line className="block">made to order.</span>
               </span>
             </h1>
+            <p className="display mt-4 max-w-[20ch] text-balance text-[length:var(--fs-h2)] leading-[1.05] text-white/45">From your first sample to full production.</p>
           </Reveal>
           <Reveal delay={0.12} className="lg:col-span-4 lg:pb-2">
-            <p className="label flex items-center gap-2.5 text-film">
-              <BrandBars />
-              Branford, CT, since 1998
-            </p>
-            <p className="mt-5 max-w-[34ch] text-[length:var(--fs-lead)] leading-[1.45] text-ink-foreground/85">
+            <p className="max-w-[34ch] text-[length:var(--fs-lead)] leading-[1.45] text-ink-foreground/85">
               The real question is which supplier will make your film, in your quantity, and still pick up the phone. We will.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <ActionLink href={primaryCta.href} tone="light" size="lg">
-                {primaryCta.label}
+              <ActionLink href={pages.spec.href} tone="light" size="lg">
+                Request samples
               </ActionLink>
-              <TextLink href={pages.checklist.href} className="text-white">
-                Spec checklist
+              <TextLink href={pages.spec.href} className="text-white">
+                Production quote
               </TextLink>
             </div>
+            <p className="mt-6 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/55">ISO 9001:2015 · Branford, CT · Since 1998</p>
           </Reveal>
         </div>
 

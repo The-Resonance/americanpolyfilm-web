@@ -40,6 +40,7 @@ export function IndustryIndex() {
             />
           ))}
           <div aria-hidden className="photo-tint" />
+          <div aria-hidden className="photo-lift" />
           <p className="label absolute bottom-5 left-5 flex items-center gap-2.5 text-white/85">
             <BrandBars className="text-film" />
             {pages[active].title}
