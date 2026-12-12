@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Droplet, FlaskConical, Sun } from "lucide-react";
 import { pages } from "@/lib/site";
 import { HomeHero } from "@/components/blocks/home-hero";
 import { Section, SectionHeading } from "@/components/blocks/section";
-import { IndustryGrid } from "@/components/blocks/industry-grid";
 import { OptionTag } from "@/components/variants/option-tag";
 import { HeroSplit } from "@/components/variants/hero-split";
 import { HeroStatement } from "@/components/variants/hero-statement";
@@ -14,15 +12,10 @@ import { StepsPanel } from "@/components/variants/steps-panel";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
 import { FilmStack } from "@/components/blocks/film-stack";
-import { ActionLink, TextLink } from "@/components/site/action-link";
+import { TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { SpecReadout } from "@/components/elements/spec-readout";
 
-const grades = [
-  { icon: Sun, name: "Aliphatic", plain: "Stays clear and never yellows", survives: "Sunlight", uses: "Outdoor use and clear applications", swatch: "linear-gradient(135deg, rgba(220,236,246,0.30), rgba(220,236,246,0.08))" },
-  { icon: Droplet, name: "Polyether", plain: "Softer, stretchier, holds up to moisture", survives: "Moisture and cold", uses: "Skin contact products, textiles, products that get wet", swatch: "linear-gradient(135deg, rgba(220,236,246,0.62), rgba(159,176,195,0.42))" },
-  { icon: FlaskConical, name: "Polyester", plain: "Tough and economical", survives: "Fuels, solvents, wear", uses: "High volume single use medical, industrial, inflatables that hold helium", swatch: "linear-gradient(135deg, rgba(99,196,244,0.45), rgba(0,119,255,0.28))" },
-];
 
 
 const steps = [
@@ -49,81 +42,11 @@ export default function HomePage() {
       <HeroSplit />
       <OptionTag option="C" of="Hero" after="Vast" />
       <HeroStatement />
-      <OptionTag option="A" of="Industries (current)" after="the Melt Strength brand grid" />
 
-      <IndustryGrid />
-      <OptionTag option="B" of="Industries" after="Radian" />
       <IndustryList />
 
       <FilmStack />
 
-      {/* The three grades as a selection table (after Formlabs): swatch, grade, what it survives, what it is used for */}
-      <section className="on-ink relative border-t border-white/10 bg-ink text-ink-foreground">
-        {/* The vertical band from the brand slide */}
-        <p aria-hidden className="absolute inset-y-0 right-0 hidden w-12 bg-brand xl:block">
-          <span className="absolute left-1/2 top-10 -translate-x-1/2 font-mono text-[0.8125rem] uppercase tracking-[0.12em] text-white [writing-mode:vertical-rl]">American Polyfilm</span>
-        </p>
-        <div className="shell py-24 md:py-36 xl:pr-[calc(var(--gutter)+3rem)]">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <Reveal className="lg:col-span-8">
-              <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
-                Three grades. <span className="text-white/45">Pick by what the product has to survive.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.06} className="lg:col-span-4">
-              <p className="text-pretty leading-[1.6] text-ink-foreground/75">Every grade runs from 70 to 95 Shore A and 1 to 40 mil. Not sure? We send more than one so you can test side by side.</p>
-            </Reveal>
-          </div>
-
-          <div className="mt-16 border border-white/15" role="table" aria-label="TPU film grades">
-            <div role="row" className="hidden grid-cols-12 gap-8 border-b border-white/15 px-6 py-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/50 md:grid">
-              <span role="columnheader" className="col-span-4">Grade</span>
-              <span role="columnheader" className="col-span-3">Survives</span>
-              <span role="columnheader" className="col-span-4">Often used for</span>
-              <span role="columnheader" className="col-span-1 text-right">Sample</span>
-            </div>
-            {grades.map((g) => (
-              <Link
-                key={g.name}
-                role="row"
-                href={pages.spec.href}
-                className="group grid grid-cols-[3.5rem_1fr] items-center gap-x-5 gap-y-3 border-b border-white/15 px-5 py-6 transition-colors last:border-b-0 hover:bg-white/[0.04] focus-visible:bg-white/[0.06] focus-visible:outline-none md:grid-cols-12 md:gap-8 md:px-6 md:py-7"
-              >
-                <span role="cell" className="row-span-2 flex items-center gap-5 md:col-span-4 md:row-span-1">
-                  <span aria-hidden className="relative block size-14 shrink-0 overflow-hidden shadow-[0_0_0_1px_rgba(220,236,246,0.35)]" style={{ background: g.swatch }}>
-                    <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent_35%,rgba(255,255,255,0.5)_48%,transparent_60%)] opacity-70 transition-transform duration-700 group-hover:translate-x-3" />
-                  </span>
-                  <span className="hidden md:block">
-                    <span className="display block text-[length:var(--step-3)] leading-none">{g.name}</span>
-                    <span className="mt-2 block text-[0.875rem] text-white/60">{g.plain}</span>
-                  </span>
-                </span>
-                <span role="cell" className="md:hidden">
-                  <span className="display block text-[length:var(--step-3)] leading-none">{g.name}</span>
-                  <span className="mt-1 block text-[0.875rem] text-white/60">{g.plain}</span>
-                </span>
-                <span role="cell" className="col-start-2 flex items-center gap-2.5 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-film md:col-span-3 md:col-start-auto">
-                  <g.icon aria-hidden className="size-4" strokeWidth={1.25} />
-                  {g.survives}
-                </span>
-                <span role="cell" className="col-span-2 text-pretty leading-[1.55] text-white/80 md:col-span-4">{g.uses}</span>
-                <span role="cell" className="col-span-2 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/60 transition-colors group-hover:text-white md:col-span-1 md:text-right">Request</span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <ActionLink href={pages.filmFinder.href} tone="light">
-              Find your grade
-            </ActionLink>
-            <TextLink href={pages.films.href} className="text-white">
-              Compare every film we make
-            </TextLink>
-          </div>
-        </div>
-      </section>
-
-      <OptionTag option="B" of="Three grades" after="Infinite Machine" />
       <GradeCards />
 
       {/* Honest fit, from the copy doc */}
