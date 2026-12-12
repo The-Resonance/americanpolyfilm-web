@@ -22,7 +22,7 @@ export default function IndustriesPage() {
         <IndustryMosaic />
         <Reveal className="mt-16 grid gap-6 border-t border-border pt-10 md:grid-cols-12">
           <p className="label text-muted-foreground md:col-span-3">Where it goes</p>
-          <p className="measure text-[length:var(--step-1)] leading-[1.55] md:col-span-9">
+          <p className="measure text-[length:var(--fs-lead)] leading-[1.55] md:col-span-9">
             Most of our film goes into single use medical products. The rest ends up in jackets, inflatables, industrial parts and university labs, plus a few
             places that surprised even us.
           </p>
@@ -41,7 +41,7 @@ export default function IndustriesPage() {
             {["What it does", "What it touches", "What it has to survive"].map((t, i) => (
               <li key={t} className="flex items-baseline gap-5 border-t border-ink-line py-4">
                 <span className="num font-mono text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[length:var(--step-1)] font-medium">{t}</span>
+                <span className="text-[length:var(--fs-lead)] font-medium">{t}</span>
               </li>
             ))}
           </ol>

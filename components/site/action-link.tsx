@@ -42,7 +42,7 @@ export function ActionLink({
   );
   const cls = cn(
     "group inline-flex items-center justify-between gap-6 whitespace-nowrap tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-200 ease-out active:translate-y-px",
-    size === "sm" ? "h-10 gap-4 px-4 text-[0.875rem]" : size === "md" ? "h-12 px-5 text-[0.9375rem]" : "h-14 px-6 text-base",
+    size === "sm" ? "h-10 gap-4 px-4 text-[0.875rem]" : size === "md" ? "h-12 px-5 text-[0.875rem]" : "h-14 px-6 text-base",
     tones[tone],
     className,
   );
@@ -60,12 +60,11 @@ export function ActionLink({
   );
 }
 
-/** Secondary text link: underlined, with a small arrow. */
+/** Secondary text link: underlined, no icon. Arrows belong to buttons only. */
 export function TextLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   return (
     <Link href={href} className={cn("group inline-flex items-center gap-2 text-primary", className)}>
       <span className="underline decoration-1 underline-offset-[5px] transition-[text-decoration-color] decoration-current/40 group-hover:decoration-current">{children}</span>
-      <ArrowRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.5} />
     </Link>
   );
 }

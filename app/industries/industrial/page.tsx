@@ -33,9 +33,9 @@ export default function IndustrialPage() {
         <ul className="mt-12 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-3">
           {additives.map((a, i) => (
             <Reveal as="li" key={a.code} delay={i * 0.04} className="flex flex-col gap-6 bg-background p-8 md:p-10">
-              <span className="display text-[length:var(--step-5)] text-primary">{a.code}</span>
+              <span className="display text-[length:var(--fs-h2)] text-primary">{a.code}</span>
               <div>
-                <h3 className="text-[length:var(--step-1)]">{a.name}</h3>
+                <h3 className="text-[length:var(--fs-lead)]">{a.name}</h3>
                 <p className="mt-2 leading-[1.6] text-muted-foreground">{a.body}</p>
               </div>
             </Reveal>
@@ -61,7 +61,7 @@ export default function IndustrialPage() {
         <div className="grid gap-10 border-t border-foreground pt-12 lg:grid-cols-12">
           <h2 className="display text-[length:var(--step-4)] lg:col-span-5">What we don&apos;t do.</h2>
           <Reveal className="lg:col-span-6 lg:col-start-7">
-            <p className="text-[length:var(--step-1)] leading-[1.55]">
+            <p className="text-[length:var(--fs-lead)] leading-[1.55]">
               We don&apos;t apply adhesives, add liner sheets or do other post processing. We work on the Shore A hardness scale only.
             </p>
             <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">When it&apos;s not us, we&apos;ll point you to someone who can help.</p>

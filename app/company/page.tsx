@@ -59,7 +59,7 @@ export default function CompanyPage() {
           <p className="label text-ink-muted">Where we are</p>
           <address className="mt-6 not-italic">
             <span className="display block text-[length:var(--step-4)]">15 Baldwin Drive</span>
-            <span className="mt-2 block text-[length:var(--step-1)] text-ink-muted">Branford, Connecticut 06405</span>
+            <span className="mt-2 block text-[length:var(--fs-lead)] text-ink-muted">Branford, Connecticut 06405</span>
           </address>
           <p className="mt-8 max-w-[40ch] leading-[1.6] text-ink-muted">Every roll we sell is extruded here, on our own lines.</p>
         </div>

@@ -1,34 +1,59 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { contact, nav, pages, primaryCta, type PageKey } from "@/lib/site";
 import { ApiMark } from "./logo";
 import { ActionLink } from "./action-link";
+import { BrandBars } from "@/components/elements/brand-bars";
 
 const magnets: { k: PageKey; label: string; line: string }[] = [
-  { k: "filmFinder", label: "Tool", line: "Find your film in five questions" },
-  { k: "supplierPacket", label: "Download", line: "The supplier packet for quality" },
-  { k: "checklist", label: "Checklist", line: "Ten things a TPU film spec needs" },
-  { k: "pilotRun", label: "Calculator", line: "How much film a pilot run needs" },
+  { k: "filmFinder", label: "Tool", line: "Find your film" },
+  { k: "checklist", label: "Checklist", line: "The TPU film spec checklist" },
+  { k: "supplierPacket", label: "Download", line: "Supplier packet for quality" },
+  { k: "pilotRun", label: "Calculator", line: "Pilot run planner" },
 ];
 
 /**
- * Footer, on the industrial grid pattern (footer.design, grid and dark): the
- * lead magnets first, then the ask, a hairline grid of every page, and the
- * film band with the APi mark set on the bottom edge.
+ * Footer as the last frame of the page (after TerraFirma and Digital Metal on
+ * footer.design): the film fills it, one statement up top, the tools in a
+ * quiet row, the APi mark set large over the film, and only top level links.
  */
 export function SiteFooter() {
   return (
-    <footer className="on-ink bg-ink text-ink-foreground">
-      {/* Lead magnets: one row, always in reach */}
-      <div className="border-b border-ink-line">
-        <ul className="shell grid sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="on-ink relative isolate overflow-hidden bg-ink text-ink-foreground">
+      <Image src="/media/film-navy.webp" alt="" aria-hidden fill sizes="100vw" className="-z-10 object-cover object-[30%_50%]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--ink)_0%,rgba(2,14,29,0.2)_38%,rgba(2,14,29,0.05)_62%,var(--ink)_100%)]" />
+
+      {/* Statement */}
+      <div className="shell flex flex-col gap-10 pt-28 md:flex-row md:items-end md:justify-between md:pt-40">
+        <div>
+          <p className="label flex items-center gap-2.5 text-film"><BrandBars />Start your project</p>
+          <p className="display mt-6 text-[length:var(--fs-h1)] leading-[0.98] text-white">
+            The film shows up.
+            <br />
+            The date holds.
+          </p>
+        </div>
+        <div className="flex flex-col gap-5 md:items-end">
+          <ActionLink href={primaryCta.href} tone="light" size="lg">
+            {primaryCta.label}
+          </ActionLink>
+          <a href={contact.phoneHref} className="num font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/70 transition-colors hover:text-white">
+            Or call {contact.phone}
+          </a>
+        </div>
+      </div>
+
+      {/* Tools */}
+      <div className="shell mt-24 md:mt-36">
+        <ul className="grid grid-cols-2 border-t border-white/15 lg:grid-cols-4">
           {magnets.map((m, i) => (
-            <li key={m.k} className="border-ink-line max-sm:border-b sm:max-lg:[&:nth-child(-n+2)]:border-b lg:border-l lg:first:border-l-0">
-              <Link href={pages[m.k].href} className={`group flex h-full flex-col justify-between gap-8 py-8 transition-colors hover:bg-white/[0.03] ${i === 0 ? "lg:pr-8" : "lg:px-8"}`}>
-                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-film">{m.label}</span>
-                <span className="flex items-end justify-between gap-6 lg:items-start">
-                  <span className="max-w-[17ch] text-[1.1875rem] leading-[1.25] tracking-[-0.015em] text-white lg:min-h-[2.5em]">{m.line}</span>
-                  <ArrowRight aria-hidden className="size-5 shrink-0 text-ink-foreground/60 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-white" strokeWidth={1.25} />
+            <li key={m.k} className={`border-white/15 ${i % 2 === 0 ? "border-r" : ""} max-lg:[&:nth-child(-n+2)]:border-b ${i < 3 ? "lg:border-r" : "lg:border-r-0"}`}>
+              <Link href={pages[m.k].href} className={`group flex h-full flex-col gap-3 py-6 ${i % 2 === 0 ? "pr-4" : "pl-4"} ${i === 0 ? "lg:pl-0 lg:pr-6" : "lg:px-6"}`}>
+                <span className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-film">{m.label}</span>
+                <span className="flex items-start justify-between gap-3 text-[0.875rem] leading-snug text-white">
+                  {m.line}
+                  <ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0 text-white/50 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-white" strokeWidth={1.25} />
                 </span>
               </Link>
             </li>
@@ -36,83 +61,42 @@ export function SiteFooter() {
         </ul>
       </div>
 
-      {/* The ask */}
-      <div className="shell grid gap-10 py-20 md:grid-cols-12 md:items-end md:py-28">
-        <p className="display text-[length:clamp(2.25rem,1.3rem+3.4vw,4.5rem)] leading-[1] md:col-span-8">
-          The film shows up.
-          <br />
-          <span className="text-film">The date holds.</span>
-        </p>
-        <div className="flex flex-col gap-6 md:col-span-4 md:items-end">
-          <ActionLink href={primaryCta.href} tone="light" size="lg">
-            {primaryCta.label}
-          </ActionLink>
-          <a href={contact.phoneHref} className="num font-mono text-[0.8125rem] uppercase tracking-[0.04em] text-ink-foreground/75 transition-colors hover:text-white">
-            Or call {contact.phone}
-          </a>
-        </div>
+      {/* The mark, large, over the film */}
+      <div className="shell pt-20 md:pt-28">
+        <ApiMark className="w-full text-white" title="APi, American Polyfilm" />
       </div>
 
-      {/* Hairline grid: address and every page */}
+      {/* Links and legal */}
       <div className="shell">
-        <div className="grid grid-cols-2 border-t border-ink-line lg:grid-cols-[1.35fr_repeat(6,1fr)]">
-          <address className="col-span-2 border-b border-ink-line py-8 not-italic lg:col-span-1 lg:py-10 lg:border-b-0 lg:border-r lg:pr-8">
-            <p className="font-mono text-[0.6875rem] uppercase leading-normal tracking-[0.06em] text-ink-muted">Branford, CT</p>
-            <p className="mt-5 text-[0.9375rem] leading-[1.6]">
-              {contact.company}
-              <br />
-              {contact.street}
-              <br />
-              {contact.city}
-            </p>
-            <p className="num mt-5 flex flex-col gap-1.5 text-[0.9375rem]">
-              <a href={contact.emailHref} className="self-start text-ink-foreground transition-colors hover:text-film">
-                {contact.email}
-              </a>
-              <span className="text-ink-muted">Fax {contact.fax}</span>
-            </p>
+        <div className="mt-10 grid gap-8 border-t border-white/15 py-8 font-mono text-[0.75rem] uppercase tracking-[0.06em] md:mt-14 lg:grid-cols-12 lg:items-start">
+          <address className="not-italic leading-[1.8] text-white/60 lg:col-span-4">
+            {contact.street}, {contact.city}
+            <br />
+            <a href={contact.emailHref} className="normal-case tracking-normal text-white/80 transition-colors hover:text-white">
+              {contact.email}
+            </a>
           </address>
-          {nav.map((group, i) => (
-            <div
-              key={group.label}
-              className={`border-b border-ink-line py-8 lg:border-b-0 lg:border-r lg:px-6 lg:py-10 lg:last:border-r-0 ${i % 2 === 0 ? "border-r pr-4 lg:pr-6" : "pl-4 lg:pl-6"}`}
-            >
-              <Link href={group.href} className="block font-mono text-[0.6875rem] uppercase leading-normal tracking-[0.06em] text-ink-muted transition-colors hover:text-white">
-                {group.label}
-              </Link>
-              <ul className="mt-5 flex flex-col gap-2.5 text-balance text-[0.875rem] leading-snug">
-                {group.items.map((k) => (
-                  <li key={k}>
-                    <Link href={pages[k].href} className="text-ink-foreground/80 transition-colors hover:text-white">
-                      {pages[k].title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Legal row, then the full mark closing the page */}
-      <div className="shell">
-        <div className="flex flex-col justify-between gap-3 border-t border-ink-line py-5 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-muted sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} American Polyfilm, Inc. ISO 9001:2015</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <nav aria-label="Footer" className="lg:col-span-5">
+            <ul className="grid grid-cols-3 gap-x-6 gap-y-3 font-sans text-[0.875rem] normal-case tracking-normal text-white/85">
+              {nav.map((g) => (
+                <li key={g.label}>
+                  <Link href={g.href} className="transition-colors hover:text-white">
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex flex-col gap-3 text-white/60 lg:col-span-3 lg:items-end lg:text-right">
             <a href={contact.paymentPortal} className="transition-colors hover:text-white">
               Payment portal
             </a>
-            <Link href={pages.contact.href} className="transition-colors hover:text-white">
-              Contact
-            </Link>
             <a href="#main" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
               Back to top
               <ArrowUp aria-hidden className="size-3" strokeWidth={1.5} />
             </a>
+            <p>© {new Date().getFullYear()} American Polyfilm, Inc.</p>
           </div>
-        </div>
-        <div className="pb-8 pt-10 md:pb-12 md:pt-16">
-          <ApiMark className="w-full text-ink-line" title="APi, American Polyfilm" />
         </div>
       </div>
     </footer>

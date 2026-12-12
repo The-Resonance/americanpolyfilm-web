@@ -25,13 +25,13 @@ export default function InflatablesPage() {
       <section className="grid md:grid-cols-2">
         <Reveal className="on-brand bg-primary bleed-l py-20 text-brand-foreground md:py-28">
           <p className="label text-brand-foreground/85">If it holds</p>
-          <p className="display mt-6 text-[length:var(--step-7)]">Helium</p>
-          <p className="mt-8 max-w-sm text-[length:var(--step-1)] leading-[1.45]">Polyester TPU usually holds it better.</p>
+          <p className="display mt-6 text-[length:var(--fs-h1)]">Helium</p>
+          <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45]">Polyester TPU usually holds it better.</p>
         </Reveal>
         <Reveal delay={0.06} className="on-ink bg-ink bleed-r py-20 text-ink-foreground md:py-28">
           <p className="label text-ink-muted">If it holds</p>
-          <p className="display mt-6 text-[length:var(--step-7)]">Air</p>
-          <p className="mt-8 max-w-sm text-[length:var(--step-1)] leading-[1.45] text-ink-foreground/90">
+          <p className="display mt-6 text-[length:var(--fs-h1)]">Air</p>
+          <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45] text-ink-foreground/90">
             Polyether TPU is often the better fit, especially where flexibility matters.
           </p>
         </Reveal>

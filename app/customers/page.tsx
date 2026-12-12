@@ -59,7 +59,7 @@ export default function CustomersPage() {
               </div>
               <div className="lg:col-span-3 lg:col-start-10 lg:text-right">
                 <p className="num display text-[length:var(--step-3)] text-primary">{s.stat.v}</p>
-                <p className="mt-2 text-[0.9375rem] text-muted-foreground">{s.stat.k}</p>
+                <p className="mt-2 text-[0.875rem] text-muted-foreground">{s.stat.k}</p>
               </div>
             </Reveal>
           ))}

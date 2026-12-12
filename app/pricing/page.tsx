@@ -35,8 +35,8 @@ export default function PricingPage() {
           {drivers.map((d, i) => (
             <Reveal key={d.k} delay={(i % 2) * 0.05} className="border-b border-border py-8 md:odd:pr-12 md:even:border-l md:even:pl-12">
               <dt className="flex items-baseline gap-4">
-                <span className="num font-mono text-[0.9375rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[length:var(--step-2)] tracking-[-0.01em]">{d.k}</span>
+                <span className="num font-mono text-[0.875rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[length:var(--fs-h3)] tracking-[-0.01em]">{d.k}</span>
               </dt>
               <dd className="mt-3 pl-10 leading-[1.65] text-muted-foreground">{d.v}</dd>
             </Reveal>
@@ -48,7 +48,7 @@ export default function PricingPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <p className="label text-ink-muted lg:col-span-3">Before the full quote</p>
           <div className="lg:col-span-8">
-            <h2 className="display text-[length:var(--step-5)]">Ask for a budgetary figure.</h2>
+            <h2 className="display text-[length:var(--fs-h2)]">Ask for a budgetary figure.</h2>
             <p className="mt-6 max-w-[58ch] text-[1.0625rem] leading-[1.65] text-ink-muted">
               Send the grade, a rough gauge and width, and a yearly volume, and say it&apos;s for a budget. Treat it as a planning number. The quote states the
               price, the minimum and the ship date for your exact spec, and that&apos;s the number to order against.

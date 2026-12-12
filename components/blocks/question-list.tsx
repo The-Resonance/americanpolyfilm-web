@@ -8,7 +8,7 @@ export function QuestionList({ items, defaultOpen = 0 }: { items: QA[]; defaultO
     <div className="border-b border-border">
       {items.map((item, i) => (
         <details key={item.q} className="group border-t border-border" open={i === defaultOpen}>
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-[length:var(--step-1)] font-medium leading-snug transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-[length:var(--fs-lead)] font-medium leading-snug transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
             <span>{item.q}</span>
             <Plus aria-hidden className="mt-1 size-5 shrink-0 transition-transform duration-200 group-open:rotate-45" strokeWidth={1.5} />
           </summary>

@@ -85,7 +85,7 @@ function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
       <div className="col-span-3 flex flex-col justify-between border-r border-ink-line pr-10">
         <div>
           <p className="label text-film">{group.label}</p>
-          <p className="display mt-4 text-[length:var(--step-2)] leading-[1.15] text-white">{group.blurb}</p>
+          <p className="display mt-4 text-[length:var(--fs-h3)] leading-[1.15] text-white">{group.blurb}</p>
         </div>
         <Link href={group.href} className="mt-8 inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.04em] text-film">
           <span className="link-underline">See all of {group.label.toLowerCase()}</span>

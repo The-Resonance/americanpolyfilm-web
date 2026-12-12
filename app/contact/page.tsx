@@ -37,14 +37,14 @@ export default function ContactPage() {
             </Reveal>
             <Reveal delay={0.04} className="border-t border-ink-line py-8">
               <p className="label text-ink-muted">Email</p>
-              <a href={contact.emailHref} className="mt-4 block break-words text-[length:var(--step-2)] font-medium hover:text-primary">
+              <a href={contact.emailHref} className="mt-4 block break-words text-[length:var(--fs-h3)] font-medium hover:text-primary">
                 {contact.email}
               </a>
               <p className="mt-2 text-ink-muted">Drawings and spec sheets welcome</p>
             </Reveal>
             <Reveal delay={0.08} className="border-t border-ink-line py-8 sm:col-span-2">
               <p className="label text-ink-muted">Address</p>
-              <address className="mt-4 not-italic text-[length:var(--step-2)] leading-snug">
+              <address className="mt-4 not-italic text-[length:var(--fs-h3)] leading-snug">
                 {contact.company}
                 <br />
                 {contact.street}, {contact.city}

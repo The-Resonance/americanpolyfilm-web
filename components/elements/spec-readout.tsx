@@ -14,8 +14,8 @@ export function SpecReadout({ items, className, tone = "ink" }: { items: Readout
     <dl className={cn("grid grid-cols-2 gap-x-6 gap-y-8 font-mono sm:grid-cols-3 lg:flex lg:flex-nowrap lg:gap-0", className)}>
       {items.map((it) => (
         <div key={it.label} className={cn("lg:border-l-[3px] lg:px-7 lg:first:border-l-0 lg:first:pl-0", ink ? "lg:border-ink-foreground" : "lg:border-ink")}>
-          <dt className={cn("text-[0.6875rem] uppercase tracking-[0.04em]", ink ? "text-ink-muted" : "text-muted-foreground")}>{it.label}</dt>
-          <dd className="num mt-1.5 whitespace-nowrap text-[clamp(1.0625rem,0.9rem+0.55vw,1.4rem)] uppercase leading-tight">{it.value}</dd>
+          <dt className={cn("text-[0.75rem] uppercase tracking-[0.04em]", ink ? "text-ink-muted" : "text-muted-foreground")}>{it.label}</dt>
+          <dd className="num mt-1.5 whitespace-nowrap text-[length:var(--fs-lead)] uppercase leading-tight">{it.value}</dd>
           {it.note ? <dd className={cn("mt-1 text-[0.75rem] tracking-[0.01em]", ink ? "text-ink-muted" : "text-muted-foreground")}>{it.note}</dd> : null}
         </div>
       ))}
@@ -32,7 +32,7 @@ const marks = [
 /** The resistance symbols from the Figma spec block, one per TPU grade. */
 export function ResistanceMarks({ className, withGrade }: { className?: string; withGrade?: boolean }) {
   return (
-    <ul className={cn("flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[0.6875rem] uppercase tracking-[0.04em]", className)}>
+    <ul className={cn("flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[0.75rem] uppercase tracking-[0.04em]", className)}>
       {marks.map((m) => (
         <li key={m.label} className="flex items-center gap-2">
           <m.icon aria-hidden className="size-4" strokeWidth={1.25} />

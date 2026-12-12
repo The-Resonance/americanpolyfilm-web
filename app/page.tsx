@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "@/components/blocks/section";
 import { IndustryMosaic } from "@/components/blocks/industry-mosaic";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
+import { PinnedProof } from "@/components/blocks/pinned-proof";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { SpecReadout } from "@/components/elements/spec-readout";
@@ -16,24 +17,6 @@ const grades = [
   { icon: Sun, mark: "UV", name: "Aliphatic", survives: "Sunlight", line: "UV stable and optically clear. It doesn't yellow or degrade under UV light." },
   { icon: Droplet, mark: "H₂O", name: "Polyether", survives: "Moisture and cold", line: "Resists hydrolysis and stays flexible at low temperatures. It welds easily." },
   { icon: FlaskConical, mark: "Chem.", name: "Polyester", survives: "Fuels, solvents, wear", line: "High tear and puncture resistance, and it stands up to fuels and solvents." },
-];
-
-const answers = [
-  {
-    problem: "The minimum is sized for someone else's line.",
-    answer: "Your run size.",
-    body: "Production runs start around 1,500 to 2,000 lb. That fits a development program and a product that's still growing.",
-  },
-  {
-    problem: "The date moves after you've committed.",
-    answer: "A date you can plan around.",
-    body: "Every quote carries a ship date for that order. If it moves, we tell you early, not on the day it was due.",
-  },
-  {
-    problem: "Nobody picks up the phone.",
-    answer: "People who answer.",
-    body: "A person replies within one business day, and the people who quote your film stay on it through production.",
-  },
 ];
 
 const steps = [
@@ -72,6 +55,25 @@ export default function HomePage() {
         </div>
       </Section>
 
+      <PinnedProof />
+
+      {/* Honest fit, from the copy doc */}
+      <Section bg="#ffffff" className="bg-white">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <p className="label text-muted-foreground">Let&apos;s be honest about fit</p>
+            <h2 className="display mt-6 max-w-[14ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">We&apos;d rather tell you now than waste your week.</h2>
+            <p className="mt-8 max-w-[34ch] text-pretty leading-[1.6] text-muted-foreground">Either way, you&apos;ll know within a few minutes.</p>
+          </Reveal>
+          <div className="lg:col-span-8">
+            <FitCheck
+              good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
+              notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
+            />
+          </div>
+        </div>
+      </Section>
+
       {/* The three grades, as a spec table rather than three cards */}
       <section data-bg="#020e1d" className="on-ink relative overflow-hidden bg-ink text-ink-foreground">
         <Image src="/media/film-navy.webp" alt="" fill sizes="100vw" className="object-cover opacity-70" />
@@ -79,7 +81,7 @@ export default function HomePage() {
         <div className="shell relative py-24 md:py-36">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <h2 data-fx="words" className="display text-[length:var(--fs-h2)] leading-[1.02]">Three grades. Pick by what the product has to survive.</h2>
+              <h2 className="display text-[length:var(--fs-h2)] leading-[1.02]">Three grades. Pick by what the product has to survive.</h2>
             </Reveal>
             <Reveal delay={0.06} className="lg:col-span-4 lg:col-start-9">
               <p className="leading-[1.6] text-ink-foreground/80">Every grade runs from 70 to 95 Shore A, 1 to 40 mil, clear, frosted or matte.</p>
@@ -90,7 +92,7 @@ export default function HomePage() {
               <Reveal key={g.name} delay={i * 0.05}>
                 <Link
                   href={pages.filmFinder.href}
-                  data-fx="wipe"
+                 
                   className="group grid items-center gap-4 border-b border-ink-foreground/25 py-8 transition-colors hover:bg-white/[0.04] md:grid-cols-12 md:gap-8 md:py-10"
                 >
                   <span className="flex items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.04em] text-film md:col-span-2">
@@ -98,7 +100,7 @@ export default function HomePage() {
                     {g.mark}
                   </span>
                   <span className="display text-[length:var(--fs-h2)] leading-none md:col-span-3">{g.name}</span>
-                  <span className="font-mono text-[0.8125rem] uppercase tracking-[0.04em] text-ink-foreground/70 md:col-span-2">{g.survives}</span>
+                  <span className="font-mono text-[0.875rem] uppercase tracking-[0.04em] text-ink-foreground/70 md:col-span-2">{g.survives}</span>
                   <span className="max-w-[46ch] leading-[1.55] text-ink-foreground/85 md:col-span-4">{g.line}</span>
                   <ArrowRight aria-hidden className="hidden size-5 justify-self-end text-film transition-transform duration-300 group-hover:translate-x-1 md:col-span-1 md:block" strokeWidth={1.25} />
                 </Link>
@@ -116,36 +118,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Problems, struck through, answered */}
-      <section data-bg="#dcecf6" className="bg-ice">
-        <div className="shell py-24 md:py-36">
-          <Reveal>
-            <h2 data-fx="words" className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.02]">A film supplier shouldn&apos;t be the reason a build date slips.</h2>
-          </Reveal>
-          <ol className="mt-16 grid gap-px bg-ink/15 md:mt-20 md:grid-cols-3">
-            {answers.map((a, i) => (
-              <Reveal as="li" key={a.answer} delay={i * 0.06} className="bg-ice pb-2 pt-8 md:px-8 md:first:pl-0 md:last:pr-0">
-                <p className="font-mono text-[0.8125rem] uppercase leading-[1.5] tracking-[0.03em] text-muted-foreground line-through decoration-1">{a.problem}</p>
-                <h3 className="display mt-8 text-[length:clamp(1.75rem,1.3rem+1.4vw,2.5rem)] leading-[1.05]">{a.answer}</h3>
-                <p className="mt-4 max-w-[38ch] leading-[1.6] text-muted-foreground">{a.body}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* Proof: the plant, and the line the team says about quality */}
       <Section bg="#ffffff" className="bg-white">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <div data-fx="wipe" className="relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image data-fx="parallax" src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
+            <div className="relative aspect-[4/3] overflow-hidden bg-ink">
+              <Image src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />
             </div>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="label text-muted-foreground">Making TPU film in Branford since 1998</p>
-            <p className="display mt-6 text-[length:var(--fs-h2)] leading-[1.04]">&ldquo;Everybody who works here is in quality.&rdquo;</p>
+            <p className="display mt-6 text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
             <SpecReadout
               tone="paper"
               className="mt-12 border-t border-border pt-8"
@@ -161,23 +145,6 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Honest fit, from the copy doc */}
-      <Section bg="#ffffff" className="bg-white">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <p className="label text-muted-foreground">Let&apos;s be honest about fit</p>
-            <h2 data-fx="words" className="display mt-6 max-w-[14ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">We&apos;d rather tell you now than waste your week.</h2>
-            <p className="mt-8 max-w-[34ch] text-pretty leading-[1.6] text-muted-foreground">Either way, you&apos;ll know within a few minutes.</p>
-          </Reveal>
-          <div className="lg:col-span-8">
-            <FitCheck
-              good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
-              notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
-            />
-          </div>
-        </div>
-      </Section>
-
       <Section tone="card" id="spec" bg="#f3f8fc">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -186,7 +153,7 @@ export default function HomePage() {
               <ol className="mt-12 grid gap-8 border-t border-border pt-8">
                 {steps.map((s, i) => (
                   <Reveal as="li" key={s.title} delay={i * 0.06} className="grid grid-cols-[3rem_1fr] gap-4">
-                    <span className="num font-mono text-[0.8125rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="num font-mono text-[0.875rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
                     <div>
                       <h3 className="text-[length:var(--fs-h3)] tracking-[-0.015em]">{s.title}</h3>
                       <p className="mt-2 max-w-[42ch] leading-[1.6] text-muted-foreground">{s.body}</p>
@@ -213,9 +180,9 @@ export default function HomePage() {
           {tools.map((t, i) => (
             <Reveal key={t.k} delay={i * 0.05}>
               <Link href={pages[t.k].href} className="group on-ink relative flex aspect-[4/5] flex-col justify-between overflow-hidden bg-ink p-8 text-ink-foreground md:aspect-[3/4]">
-                <Image data-fx="parallax" src={t.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                <Image src={t.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.85),rgba(2,14,29,0.15)_55%,rgba(2,14,29,0.6))]" />
-                <h3 className="display relative max-w-[16ch] text-[length:clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-[1.08]">{t.title}</h3>
+                <h3 className="display relative max-w-[16ch] text-[length:var(--step-3)] leading-[1.08]">{t.title}</h3>
                 <span className="relative inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.04em]">
                   {t.cta}
                   <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.25} />

@@ -50,7 +50,7 @@ export function MobileNav() {
           {nav.map((group) => (
             <li key={group.label} className="border-b border-ink-line">
               <details className="group">
-                <summary className="flex h-[72px] cursor-pointer list-none items-center justify-between text-[1.75rem] tracking-[-0.03em] text-white [&::-webkit-details-marker]:hidden">
+                <summary className="flex h-[72px] cursor-pointer list-none items-center justify-between text-[length:var(--step-3)] tracking-[-0.03em] text-white [&::-webkit-details-marker]:hidden">
                   {group.label}
                   <Plus aria-hidden className="size-5 text-film transition-transform duration-200 group-open:rotate-45" strokeWidth={1.25} />
                 </summary>
@@ -75,7 +75,7 @@ export function MobileNav() {
           <ActionLink href={primaryCta.href} tone="light" size="lg" className="self-stretch sm:self-start">
             {primaryCta.label}
           </ActionLink>
-          <div className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-[0.8125rem] uppercase tracking-[0.04em]">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-[0.875rem] uppercase tracking-[0.04em]">
             <a href={contact.phoneHref} className="num text-white">
               {contact.phone}
             </a>

@@ -54,7 +54,7 @@ export default function BigVsMtoPage() {
         </Reveal>
       </section>
       <div className="shell py-10">
-        <p className="text-[length:var(--step-1)]">It&apos;s less about better or worse, and more about which fits your project.</p>
+        <p className="text-[length:var(--fs-lead)]">It&apos;s less about better or worse, and more about which fits your project.</p>
       </div>
 
       <CtaBand title="See for yourself." body="Send what you have. In stock samples ship within two business days." action="Request a sample" />

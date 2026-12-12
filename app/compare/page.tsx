@@ -41,12 +41,12 @@ export default function ComparePage() {
           {questions.map((item, i) => (
             <Reveal as="li" key={item.q} delay={Math.min(i, 4) * 0.03} className="grid gap-3 border-b border-border py-7 md:grid-cols-12 md:gap-8">
               <span className="num font-mono text-muted-foreground md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-              <p className="text-[length:var(--step-1)] leading-snug md:col-span-6">{item.q}</p>
+              <p className="text-[length:var(--fs-lead)] leading-snug md:col-span-6">{item.q}</p>
               <p className="text-[1.0625rem] leading-[1.55] md:col-span-5">{item.a}</p>
             </Reveal>
           ))}
         </ol>
-        <p className="mt-10 text-[length:var(--step-1)]">If a supplier can&apos;t answer these quickly, that tells you something too.</p>
+        <p className="mt-10 text-[length:var(--fs-lead)]">If a supplier can&apos;t answer these quickly, that tells you something too.</p>
       </Section>
 
       <Section tone="card">

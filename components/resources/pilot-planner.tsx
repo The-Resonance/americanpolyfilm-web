@@ -47,7 +47,7 @@ export function PilotPlanner() {
         <span className="pr-4 text-muted-foreground">{unit}</span>
       </div>
       {hint ? (
-        <p id={`${id}-${k}-hint`} className="text-[0.8125rem] text-muted-foreground">
+        <p id={`${id}-${k}-hint`} className="text-[0.875rem] text-muted-foreground">
           {hint}
         </p>
       ) : null}
@@ -73,17 +73,17 @@ export function PilotPlanner() {
         </p>
         <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-brand-foreground/25 pt-6">
           <div>
-            <dt className="text-[0.8125rem] text-brand-foreground/75">Area</dt>
-            <dd className="num mt-1 text-[1.25rem]">{fmt(sqyd, 1)} sq yd</dd>
+            <dt className="text-[0.875rem] text-brand-foreground/75">Area</dt>
+            <dd className="num mt-1 text-[length:var(--fs-lead)]">{fmt(sqyd, 1)} sq yd</dd>
           </div>
           <div>
-            <dt className="text-[0.8125rem] text-brand-foreground/75">Roll length</dt>
-            <dd className="num mt-1 text-[1.25rem]">{fmt(linYd, 0)} yd</dd>
+            <dt className="text-[0.875rem] text-brand-foreground/75">Roll length</dt>
+            <dd className="num mt-1 text-[length:var(--fs-lead)]">{fmt(linYd, 0)} yd</dd>
           </div>
         </dl>
 
         <div className="mt-10">
-          <div className="flex items-baseline justify-between text-[0.8125rem] text-brand-foreground/80">
+          <div className="flex items-baseline justify-between text-[0.875rem] text-brand-foreground/80">
             <span>Against a production run</span>
             <span className="num">{fmt(RUN_LB)} lb</span>
           </div>
@@ -103,7 +103,7 @@ export function PilotPlanner() {
             {below ? "Size your first order" : "Start your project"}
           </Link>
         </div>
-        <p className="mt-10 text-[0.8125rem] leading-[1.5] text-brand-foreground/70">
+        <p className="mt-10 text-[0.875rem] leading-[1.5] text-brand-foreground/70">
           Assumes a density of about {DENSITY} g/cm³, typical for TPU. Your grade&apos;s TDS has the exact figure, and your quote states the real minimum.
         </p>
       </div>
