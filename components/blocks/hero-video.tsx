@@ -10,7 +10,7 @@ import { useReducedMotion } from "motion/react";
  * screen; reduced motion shows the poster only. A small control lets anyone
  * pause it, since it runs longer than five seconds.
  */
-export function HeroVideo({ src, poster }: { src: string; poster: string }) {
+export function HeroVideo({ src, poster, controlClassName = "bottom-5 right-5 md:bottom-8 md:right-8" }: { src: string; poster: string; controlClassName?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
   const [paused, setPaused] = useState(false);
@@ -61,7 +61,7 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
           onClick={toggle}
           aria-label={paused ? "Play background video" : "Pause background video"}
           aria-pressed={paused}
-          className="absolute bottom-5 right-5 z-10 grid size-8 place-items-center rounded-full text-white/45 ring-1 ring-white/15 backdrop-blur-sm transition-[color,box-shadow] hover:text-white hover:ring-white/40 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-film md:bottom-8 md:right-8"
+          className={`absolute z-10 grid size-8 place-items-center text-white/50 ring-1 ring-white/20 transition-[color,box-shadow] hover:text-white hover:ring-white/50 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-film ${controlClassName}`}
         >
           {paused ? <Play aria-hidden className="size-3 translate-x-px fill-current" strokeWidth={0} /> : <Pause aria-hidden className="size-3 fill-current" strokeWidth={0} />}
         </button>

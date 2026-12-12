@@ -1,4 +1,3 @@
-import { BrandBars } from "@/components/elements/brand-bars";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -48,7 +47,6 @@ export function PageIntro({
           ) : null}
           <Reveal>
             <p className={cn("label mt-10 flex max-w-[60ch] items-baseline gap-3 md:mt-16", blue ? "text-brand-foreground/85" : "text-muted-foreground")}>
-              <BrandBars className={cn("translate-y-[0.05em]", blue ? "text-brand-foreground/80" : "text-primary")} />
               <span>{question}</span>
             </p>
           </Reveal>

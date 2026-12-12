@@ -4,7 +4,6 @@ import { ArrowRight, ArrowUp } from "lucide-react";
 import { contact, nav, pages, primaryCta, type PageKey } from "@/lib/site";
 import { ApiMark } from "./logo";
 import { ActionLink } from "./action-link";
-import { BrandBars } from "@/components/elements/brand-bars";
 
 const magnets: { k: PageKey; label: string; line: string }[] = [
   { k: "filmFinder", label: "Tool", line: "Find your film" },
@@ -27,7 +26,7 @@ export function SiteFooter() {
       {/* Statement */}
       <div className="shell flex flex-col gap-10 pt-28 md:flex-row md:items-end md:justify-between md:pt-40">
         <div>
-          <p className="label flex items-center gap-2.5 text-film"><BrandBars />Start your project</p>
+          <p className="label text-white/70">Start your project</p>
           <p className="display mt-6 text-[length:var(--fs-h1)] leading-[0.98] text-white">
             The film shows up.
             <br />
