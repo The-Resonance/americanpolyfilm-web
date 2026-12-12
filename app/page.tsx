@@ -138,7 +138,8 @@ export default function HomePage() {
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div data-fx="wipe" className="relative aspect-[4/3] overflow-hidden bg-ink">
-              <Image data-fx="parallax" src="/media/winder.webp" alt="Film winding onto cores at the end of the line in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+              <Image data-fx="parallax" src="/media/winder.webp" alt="Film winding onto cores at the end of the line in Branford" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-grade object-cover" />
+              <div aria-hidden className="photo-tint" />
             </div>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-5">

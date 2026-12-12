@@ -20,7 +20,8 @@ export function MediaSplit({
     <div className={cn("grid items-center gap-10 lg:grid-cols-12 lg:gap-16", className)}>
       <Reveal className={cn("lg:col-span-6", flip && "lg:order-2 lg:col-start-7")}>
         <div className={cn("relative w-full overflow-hidden bg-muted", ratio)}>
-          <Image src={media.src} alt={media.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <Image src={media.src} alt={media.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="photo-grade object-cover" />
+              <div aria-hidden className="photo-tint" />
         </div>
       </Reveal>
       <Reveal delay={0.08} className={cn("lg:col-span-5", flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8")}>

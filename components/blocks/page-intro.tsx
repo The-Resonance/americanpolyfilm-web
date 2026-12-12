@@ -68,7 +68,8 @@ export function PageIntro({
         {variant === "split" && media ? (
           <Reveal delay={0.1} className="lg:col-span-5">
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
-              <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="(min-width: 1024px) 40vw, 100vw" className="photo-grade object-cover" />
+              <div aria-hidden className="photo-tint" />
             </div>
           </Reveal>
         ) : null}
@@ -76,7 +77,8 @@ export function PageIntro({
       {variant === "plain" && media ? (
         <div className="shell">
           <div className="relative aspect-[21/9] w-full overflow-hidden bg-muted">
-            <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="100vw" className="object-cover" />
+            <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="100vw" className="photo-grade object-cover" />
+              <div aria-hidden className="photo-tint" />
           </div>
         </div>
       ) : null}

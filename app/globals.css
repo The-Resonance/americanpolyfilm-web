@@ -179,6 +179,18 @@
     max-width: 64ch;
   }
 
+  /* One art direction for the plant photos: desaturated, cooled toward navy */
+  .photo-grade {
+    filter: grayscale(0.9) contrast(1.12) brightness(0.9);
+  }
+  .photo-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 119, 255, 0.28), rgba(2, 14, 29, 0.45));
+    mix-blend-mode: multiply;
+  }
+
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
