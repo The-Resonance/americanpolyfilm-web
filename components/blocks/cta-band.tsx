@@ -5,7 +5,9 @@ import { Reveal } from "@/components/site/reveal";
 
 /**
  * A short closing ask inside a page. The button always goes to the spec form;
- * the label can name the specific ask ("Request medical samples").
+ * the label can name the specific ask ("Request medical samples"). It always
+ * sits on the white page with a hairline above it, so pages keep one surface;
+ * the tone prop is kept for old call sites and no longer changes the color.
  */
 export function CtaBand({
   title,
@@ -20,7 +22,8 @@ export function CtaBand({
   secondary?: { label: string; href: string };
   tone?: "paper" | "blue";
 }) {
-  const blue = tone === "blue";
+  void tone;
+  const blue = false;
   return (
     <section className={cn(blue ? "on-brand bg-primary text-primary-foreground" : "")}>
       <div className="shell">

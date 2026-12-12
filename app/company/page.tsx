@@ -44,24 +44,31 @@ export default function CompanyPage() {
         </div>
       </Section>
 
-      <Section tone="blue">
-        <p className="label text-brand-foreground/85">&ldquo;The new guys&rdquo;</p>
-        <Statement className="mt-6">
-          Some industry veterans still call us the new guys. We&apos;ve been at this since 1998, so we&apos;ll take it as a compliment.
-        </Statement>
+      {/* One large sentence, after the agency about pattern (A1: Article): label left, statement right */}
+      <Section>
+        <div className="grid gap-8 border-t border-foreground pt-10 lg:grid-cols-12">
+          <p className="label text-muted-foreground lg:col-span-4">&ldquo;The new guys&rdquo;</p>
+          <Statement className="lg:col-span-8">
+            Some industry veterans still call us the new guys. We&apos;ve been at this since 1998, so we&apos;ll take it as a compliment.
+          </Statement>
+        </div>
       </Section>
 
-      <section className="grid md:grid-cols-12">
-        <div className="relative min-h-[420px] md:col-span-7">
-          <Image src="/media/warehouse.webp" alt="Finished film staged in the Branford warehouse" fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
+      {/* A row of the brand grid: the warehouse photo and an ice cell */}
+      <section className="grid lg:grid-cols-3">
+        <div className="relative aspect-[4/3] overflow-hidden bg-ink lg:col-span-2 lg:aspect-auto lg:min-h-[32rem]">
+          <Image src="/media/warehouse.webp" alt="Finished film staged in the Branford warehouse" fill sizes="(min-width: 1024px) 66vw, 100vw" className="photo-grade object-cover" />
+          <div aria-hidden className="photo-tint" />
         </div>
-        <div className="on-ink flex flex-col justify-end bg-ink bleed-r py-16 text-ink-foreground md:col-span-5 md:py-24">
-          <p className="label text-ink-muted">Where we are</p>
-          <address className="mt-6 not-italic">
-            <span className="display block text-[length:var(--step-4)]">15 Baldwin Drive</span>
-            <span className="mt-2 block text-[length:var(--fs-lead)] text-ink-muted">Branford, Connecticut 06405</span>
-          </address>
-          <p className="mt-8 max-w-[40ch] leading-[1.6] text-ink-muted">Every roll we sell is extruded here, on our own lines.</p>
+        <div className="flex flex-col justify-between bg-ice p-6 text-ink md:p-10">
+          <p className="label text-ink/60">Where we are</p>
+          <div className="mt-16">
+            <address className="not-italic">
+              <span className="display block text-[length:var(--step-4)]">15 Baldwin Drive</span>
+              <span className="mt-2 block text-[length:var(--fs-lead)] text-ink/70">Branford, Connecticut 06405</span>
+            </address>
+            <p className="mt-8 max-w-[34ch] leading-[1.6] text-ink/70">Every roll we sell is extruded here, on our own lines.</p>
+          </div>
         </div>
       </section>
 
