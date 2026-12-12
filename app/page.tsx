@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "@/components/blocks/section";
 import { IndustryMosaic } from "@/components/blocks/industry-mosaic";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
+import { PinnedProof } from "@/components/blocks/pinned-proof";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { SpecReadout } from "@/components/elements/spec-readout";
@@ -16,24 +17,6 @@ const grades = [
   { icon: Sun, mark: "UV", name: "Aliphatic", survives: "Sunlight", line: "UV stable and optically clear. It doesn't yellow or degrade under UV light." },
   { icon: Droplet, mark: "H₂O", name: "Polyether", survives: "Moisture and cold", line: "Resists hydrolysis and stays flexible at low temperatures. It welds easily." },
   { icon: FlaskConical, mark: "Chem.", name: "Polyester", survives: "Fuels, solvents, wear", line: "High tear and puncture resistance, and it stands up to fuels and solvents." },
-];
-
-const answers = [
-  {
-    problem: "The minimum is sized for someone else's line.",
-    answer: "Your run size.",
-    body: "Production runs start around 1,500 to 2,000 lb. That fits a development program and a product that's still growing.",
-  },
-  {
-    problem: "The date moves after you've committed.",
-    answer: "A date you can plan around.",
-    body: "Every quote carries a ship date for that order. If it moves, we tell you early, not on the day it was due.",
-  },
-  {
-    problem: "Nobody picks up the phone.",
-    answer: "People who answer.",
-    body: "A person replies within one business day, and the people who quote your film stay on it through production.",
-  },
 ];
 
 const steps = [
@@ -69,6 +52,25 @@ export default function HomePage() {
         </div>
         <div className="mt-14">
           <IndustryMosaic />
+        </div>
+      </Section>
+
+      <PinnedProof />
+
+      {/* Honest fit, from the copy doc */}
+      <Section bg="#ffffff" className="bg-white">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <p className="label text-muted-foreground">Let&apos;s be honest about fit</p>
+            <h2 className="display mt-6 max-w-[14ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">We&apos;d rather tell you now than waste your week.</h2>
+            <p className="mt-8 max-w-[34ch] text-pretty leading-[1.6] text-muted-foreground">Either way, you&apos;ll know within a few minutes.</p>
+          </Reveal>
+          <div className="lg:col-span-8">
+            <FitCheck
+              good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
+              notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
+            />
+          </div>
         </div>
       </Section>
 
@@ -116,24 +118,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Problems, struck through, answered */}
-      <section data-bg="#dcecf6" className="bg-ice">
-        <div className="shell py-24 md:py-36">
-          <Reveal>
-            <h2 className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.02]">A film supplier shouldn&apos;t be the reason a build date slips.</h2>
-          </Reveal>
-          <ol className="mt-16 grid gap-px bg-ink/15 md:mt-20 md:grid-cols-3">
-            {answers.map((a, i) => (
-              <Reveal as="li" key={a.answer} delay={i * 0.06} className="bg-ice pb-2 pt-8 md:px-8 md:first:pl-0 md:last:pr-0">
-                <p className="font-mono text-[0.8125rem] uppercase leading-[1.5] tracking-[0.03em] text-muted-foreground line-through decoration-1">{a.problem}</p>
-                <h3 className="display mt-8 text-[length:clamp(1.75rem,1.3rem+1.4vw,2.5rem)] leading-[1.05]">{a.answer}</h3>
-                <p className="mt-4 max-w-[38ch] leading-[1.6] text-muted-foreground">{a.body}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* Proof: the plant, and the line the team says about quality */}
       <Section bg="#ffffff" className="bg-white">
         <div className="grid items-end gap-12 lg:grid-cols-12">
@@ -158,23 +142,6 @@ export default function HomePage() {
               How we check every run
             </TextLink>
           </Reveal>
-        </div>
-      </Section>
-
-      {/* Honest fit, from the copy doc */}
-      <Section bg="#ffffff" className="bg-white">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <p className="label text-muted-foreground">Let&apos;s be honest about fit</p>
-            <h2 className="display mt-6 max-w-[14ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">We&apos;d rather tell you now than waste your week.</h2>
-            <p className="mt-8 max-w-[34ch] text-pretty leading-[1.6] text-muted-foreground">Either way, you&apos;ll know within a few minutes.</p>
-          </Reveal>
-          <div className="lg:col-span-8">
-            <FitCheck
-              good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
-              notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
-            />
-          </div>
         </div>
       </Section>
 
