@@ -57,7 +57,7 @@ export default function MinimumPage() {
         />
       </Section>
 
-      <CtaBand title="Put your real quantity on the form." action="Send your spec" secondary={{ label: "Size your first order", href: pages.sizeFirst.href }} />
+      <CtaBand title="Put your real quantity on the form." secondary={{ label: "Size your first order", href: pages.sizeFirst.href }} />
       <Related keys={["sizeFirst", "pricing", "leadTime"]} />
     </>
   );

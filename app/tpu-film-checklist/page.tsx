@@ -45,7 +45,7 @@ export default function ChecklistPage() {
           </div>
         </div>
       </Section>
-      <CtaBand tone="blue" title="Send what you have so far." body="Blanks are fine on a first request. A drawing helps if you have one." action="Send your spec" />
+      <CtaBand tone="blue" title="Send what you have so far." body="Blanks are fine on a first request. A drawing helps if you have one." />
       <Related keys={["films", "quality", "processing"]} />
     </>
   );

@@ -36,11 +36,11 @@ export default function SupplierPacketPage() {
             <ol className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
               {contents.map((c, i) => (
                 <Reveal as="li" key={c.k} delay={(i % 2) * 0.05} className="grid grid-cols-[2.25rem_1fr] gap-3">
-                  <span aria-hidden className="cut-8 num flex size-7 items-center justify-center bg-accent font-mono text-[0.75rem] text-primary">
+                  <span aria-hidden className="num flex size-7 items-center justify-center bg-accent font-mono text-[0.75rem] text-primary">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-semibold">{c.k}</h3>
+                    <h3 className="">{c.k}</h3>
                     <p className="mt-1.5 leading-[1.6] text-muted-foreground">{c.v}</p>
                   </div>
                 </Reveal>

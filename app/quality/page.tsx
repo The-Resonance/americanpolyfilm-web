@@ -29,7 +29,7 @@ export default function QualityPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="label text-ink-muted">For your supplier file</p>
-            <ApiMark className="mt-10 hidden w-40 text-brand lg:block" />
+            <ApiMark className="mt-10 hidden w-40 text-primary lg:block" />
           </div>
           <div className="lg:col-span-8">
             <FactRows

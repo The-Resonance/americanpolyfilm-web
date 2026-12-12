@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section } from "@/components/blocks/section";
@@ -41,7 +41,7 @@ export default function ComparePage() {
           {questions.map((item, i) => (
             <Reveal as="li" key={item.q} delay={Math.min(i, 4) * 0.03} className="grid gap-3 border-b border-border py-7 md:grid-cols-12 md:gap-8">
               <span className="num font-mono text-muted-foreground md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-              <p className="text-[length:var(--step-1)] font-semibold leading-snug md:col-span-6">{item.q}</p>
+              <p className="text-[length:var(--step-1)] leading-snug md:col-span-6">{item.q}</p>
               <p className="text-[1.0625rem] leading-[1.55] md:col-span-5">{item.a}</p>
             </Reveal>
           ))}
@@ -60,7 +60,7 @@ export default function ComparePage() {
               >
                 <span className="flex items-start justify-between gap-6">
                   <span className="display text-[length:var(--step-4)]">{pages[k].title}</span>
-                  <ArrowUpRight aria-hidden className="size-6 shrink-0 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.5} />
+                  <ArrowRight aria-hidden className="size-6 shrink-0 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.5} />
                 </span>
                 <span className={`max-w-[40ch] text-[1.0625rem] ${i === 0 ? "text-ink-muted" : "text-muted-foreground"}`}>{pages[k].question}</span>
               </Link>
@@ -69,7 +69,7 @@ export default function ComparePage() {
         </div>
       </Section>
 
-      <CtaBand title="Run the checklist on us." body="Then run it on everyone else, and go with the better fit." action="Send your spec" secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
+      <CtaBand title="Run the checklist on us." body="Then run it on everyone else, and go with the better fit." secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
     </>
   );
 }

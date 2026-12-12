@@ -83,7 +83,7 @@ export default function ProcessingPage() {
         />
       </Section>
 
-      <CtaBand title="Name every step after extrusion." body="So the quote covers the whole route to a finished part." action="Send your spec" />
+      <CtaBand title="Name every step after extrusion." body="So the quote covers the whole route to a finished part." />
       <Related keys={["films", "checklist", "spec"]} />
     </>
   );

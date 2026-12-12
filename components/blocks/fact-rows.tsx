@@ -11,7 +11,7 @@ export function FactRows({ rows, className, tone = "paper" }: { rows: Row[]; cla
           key={i}
           className={cn("grid gap-2 border-t py-6 md:grid-cols-12 md:gap-8", tone === "ink" ? "border-ink-line" : "border-border")}
         >
-          <dt className="font-semibold md:col-span-4">{r.term}</dt>
+          <dt className=" md:col-span-4">{r.term}</dt>
           <dd className={cn("leading-[1.6] md:col-span-8", tone === "ink" ? "text-ink-muted" : "text-muted-foreground")}>{r.detail}</dd>
         </div>
       ))}

@@ -5,7 +5,7 @@ import { DataTable } from "@/components/blocks/data-table";
 import { FactRows } from "@/components/blocks/fact-rows";
 import { LoopVideo } from "@/components/blocks/loop-video";
 import { DurometerDial } from "@/components/elements/durometer-dial";
-import { WidthRuler } from "@/components/elements/width-ruler";
+import { SpecReadout } from "@/components/elements/spec-readout";
 import { MilConverter } from "@/components/blocks/mil-converter";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
@@ -106,8 +106,17 @@ export default function FilmsPage() {
       </Section>
 
       <Section>
-        <SectionHeading title="Widths, on one ruler." intro="Blown film runs up to about 100 inches wide on our lines. Narrower than 6 inches, a slitting partner cuts it down for you." />
-        <WidthRuler className="mt-12" />
+        <SectionHeading title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. Narrower than 6 inches, a slitting partner cuts it down for you." />
+        <SpecReadout
+          tone="paper"
+          className="mt-12 border-t border-border pt-10"
+          items={[
+            { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
+            { label: "Blown film width", value: "Up to 100 in" },
+            { label: "Flat die width", value: "Up to 36 in", note: "Matte finish" },
+            { label: "Slit by a partner", value: "Under 6 in" },
+          ]}
+        />
       </Section>
 
       <Section className="pt-0 md:pt-0">

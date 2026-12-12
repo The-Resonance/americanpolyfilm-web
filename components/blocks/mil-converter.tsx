@@ -83,7 +83,7 @@ export function MilConverter() {
         </div>
         <p className="num display mt-6 text-[length:var(--step-4)]">
           {fmt(mil, 2) || "0"}
-          <span className="ml-2 font-mono text-base text-brand">mil</span>
+          <span className="ml-2 font-mono text-base text-primary">mil</span>
         </p>
       </div>
     </div>

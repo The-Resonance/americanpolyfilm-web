@@ -55,7 +55,7 @@ export default function CompanyPage() {
         <div className="relative min-h-[420px] md:col-span-7">
           <Image src="/media/warehouse.webp" alt="Finished film staged in the Branford warehouse" fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
         </div>
-        <div className="on-ink grain flex flex-col justify-end bg-ink bleed-r py-16 text-ink-foreground md:col-span-5 md:py-24">
+        <div className="on-ink flex flex-col justify-end bg-ink bleed-r py-16 text-ink-foreground md:col-span-5 md:py-24">
           <p className="label text-ink-muted">Where we are</p>
           <address className="mt-6 not-italic">
             <span className="display block text-[length:var(--step-4)]">15 Baldwin Drive</span>
@@ -65,7 +65,7 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      <CtaBand title="Get in touch." body="Call and a person picks up. Or send what you have and we'll reply within one business day." action="Send your spec" secondary={{ label: "Contact", href: pages.contact.href }} />
+      <CtaBand title="Get in touch." body="Call and a person picks up. Or send what you have and we'll reply within one business day." secondary={{ label: "Contact", href: pages.contact.href }} />
       <Related keys={["customers", "quality", "contact"]} />
     </>
   );

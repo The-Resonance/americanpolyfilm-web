@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Tone = "primary" | "ink" | "light" | "quiet";
@@ -7,13 +7,13 @@ type Tone = "primary" | "ink" | "light" | "quiet";
 const tones: Record<Tone, string> = {
   primary: "bg-primary text-primary-foreground hover:bg-ink",
   ink: "bg-ink text-ink-foreground hover:bg-primary",
-  light: "bg-ink-foreground text-ink hover:bg-brand hover:text-brand-foreground",
-  quiet: "bg-accent text-foreground hover:bg-film",
+  light: "bg-white text-ink hover:bg-ice",
+  quiet: "bg-transparent text-foreground shadow-[inset_0_0_0_1px_var(--input)] hover:shadow-[inset_0_0_0_1px_var(--foreground)]",
 };
 
 /**
- * Buttons are cut on the slant of the APi mark's I bars. The parallelogram is
- * drawn with a skewed backplate so the focus ring and text stay upright.
+ * The button from the Figma homepage: a square block, the label in Telegraf,
+ * and an arrow that slides on hover. No radius, no shadow.
  */
 export function ActionLink({
   href,
@@ -33,13 +33,16 @@ export function ActionLink({
   const body = (
     <>
       <span>{children}</span>
-      <ArrowUpRight aria-hidden className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
+      <ArrowRight
+        aria-hidden
+        className="size-4 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-1"
+        strokeWidth={1.5}
+      />
     </>
   );
   const cls = cn(
-    "group relative inline-flex items-center gap-3 font-medium tracking-[-0.005em] transition-[background-color,color,box-shadow,transform] duration-200 ease-out active:translate-y-px",
-    "slant-both",
-    size === "md" ? "h-12 pl-6 pr-5 text-[0.9375rem]" : "h-14 pl-8 pr-7 text-base",
+    "group inline-flex items-center justify-between gap-6 whitespace-nowrap tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-200 ease-out active:translate-y-px",
+    size === "md" ? "h-12 px-5 text-[0.9375rem]" : "h-14 px-6 text-base",
     tones[tone],
     className,
   );
@@ -57,15 +60,12 @@ export function ActionLink({
   );
 }
 
-/** Secondary text link with an underline that draws on hover. */
+/** Secondary text link: underlined, with a small arrow. */
 export function TextLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   return (
-    <Link href={href} className={cn("inline-flex items-center gap-1.5 font-medium text-primary", className)}>
-      <span className="link-underline">{children}</span>
-      <span aria-hidden className="bars text-current opacity-80">
-        <i />
-        <i />
-      </span>
+    <Link href={href} className={cn("group inline-flex items-center gap-2 text-primary", className)}>
+      <span className="underline decoration-1 underline-offset-[5px] transition-[text-decoration-color] decoration-current/40 group-hover:decoration-current">{children}</span>
+      <ArrowRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.5} />
     </Link>
   );
 }

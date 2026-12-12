@@ -19,7 +19,7 @@ export function SiteHeader() {
         <div className="shell flex h-9 items-center justify-between text-[0.8125rem]">
           <p>TPU film, extruded to order in Branford, Connecticut</p>
           <div className="flex items-center gap-6">
-            <a href={contact.phoneHref} className="num inline-flex items-center gap-2 text-ink-foreground transition-colors hover:text-brand">
+            <a href={contact.phoneHref} className="num inline-flex items-center gap-2 text-ink-foreground transition-colors hover:text-film">
               <Phone aria-hidden className="size-3.5" strokeWidth={1.75} />
               {contact.phone}
             </a>
@@ -29,14 +29,14 @@ export function SiteHeader() {
           </div>
         </div>
       </div>
-      <div className="border-b border-border bg-background/92 backdrop-blur-md supports-[backdrop-filter]:bg-background/80">
+      <div className="border-b border-border bg-white">
         <div className="shell flex h-[72px] items-center justify-between gap-6">
-          <Link href="/" className="shrink-0 text-ink" aria-label="American Polyfilm, home">
+          <Link href="/" className="shrink-0 text-brand" aria-label="American Polyfilm, home">
             <ApiLockup className="w-[150px] sm:w-[172px]" />
           </Link>
           <DesktopNav />
           <div className="flex items-center gap-3">
-            <ActionLink href={primaryCta.href} className="hidden sm:inline-flex">
+            <ActionLink href={primaryCta.href} className="hidden sm:inline-flex lg:hidden xl:inline-flex">
               {primaryCta.label}
             </ActionLink>
             <MobileNav />

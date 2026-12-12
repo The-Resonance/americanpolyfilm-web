@@ -35,7 +35,7 @@ export function PilotPlanner() {
       <label htmlFor={`${id}-${k}`} className="font-medium">
         {label}
       </label>
-      <div className="cut-8 flex items-center bg-background shadow-[inset_0_0_0_1px_var(--input)] transition-shadow focus-within:shadow-[inset_0_0_0_1.5px_var(--brand)]">
+      <div className="flex items-center bg-background shadow-[inset_0_0_0_1px_var(--input)] transition-shadow focus-within:shadow-[inset_0_0_0_1.5px_var(--brand)]">
         <input
           id={`${id}-${k}`}
           inputMode="decimal"
@@ -56,7 +56,7 @@ export function PilotPlanner() {
 
   return (
     <div className="grid overflow-hidden lg:grid-cols-12">
-      <form className="cut-64 grid content-start gap-6 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] sm:grid-cols-2 sm:p-10 lg:col-span-7" onSubmit={(e) => e.preventDefault()}>
+      <form className="grid content-start gap-6 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] sm:grid-cols-2 sm:p-10 lg:col-span-7" onSubmit={(e) => e.preventDefault()}>
         <div className="sm:col-span-2">{field("parts", "Parts in the pilot", "parts")}</div>
         {field("length", "Film per part, length", "in")}
         {field("widthPart", "Film per part, width", "in")}
@@ -65,7 +65,7 @@ export function PilotPlanner() {
         <div className="sm:col-span-2">{field("scrap", "Scrap and setup allowance", "%", "Die cut and setup waste. 10 to 20% is a common first guess.")}</div>
       </form>
 
-      <div className="on-brand bg-brand p-6 text-brand-foreground sm:p-10 lg:col-span-5" aria-live="polite">
+      <div className="on-brand bg-primary p-6 text-brand-foreground sm:p-10 lg:col-span-5" aria-live="polite">
         <p className="text-brand-foreground/80">Your pilot needs about</p>
         <p className="display num mt-2 text-[length:var(--fs-h1)] leading-none">
           {fmt(lb, lb < 10 ? 1 : 0)}
@@ -100,7 +100,7 @@ export function PilotPlanner() {
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-medium">
           <Link href={below ? pages.sizeFirst.href : pages.spec.href} className="link-underline">
-            {below ? "Size your first order" : "Send your spec"}
+            {below ? "Size your first order" : "Start your project"}
           </Link>
         </div>
         <p className="mt-10 text-[0.8125rem] leading-[1.5] text-brand-foreground/70">

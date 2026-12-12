@@ -32,7 +32,7 @@ export default function ArgotecPage() {
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {reasons.map((r, i) => (
             <Reveal key={r.k} delay={i * 0.05} className="border-t-2 border-foreground pt-6">
-              <h3 className="text-[length:var(--step-2)] font-semibold leading-tight tracking-[-0.01em]">{r.k}</h3>
+              <h3 className="text-[length:var(--step-2)] leading-tight tracking-[-0.01em]">{r.k}</h3>
               <p className="mt-4 leading-[1.65] text-muted-foreground">{r.v}</p>
             </Reveal>
           ))}

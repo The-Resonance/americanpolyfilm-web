@@ -54,7 +54,7 @@ export default function SecondSourcePage() {
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={0.03} className="grid gap-6 border-t border-border py-12 md:grid-cols-12 md:gap-10 md:py-16">
               <div className="md:col-span-1">
-                <span aria-hidden className="cut-8 num flex size-10 items-center justify-center bg-brand font-mono text-brand-foreground">
+                <span aria-hidden className="num flex size-10 items-center justify-center bg-brand font-mono text-brand-foreground">
                   {i + 1}
                 </span>
               </div>
@@ -63,7 +63,7 @@ export default function SecondSourcePage() {
                 <p className="mt-5 max-w-[54ch] text-[length:var(--fs-lead)] leading-[1.55] text-muted-foreground">{s.body}</p>
               </div>
               <div className="md:col-span-4 md:col-start-9">
-                <div className="cut-16 bg-accent p-6">
+                <div className="bg-accent p-6">
                   <p className="text-[0.8125rem] font-medium text-primary">What to ask for</p>
                   <p className="mt-2 leading-[1.55]">{s.ask}</p>
                 </div>
@@ -80,7 +80,7 @@ export default function SecondSourcePage() {
         tone="blue"
         title="Start with the packet and a sample."
         body="Both can be on their way this week."
-        action="Send your spec"
+       
         secondary={{ label: "Get the supplier packet", href: pages.supplierPacket.href }}
       />
       <Related keys={["argotec", "bigVsMto", "quality"]} />

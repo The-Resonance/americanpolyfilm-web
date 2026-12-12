@@ -4,23 +4,23 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 
-// Brand type from the APi system: Telegraf for headlines, Heaven for body, Geist for UI and labels.
-// Heaven is a trial cut and needs a license before launch.
+// Brand type from the Final Design Study in Figma: PP Telegraf for display and
+// text, IBM Plex Mono for labels and spec data.
 const telegraf = localFont({
-  src: [{ path: "./fonts/Telegraf-Regular.woff2", weight: "400", style: "normal" }],
+  src: [
+    { path: "./fonts/Telegraf-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Telegraf-Ultrabold.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-telegraf",
   display: "swap",
 });
 
-const heaven = localFont({
-  src: [{ path: "./fonts/Heaven-Variable.woff2", weight: "300 700", style: "normal" }],
-  variable: "--font-heaven",
-  display: "swap",
-});
-
-const geist = localFont({
-  src: [{ path: "./fonts/Geist-Variable.woff2", weight: "100 900", style: "normal" }],
-  variable: "--font-geist",
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/PlexMono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/PlexMono-500.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -35,18 +35,18 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "American Polyfilm",
     type: "website",
-    images: ["/media/rolls.webp"],
+    images: ["/media/film-navy.webp"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f122c",
+  themeColor: "#020e1d",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${telegraf.variable} ${heaven.variable} ${geist.variable} antialiased`}>
+      <body className={`${telegraf.variable} ${plexMono.variable} antialiased`}>
         <SiteHeader />
         <main id="main" className="min-h-[60dvh]">
           {children}

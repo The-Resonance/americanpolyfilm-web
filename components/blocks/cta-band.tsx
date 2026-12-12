@@ -22,7 +22,7 @@ export function CtaBand({
 }) {
   const blue = tone === "blue";
   return (
-    <section className={cn(blue ? "on-brand bg-brand text-brand-foreground" : "")}>
+    <section className={cn(blue ? "on-brand bg-primary text-primary-foreground" : "")}>
       <div className="shell">
         <Reveal className={cn("grid gap-8 py-16 md:grid-cols-12 md:items-end md:py-20", !blue && "border-t border-foreground")}>
           <div className="md:col-span-7">

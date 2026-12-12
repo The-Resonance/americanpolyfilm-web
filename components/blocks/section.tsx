@@ -19,10 +19,10 @@ export function Section({
     <section
       id={id}
       className={cn(
-        tight ? "py-16 md:py-20" : "py-20 md:py-28",
+        tight ? "py-16 md:py-24" : "py-24 md:py-36",
         tone === "card" && "bg-card",
-        tone === "ink" && "on-ink grain bg-ink text-ink-foreground",
-        tone === "blue" && "on-brand bg-brand text-brand-foreground",
+        tone === "ink" && "on-ink bg-ink text-ink-foreground",
+        tone === "blue" && "on-brand bg-primary text-primary-foreground",
         className,
       )}
     >

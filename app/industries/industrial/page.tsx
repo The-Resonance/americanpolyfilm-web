@@ -35,7 +35,7 @@ export default function IndustrialPage() {
             <Reveal as="li" key={a.code} delay={i * 0.04} className="flex flex-col gap-6 bg-background p-8 md:p-10">
               <span className="display text-[length:var(--step-5)] text-primary">{a.code}</span>
               <div>
-                <h3 className="text-[length:var(--step-1)] font-semibold">{a.name}</h3>
+                <h3 className="text-[length:var(--step-1)]">{a.name}</h3>
                 <p className="mt-2 leading-[1.6] text-muted-foreground">{a.body}</p>
               </div>
             </Reveal>

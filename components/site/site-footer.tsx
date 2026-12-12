@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { contact, nav, pages, primaryCta } from "@/lib/site";
 import { ApiMark } from "./logo";
@@ -5,14 +6,17 @@ import { ActionLink } from "./action-link";
 
 export function SiteFooter() {
   return (
-    <footer className="on-ink grain bg-ink text-ink-foreground">
-      <div className="shell">
-      <div className="grid gap-12 border-b border-ink-line py-20 md:grid-cols-12 md:py-28">
+    <footer className="on-ink bg-ink text-ink-foreground">
+      <div className="relative overflow-hidden">
+      <Image src="/media/film-navy.webp" alt="" fill sizes="100vw" className="object-cover object-[30%_50%] opacity-90" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--ink)_0%,rgba(2,14,29,0.55)_55%,rgba(2,14,29,0.2)_100%)]" />
+      <div className="shell relative">
+      <div className="grid gap-12 py-24 md:grid-cols-12 md:py-36">
         <div className="md:col-span-7">
-          <p className="display display-tight text-[length:var(--step-6)]">
+          <p className="display text-[length:var(--step-6)]">
             The film shows up.
             <br />
-            <span className="text-brand">The date holds.</span>
+            <span className="text-film">The date holds.</span>
           </p>
         </div>
         <div className="flex flex-col justify-end gap-8 md:col-span-4 md:col-start-9">
@@ -25,8 +29,9 @@ export function SiteFooter() {
         </div>
       </div>
       </div>
+      </div>
 
-      <div className="shell grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="shell grid gap-10 border-t border-ink-line py-16 sm:grid-cols-2 lg:grid-cols-12">
         <address className="not-italic lg:col-span-4">
           <p className="label text-ink-muted">Branford, Connecticut</p>
           <p className="mt-5 leading-relaxed">
@@ -53,7 +58,7 @@ export function SiteFooter() {
             <ul className="mt-5 flex flex-col gap-2.5 text-[0.9375rem]">
               {group.items.map((k) => (
                 <li key={k}>
-                  <Link href={pages[k].href} className="text-ink-foreground/85 transition-colors hover:text-brand">
+                  <Link href={pages[k].href} className="text-ink-foreground/85 transition-colors hover:text-film">
                     {pages[k].title}
                   </Link>
                 </li>

@@ -44,7 +44,7 @@ export default function BigVsMtoPage() {
             that&apos;s you, we&apos;ll tell you.
           </p>
         </Reveal>
-        <Reveal delay={0.06} className="on-brand bg-brand bleed-r py-20 text-brand-foreground md:py-28">
+        <Reveal delay={0.06} className="on-brand bg-primary bleed-r py-20 text-brand-foreground md:py-28">
           <p className="label text-brand-foreground/85">When made to order makes sense</p>
           <p className="display mt-6 max-w-[20ch] text-[length:var(--step-4)]">Samples this week, not next quarter.</p>
           <p className="mt-6 max-w-[52ch] text-[1.0625rem] leading-[1.65] text-brand-foreground/90">

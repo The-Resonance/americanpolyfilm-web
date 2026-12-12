@@ -59,7 +59,7 @@ export function RunLength() {
         {yards && sqyd ? (
           <div>
             <p className="num display text-[length:var(--step-6)]">{Math.round(yards).toLocaleString("en-US")}</p>
-            <p className="mt-2 font-mono text-brand">linear yards</p>
+            <p className="mt-2 font-mono text-primary">linear yards</p>
             <p className="num mt-8 text-ink-muted">About {Math.round(sqyd).toLocaleString("en-US")} square yards of film</p>
           </div>
         ) : (

@@ -36,7 +36,7 @@ export default function PricingPage() {
             <Reveal key={d.k} delay={(i % 2) * 0.05} className="border-b border-border py-8 md:odd:pr-12 md:even:border-l md:even:pl-12">
               <dt className="flex items-baseline gap-4">
                 <span className="num font-mono text-[0.9375rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[length:var(--step-2)] font-semibold tracking-[-0.01em]">{d.k}</span>
+                <span className="text-[length:var(--step-2)] tracking-[-0.01em]">{d.k}</span>
               </dt>
               <dd className="mt-3 pl-10 leading-[1.65] text-muted-foreground">{d.v}</dd>
             </Reveal>
@@ -57,7 +57,7 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <CtaBand title="Get the number for your spec." action="Send your spec" secondary={{ label: "What's the minimum?", href: pages.minimum.href }} />
+      <CtaBand title="Get the number for your spec." secondary={{ label: "What's the minimum?", href: pages.minimum.href }} />
       <Related keys={["minimum", "sizeFirst", "spec"]} />
     </>
   );

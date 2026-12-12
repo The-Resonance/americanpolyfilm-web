@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: {
+    // Vercel restores .next/cache between deploys. With this cache on, a deploy
+    // shipped the new pages with the previous stylesheet, so builds start clean.
+    turbopackFileSystemCacheForBuild: false,
+  },
 };
 
 export default nextConfig;

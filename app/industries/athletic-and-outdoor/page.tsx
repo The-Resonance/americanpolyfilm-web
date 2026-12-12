@@ -39,13 +39,13 @@ export default function OutdoorPage() {
         </ul>
       </Section>
 
-      <section className="on-ink grain bg-ink text-ink-foreground">
+      <section className="on-ink bg-ink text-ink-foreground">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[360px]">
             <Image src="/media/roller-blue.webp" alt="TPU film running over a blue roller" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="bleed-r py-20 md:py-28 lg:pl-16">
-            <p className="label text-brand">One of our favorite projects</p>
+            <p className="label text-primary">One of our favorite projects</p>
             <h2 className="display mt-6 max-w-[16ch] text-[length:var(--step-5)]">It started with a phone call.</h2>
             <dl className="mt-12 max-w-xl">
               {story.map((s) => (
