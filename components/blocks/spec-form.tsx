@@ -122,7 +122,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="bg-white shadow-[inset_0_0_0_1px_var(--border)]">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="paper bg-white shadow-[inset_0_0_0_1px_var(--border)]">
       {hasErrors ? (
         <div ref={summaryRef} tabIndex={-1} className="flex gap-3 border-b border-destructive/30 bg-destructive/5 px-8 py-5 text-destructive md:px-12" role="alert">
           <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />

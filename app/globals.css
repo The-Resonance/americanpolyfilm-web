@@ -184,23 +184,63 @@
   }
 
   /* One art direction for the plant photos: desaturated, cooled toward navy */
+  /* Blueprint: one navy ground for a whole page, as on a technical drawing.
+     It remaps the tokens, so every token-styled section turns with it.
+     .paper restores the light tokens for a sheet laid on top (the form). */
+  .blueprint {
+    --background: #020e1d;
+    --foreground: #eaf2f8;
+    --card: #06182b;
+    --card-foreground: #eaf2f8;
+    --muted: #0a2036;
+    --muted-foreground: #9fb0c3;
+    --secondary: #0a2036;
+    --secondary-foreground: #eaf2f8;
+    --accent: #0a2036;
+    --accent-foreground: #eaf2f8;
+    --border: rgba(220, 236, 246, 0.14);
+    --input: rgba(220, 236, 246, 0.28);
+    --primary: var(--film);
+    --primary-foreground: var(--ink);
+    background-color: var(--ink);
+    color: var(--foreground);
+    background-image:
+      linear-gradient(rgba(220, 236, 246, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(220, 236, 246, 0.035) 1px, transparent 1px);
+    background-size: 96px 96px;
+    background-position: center top;
+  }
+  .paper {
+    --background: #ffffff;
+    --foreground: #020e1d;
+    --card: #f3f8fc;
+    --card-foreground: #020e1d;
+    --muted: #eaf1f7;
+    --muted-foreground: #4b5768;
+    --border: #d5dee7;
+    --input: #b8c4d1;
+    --primary: #0066dd;
+    --primary-foreground: #ffffff;
+    color: var(--foreground);
+  }
+
   /* Duotone for every plant photo (after Varda and Hadrian): the photo goes
      gray, film blue takes the highlights, navy takes the shadows. */
   .photo-grade {
-    filter: grayscale(1) contrast(1.08) brightness(0.98);
+    filter: grayscale(1) contrast(1.15) brightness(0.92);
   }
   .photo-tint {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: #cfe2f0;
+    background: #8fbde6;
     mix-blend-mode: multiply;
   }
   .photo-lift {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: #0c2340;
+    background: #04152a;
     mix-blend-mode: lighten;
   }
 
