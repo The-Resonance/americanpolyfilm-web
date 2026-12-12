@@ -26,7 +26,7 @@ export function ActionLink({
   href: string;
   children: React.ReactNode;
   tone?: Tone;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   className?: string;
   external?: boolean;
 }) {
@@ -42,7 +42,7 @@ export function ActionLink({
   );
   const cls = cn(
     "group inline-flex items-center justify-between gap-6 whitespace-nowrap tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-200 ease-out active:translate-y-px",
-    size === "md" ? "h-12 px-5 text-[0.9375rem]" : "h-14 px-6 text-base",
+    size === "sm" ? "h-10 gap-4 px-4 text-[0.875rem]" : size === "md" ? "h-12 px-5 text-[0.9375rem]" : "h-14 px-6 text-base",
     tones[tone],
     className,
   );

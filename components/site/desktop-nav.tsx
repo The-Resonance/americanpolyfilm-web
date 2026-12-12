@@ -44,15 +44,15 @@ export function DesktopNav() {
                 onMouseEnter={() => setOpen(group.label)}
                 onClick={() => setOpen(open === group.label ? null : group.label)}
                 className={cn(
-                  "group inline-flex h-10 items-center gap-1.5 px-3 text-[0.9375rem] font-medium transition-colors duration-150",
-                  open === group.label || current ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                  "group inline-flex h-10 items-center gap-1.5 px-3 font-mono text-[0.75rem] uppercase tracking-[0.06em] transition-colors duration-150 xl:px-4",
+                  open === group.label || current ? "text-white" : "text-ink-foreground/70 hover:text-white",
                 )}
               >
                 <span className="relative">
                   {group.label}
-                  {current ? <span aria-hidden className="absolute -bottom-2 left-0 right-0 h-0.5 bg-brand" /> : null}
+                  {current ? <span aria-hidden className="absolute -bottom-[23px] left-0 right-0 h-px bg-film md:-bottom-[27px]" /> : null}
                 </span>
-                <ChevronDown aria-hidden strokeWidth={1.75} className={cn("size-3.5 transition-transform duration-200", open === group.label && "rotate-180")} />
+                <ChevronDown aria-hidden strokeWidth={1.25} className={cn("size-3 opacity-70 transition-transform duration-200", open === group.label && "rotate-180")} />
               </button>
             </li>
           );
@@ -68,7 +68,7 @@ export function DesktopNav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-x-0 top-full border-b border-border bg-card shadow-[0_24px_48px_-24px_rgba(11,18,34,0.18)]"
+            className="on-ink absolute inset-x-0 top-full border-b border-ink-line bg-ink text-ink-foreground shadow-[0_40px_60px_-30px_rgba(2,14,29,0.6)]"
           >
             <Panel group={active} pathname={pathname ?? ""} />
           </motion.div>
@@ -82,12 +82,12 @@ function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
   const isIndustries = group.label === "Industries";
   return (
     <div className="shell grid grid-cols-12 gap-10 py-10">
-      <div className="col-span-3 flex flex-col justify-between border-r border-border pr-10">
+      <div className="col-span-3 flex flex-col justify-between border-r border-ink-line pr-10">
         <div>
-          <p className="label text-muted-foreground">{group.label}</p>
-          <p className="display mt-4 text-[length:var(--step-2)] leading-[1.1]">{group.blurb}</p>
+          <p className="label text-film">{group.label}</p>
+          <p className="display mt-4 text-[length:var(--step-2)] leading-[1.15] text-white">{group.blurb}</p>
         </div>
-        <Link href={group.href} className="mt-8 inline-flex items-center gap-2 font-medium text-primary">
+        <Link href={group.href} className="mt-8 inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.04em] text-film">
           <span className="link-underline">See all of {group.label.toLowerCase()}</span>
         </Link>
       </div>
@@ -111,13 +111,13 @@ function PanelItem({ k, withImage, current }: { k: PageKey; withImage: boolean; 
         className="group flex gap-4 py-3 transition-colors"
       >
         {img ? (
-          <span className="relative block size-16 shrink-0 overflow-hidden bg-muted">
+          <span className="relative block size-16 shrink-0 overflow-hidden bg-ink-line">
             <Image src={img.src} alt="" fill sizes="64px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
           </span>
         ) : null}
         <span className="flex flex-col gap-1">
-          <span className="font-medium text-foreground group-hover:text-primary">{page.title}</span>
-          <span className="text-[0.875rem] leading-snug text-muted-foreground">{page.question}</span>
+          <span className="text-white transition-colors group-hover:text-film">{page.title}</span>
+          <span className="text-[0.875rem] leading-snug text-ink-muted">{page.question}</span>
         </span>
       </Link>
     </li>
