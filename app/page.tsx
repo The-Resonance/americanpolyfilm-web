@@ -5,6 +5,12 @@ import { pages } from "@/lib/site";
 import { HomeHero } from "@/components/blocks/home-hero";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { IndustryGrid } from "@/components/blocks/industry-grid";
+import { OptionTag } from "@/components/variants/option-tag";
+import { HeroSplit } from "@/components/variants/hero-split";
+import { HeroStatement } from "@/components/variants/hero-statement";
+import { IndustryList } from "@/components/variants/industry-list";
+import { GradeCards } from "@/components/variants/grade-cards";
+import { StepsPanel } from "@/components/variants/steps-panel";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
 import { FilmStack } from "@/components/blocks/film-stack";
@@ -38,7 +44,16 @@ export default function HomePage() {
     <>
       <HomeHero />
 
+      {/* Comparison options: each alternative sits right under the section it could replace */}
+      <OptionTag option="B" of="Hero" after="Digital Metal" />
+      <HeroSplit />
+      <OptionTag option="C" of="Hero" after="Vast" />
+      <HeroStatement />
+      <OptionTag option="A" of="Industries (current)" after="the Melt Strength brand grid" />
+
       <IndustryGrid />
+      <OptionTag option="B" of="Industries" after="Radian" />
+      <IndustryList />
 
       <FilmStack />
 
@@ -108,6 +123,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      <OptionTag option="B" of="Three grades" after="Infinite Machine" />
+      <GradeCards />
+
       {/* Honest fit, from the copy doc */}
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
@@ -172,6 +190,8 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+      <OptionTag option="B" of="How it works" after="Digital Metal" />
+      <StepsPanel />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
