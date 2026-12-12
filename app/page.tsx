@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Droplet, FlaskConical, Sun } from "lucide-react";
-import { contact, pages, primaryCta } from "@/lib/site";
+import { pages } from "@/lib/site";
 import { HomeHero } from "@/components/blocks/home-hero";
 import { Section, SectionHeading } from "@/components/blocks/section";
-import { IndustryMosaic } from "@/components/blocks/industry-mosaic";
+import { IndustryIndex } from "@/components/blocks/industry-index";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
 import { PinnedProof } from "@/components/blocks/pinned-proof";
@@ -32,11 +32,6 @@ const faqs = [
   { q: "How wide can the film be?", a: "Blown film runs up to about 100 inches wide on our lines. Under 6 inches, a slitting partner cuts it for you.", href: pages.films.href },
 ];
 
-const tools = [
-  { k: "filmFinder" as const, title: "Find your film in five questions.", cta: "Start the film finder", img: "/media/film-ribbon.webp" },
-  { k: "supplierPacket" as const, title: "The supplier packet, for your quality team.", cta: "Get the packet", img: "/media/film-deep.webp" },
-  { k: "pilotRun" as const, title: "How much film your pilot run needs.", cta: "Plan a pilot", img: "/media/film-light.webp" },
-];
 
 export default function HomePage() {
   return (
@@ -51,7 +46,7 @@ export default function HomePage() {
           </TextLink>
         </div>
         <div className="mt-14">
-          <IndustryMosaic />
+          <IndustryIndex />
         </div>
       </Section>
 
@@ -169,30 +164,6 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section tone="ink" bg="#020e1d">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading size="lg" muted="text-ink-muted" title="Tools to finish your spec." intro="Free, and built from the questions buyers ask us every week." />
-          <TextLink href={pages.resources.href} className="shrink-0">
-            All resources
-          </TextLink>
-        </div>
-        <div className="mt-14 grid gap-3 md:grid-cols-3">
-          {tools.map((t, i) => (
-            <Reveal key={t.k} delay={i * 0.05}>
-              <Link href={pages[t.k].href} className="group on-ink relative flex aspect-[4/5] flex-col justify-between overflow-hidden bg-ink p-8 text-ink-foreground md:aspect-[3/4]">
-                <Image src={t.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.85),rgba(2,14,29,0.15)_55%,rgba(2,14,29,0.6))]" />
-                <h3 className="display relative max-w-[16ch] text-[length:var(--step-3)] leading-[1.08]">{t.title}</h3>
-                <span className="relative inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.04em]">
-                  {t.cta}
-                  <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.25} />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
       <Section tone="card" bg="#f3f8fc">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -214,17 +185,6 @@ export default function HomePage() {
               </Reveal>
             ))}
           </dl>
-        </div>
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-8 border-t border-border pt-12">
-          <p className="display text-[length:var(--fs-h2)]">Ready when your spec is.</p>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a href={contact.phoneHref} className="num text-primary underline decoration-1 underline-offset-4">
-              {contact.phone}
-            </a>
-            <ActionLink href={primaryCta.href} size="lg">
-              {primaryCta.label}
-            </ActionLink>
-          </div>
         </div>
       </Section>
     </ScrollFX>

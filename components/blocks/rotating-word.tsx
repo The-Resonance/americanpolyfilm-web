@@ -19,7 +19,7 @@ export function RotatingWord({ words, interval = 2600 }: { words: string[]; inte
   }, [reduce, interval, words.length]);
 
   return (
-    <span className="relative inline-grid align-top sm:whitespace-nowrap">
+    <span className="relative grid sm:whitespace-nowrap">
       <span className="sr-only">{words.join(", ")}</span>
       {words.map((w) => (
         <span key={w} aria-hidden className="invisible col-start-1 row-start-1">
