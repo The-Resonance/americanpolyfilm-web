@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-archivo);
+  --font-mono: var(--font-plex-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* APi brand layer */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-line: var(--ink-line);
+  --color-film: var(--film);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --radius: 4px;
+  /* One cool gray family, tuned against the APi blue */
+  --background: #f4f5f7;
+  --foreground: #0b1222;
+  --card: #fafbfc;
+  --card-foreground: #0b1222;
+  --popover: #fafbfc;
+  --popover-foreground: #0b1222;
+  /* Interactive blue: the brand hue, one step deeper so text on it passes AA */
+  --primary: #005fd4;
+  --primary-foreground: #f7f8fa;
+  --secondary: #e7eaf0;
+  --secondary-foreground: #0b1222;
+  --muted: #e7eaf0;
+  --muted-foreground: #586174;
+  --accent: #e3ecfb;
+  --accent-foreground: #0b1222;
+  --destructive: #c2341b;
+  --border: #d6dbe4;
+  --input: #c9cfda;
+  --ring: #005fd4;
+  /* Brand blue straight from the Final mark, for large fields and the mark */
+  --brand: #0077ff;
+  --brand-foreground: #f7f8fa;
+  --ink: #0b1222;
+  --ink-foreground: #eef0f4;
+  --ink-muted: #9aa3b5;
+  --ink-line: #253047;
+  --film: #dfe9f7;
+
+  /* Type scale, 1.25 ratio, fluid at the top end */
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: clamp(1.625rem, 1.2rem + 1.4vw, 1.953rem);
+  --step-4: clamp(1.9rem, 1.3rem + 2.2vw, 2.441rem);
+  --step-5: clamp(2.2rem, 1.3rem + 3.2vw, 3.052rem);
+  --step-6: clamp(2.6rem, 1.2rem + 4.8vw, 3.815rem);
+  --step-7: clamp(3rem, 0.9rem + 7vw, 5.96rem);
+
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+
+  /* The slant of the I bars in the APi mark, about 10.75 degrees */
+  --slant: 10.75deg;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  .on-ink :focus-visible,
+  .on-brand :focus-visible {
+    outline-color: #f7f8fa;
+  }
+}
+
+@layer components {
+  /* Wide display face: Archivo on its expanded width axis echoes the wordmark */
+  .display {
+    font-family: var(--font-archivo);
+    font-stretch: 116%;
+    font-weight: 560;
+    letter-spacing: -0.028em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .display-tight {
+    line-height: 0.94;
+  }
+  .label {
+    font-family: var(--font-plex-mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .shell {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  /* Full bleed halves whose text still lands on the page grid */
+  .bleed-l {
+    padding-left: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter)));
+    padding-right: var(--gutter);
+  }
+  .bleed-r {
+    padding-right: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter)));
+    padding-left: var(--gutter);
+  }
+  .measure {
+    max-width: 64ch;
+  }
+
+  /* Parallelogram edges cut on the mark's slant */
+  .slant-end {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.75em) 100%, 0 100%);
+  }
+  .slant-both {
+    clip-path: polygon(0.75em 0, 100% 0, calc(100% - 0.75em) 100%, 0 100%);
+  }
+  .slant-edge-top {
+    clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* The two I bars of the mark, used as a list marker and rule ornament */
+  .bars {
+    display: inline-flex;
+    gap: 3px;
+    transform: skewX(calc(var(--slant) * -1));
+  }
+  .bars > i {
+    display: block;
+    width: 3px;
+    height: 0.9em;
+    background: currentColor;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 220ms var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .link-underline:hover {
+      background-size: 100% 1px;
+    }
+  }
+
+  /* Faint film grain on ink sections so large dark fields don't read flat */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

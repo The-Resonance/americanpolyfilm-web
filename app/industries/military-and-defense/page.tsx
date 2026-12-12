@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import { crumbs, pages } from "@/lib/site";
+import { PageIntro } from "@/components/blocks/page-intro";
+import { Section, SectionHeading } from "@/components/blocks/section";
+import { BarList } from "@/components/blocks/bar-list";
+import { Statement } from "@/components/blocks/statement";
+import { CtaBand } from "@/components/blocks/cta-band";
+import { Related } from "@/components/blocks/related";
+
+export const metadata: Metadata = { title: "TPU film for defense programs", description: pages.defense.question };
+
+export default function DefensePage() {
+  return (
+    <>
+      <PageIntro
+        crumbs={crumbs("industries")}
+        question={pages.defense.question}
+        title="TPU film for defense programs, made in the U.S."
+        lede="Every roll is extruded in our facility in Branford, Connecticut. If your program needs domestic supply and a supplier that answers the phone, that's a good place to start."
+        media={{ src: "/media/rolls.webp", alt: "Finished rolls of heavy gauge TPU film", priority: true }}
+      />
+
+      <Section tone="ink">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <p className="label text-ink-muted lg:col-span-3">Domestic by design</p>
+          <div className="lg:col-span-9">
+            <Statement>We don&apos;t import film and relabel it. We make it here.</Statement>
+            <p className="measure mt-8 text-[1.0625rem] leading-[1.65] text-ink-muted">
+              For programs with domestic content requirements, that&apos;s one less thing to worry about.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <SectionHeading className="lg:col-span-5" title="Where TPU film fits." />
+          <div className="lg:col-span-7">
+            <BarList items={["Flame retardant film for protective gear and shelters", "Inflatables and bladders", "Protective garments and bonded textiles"]} />
+          </div>
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Don't see it? Ask."
+        body="Our flat die line has opened doors to new kinds of film. If your program needs something not listed here, ask. The worst we'll say is no, and we'll say it quickly."
+        action="Talk to us about your program"
+      />
+      <Related keys={["quality", "industrial", "contact"]} />
+    </>
+  );
+}

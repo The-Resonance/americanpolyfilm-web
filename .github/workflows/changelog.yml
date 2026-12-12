@@ -1,0 +1,41 @@
+# Keeps CHANGELOG.md current so nobody has to remember to.
+name: changelog
+
+# `main` only, deliberately. The file is rewritten whole from the history, so
+# three branches regenerating it in parallel means three near-identical commits
+# and a conflict the next time they meet.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: changelog-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The generator reads the whole history; a shallow checkout would
+          # rewrite the file down to a single entry.
+          fetch-depth: 0
+
+      - run: node scripts/changelog.mjs
+
+      - name: Commit
+        run: |
+          if git diff --quiet -- CHANGELOG.md; then
+            echo "No changelog changes."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "docs(changelog): update [skip ci]"
+          git push || echo "::warning::Could not push the changelog (branch protection?). Run 'npm run changelog' locally."

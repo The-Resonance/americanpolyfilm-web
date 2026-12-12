@@ -1,0 +1,125 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { industryImages, nav, pages, type NavGroup, type PageKey } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+export function DesktopNav() {
+  const pathname = usePathname();
+  const [state, setState] = useState<{ label: string; path: string | null } | null>(null);
+  const open = state && state.path === pathname ? state.label : null;
+  const setOpen = (label: string | null) => setState(label ? { label, path: pathname } : null);
+  const closeTimer = useRef<number | null>(null);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setState(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const hold = () => closeTimer.current && window.clearTimeout(closeTimer.current);
+  const release = () => {
+    closeTimer.current = window.setTimeout(() => setState(null), 140);
+  };
+
+  const active = nav.find((g) => g.label === open);
+
+  return (
+    <nav aria-label="Main" className="hidden flex-1 lg:block" onMouseLeave={release} onMouseEnter={hold}>
+      <ul className="flex items-center justify-center gap-1">
+        {nav.map((group) => {
+          const current = group.items.some((k) => pathname?.startsWith(pages[k].href)) || pathname?.startsWith(group.href);
+          return (
+            <li key={group.label}>
+              <button
+                type="button"
+                aria-expanded={open === group.label}
+                aria-controls="mega-panel"
+                onMouseEnter={() => setOpen(group.label)}
+                onClick={() => setOpen(open === group.label ? null : group.label)}
+                className={cn(
+                  "group inline-flex h-10 items-center gap-1.5 px-3 text-[0.9375rem] font-medium transition-colors duration-150",
+                  open === group.label || current ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <span className="relative">
+                  {group.label}
+                  {current ? <span aria-hidden className="absolute -bottom-2 left-0 right-0 h-0.5 bg-brand" /> : null}
+                </span>
+                <ChevronDown aria-hidden strokeWidth={1.75} className={cn("size-3.5 transition-transform duration-200", open === group.label && "rotate-180")} />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <AnimatePresence>
+        {active ? (
+          <motion.div
+            id="mega-panel"
+            key="panel"
+            initial={reduce ? false : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-x-0 top-full border-b border-border bg-card shadow-[0_24px_48px_-24px_rgba(11,18,34,0.18)]"
+          >
+            <Panel group={active} pathname={pathname ?? ""} />
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </nav>
+  );
+}
+
+function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
+  const isIndustries = group.label === "Industries";
+  return (
+    <div className="shell grid grid-cols-12 gap-10 py-10">
+      <div className="col-span-3 flex flex-col justify-between border-r border-border pr-10">
+        <div>
+          <p className="label text-muted-foreground">{group.label}</p>
+          <p className="display mt-4 text-[length:var(--step-2)] leading-[1.1]">{group.blurb}</p>
+        </div>
+        <Link href={group.href} className="mt-8 inline-flex items-center gap-2 font-medium text-primary">
+          <span className="link-underline">See all of {group.label.toLowerCase()}</span>
+        </Link>
+      </div>
+      <ul className={cn("col-span-9 grid gap-x-8 gap-y-2", isIndustries ? "grid-cols-3" : "grid-cols-2")}>
+        {group.items.map((key) => (
+          <PanelItem key={key} k={key} withImage={isIndustries} current={pathname === pages[key].href} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function PanelItem({ k, withImage, current }: { k: PageKey; withImage: boolean; current: boolean }) {
+  const page = pages[k];
+  const img = withImage ? industryImages[k as keyof typeof industryImages] : null;
+  return (
+    <li>
+      <Link
+        href={page.href}
+        aria-current={current ? "page" : undefined}
+        className="group flex gap-4 py-3 transition-colors"
+      >
+        {img ? (
+          <span className="relative block size-16 shrink-0 overflow-hidden bg-muted">
+            <Image src={img.src} alt="" fill sizes="64px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+          </span>
+        ) : null}
+        <span className="flex flex-col gap-1">
+          <span className="font-medium text-foreground group-hover:text-primary">{page.title}</span>
+          <span className="text-[0.875rem] leading-snug text-muted-foreground">{page.question}</span>
+        </span>
+      </Link>
+    </li>
+  );
+}

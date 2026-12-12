@@ -1,0 +1,132 @@
+import type { Metadata } from "next";
+import { crumbs, pages, primaryCta } from "@/lib/site";
+import { Section, SectionHeading } from "@/components/blocks/section";
+import { DataTable } from "@/components/blocks/data-table";
+import { FactRows } from "@/components/blocks/fact-rows";
+import { LoopVideo } from "@/components/blocks/loop-video";
+import { HardnessScale } from "@/components/blocks/hardness-scale";
+import { MilConverter } from "@/components/blocks/mil-converter";
+import { CtaBand } from "@/components/blocks/cta-band";
+import { Related } from "@/components/blocks/related";
+import { ActionLink, TextLink } from "@/components/site/action-link";
+import { Reveal } from "@/components/site/reveal";
+import { PageIntro } from "@/components/blocks/page-intro";
+import Image from "next/image";
+
+export const metadata: Metadata = { title: "Films we make to order", description: pages.films.question };
+
+export default function FilmsPage() {
+  return (
+    <>
+      <PageIntro
+        crumbs={crumbs()}
+        question={pages.films.question}
+        title="Film made to your thickness, width, hardness and color."
+        lede="You tell us what the film needs to do. We'll match a film and send samples, usually within two days."
+      >
+        <ActionLink href={primaryCta.href} size="lg">
+          Request samples
+        </ActionLink>
+        <TextLink href={pages.checklist.href}>Download the spec checklist</TextLink>
+      </PageIntro>
+
+      <div className="shell">
+        <LoopVideo src="/media/bubble-rise.mp4" poster="/media/bubble-rise-poster.jpg" label="Film rising through the blown film tower" className="aspect-[16/9] w-full md:aspect-[21/9]" />
+      </div>
+
+      <Section>
+        <SectionHeading title="Three film families." intro="The plain English version, and where each one usually ends up." />
+        <DataTable
+          className="mt-12"
+          caption="TPU film families"
+          head={["Film", "The plain English version", "Often used for"]}
+          rows={[
+            ["Polyester TPU", "Tough and economical", "High volume single use medical, industrial, inflatables that hold helium"],
+            ["Polyether TPU", "Softer, stretchier, holds up to moisture", "Skin contact products, textiles, products that get wet"],
+            ["Aliphatic TPU", "Stays clear and never yellows", "Outdoor use and clear applications"],
+          ]}
+        />
+      </Section>
+
+      <Section tone="card">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <SectionHeading className="lg:col-span-4" title="What we can make." />
+          <FactRows
+            className="lg:col-span-8"
+            rows={[
+              { term: "Hardness", detail: "Shore A scale only, from 70 to 95 Shore A. No Shore D." },
+              { term: "Thickness", detail: "1 to 40 mil, or 25 microns to 1 mm." },
+              { term: "Width", detail: "Blown film up to about 100 inches, depending on thickness. Flat die film up to 36 inches." },
+              { term: "Finish", detail: "Blown film is glossy. Flat die film is matte." },
+              { term: "Additives", detail: "Flame retardant, antimicrobial, UV, color and color matching." },
+              { term: "Standard run", detail: "About 1,500 to 2,000 lb for a standard production run." },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHeading size="lg" title="Blown film or flat die?" intro="Neither one is better. They're better for different jobs." />
+        <div className="mt-14 grid gap-px bg-border lg:grid-cols-2">
+          <Reveal className="bg-background lg:pr-12">
+            <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+              <Image src="/media/tower.webp" alt="The blown film bubble rising from the air ring" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            </div>
+            <h3 className="display mt-8 text-[length:var(--step-3)]">Blown film</h3>
+            <p className="mt-4 text-[1.0625rem] leading-[1.65] text-muted-foreground">
+              Think of it like blowing a bubble. The film is pushed up into a tall tube, which lets it run wide and gives it a slight sheen. Up to about 100
+              inches.
+            </p>
+          </Reveal>
+          <Reveal delay={0.06} className="bg-background pt-12 lg:pl-12 lg:pt-0">
+            <LoopVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" label="Flat film running over a roller" className="aspect-[4/3]" />
+            <h3 className="display mt-8 text-[length:var(--step-3)]">Flat die film</h3>
+            <p className="mt-4 text-[1.0625rem] leading-[1.65] text-muted-foreground">
+              It comes out of a flat opening. It&apos;s narrower and matte, up to 36 inches, and it can be made without processing aids.
+            </p>
+            <TextLink href={pages.matte.href} className="mt-6">
+              More on matte film
+            </TextLink>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section tone="card">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <SectionHeading
+            className="lg:col-span-4"
+            title="Hardness, in plain terms."
+            intro="Durometer measures how hard or soft a material is. We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not your supplier, and we'd rather tell you now."
+          />
+          <div className="lg:col-span-7 lg:col-start-6">
+            <HardnessScale />
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid gap-16 lg:grid-cols-2">
+          <Reveal>
+            <h2 className="display text-[length:var(--step-3)]">UV protection, two ways.</h2>
+            <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">
+              You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable for good and needs no additive.
+            </p>
+          </Reveal>
+          <Reveal delay={0.06}>
+            <h2 className="display text-[length:var(--step-3)]">What we don&apos;t do.</h2>
+            <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">
+              No adhesives, no liner sheets, no post processing. We&apos;ll happily point you to partners who handle those.
+            </p>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section tone="card" tight>
+        <MilConverter />
+      </Section>
+
+      <CtaBand title="Tell us what the film has to do." body="We'll match a film and send samples, usually within two days." action="Request samples" secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
+      <Related keys={["matte", "processing", "checklist"]} />
+    </>
+  );
+}
