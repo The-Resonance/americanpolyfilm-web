@@ -85,7 +85,7 @@ export function PacketForm() {
         {status === "sending" ? <Spinner className="size-4" /> : null}
         {status === "sending" ? "Sending" : "Send me the packet"}
       </button>
-      <p className="text-[0.8125rem] leading-[1.5] text-muted-foreground">We use your email to send the packet and answer questions about it. Nothing else.</p>
+      <p className="text-[0.875rem] leading-[1.5] text-muted-foreground">We use your email to send the packet and answer questions about it. Nothing else.</p>
     </form>
   );
 }

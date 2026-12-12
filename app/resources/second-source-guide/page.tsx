@@ -64,7 +64,7 @@ export default function SecondSourcePage() {
               </div>
               <div className="md:col-span-4 md:col-start-9">
                 <div className="bg-accent p-6">
-                  <p className="text-[0.8125rem] font-medium text-primary">What to ask for</p>
+                  <p className="text-[0.875rem] font-medium text-primary">What to ask for</p>
                   <p className="mt-2 leading-[1.55]">{s.ask}</p>
                 </div>
               </div>

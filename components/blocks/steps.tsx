@@ -13,7 +13,7 @@ export function Steps({ steps, className, tone = "paper" }: { steps: Step[]; cla
           <div className={cn("flex items-center gap-4 border-t pt-5", tone === "ink" ? "border-ink-line" : "border-foreground")}>
             <span className={cn("num display text-[length:var(--step-3)]", tone === "ink" ? "text-primary" : "text-primary")}>{String(i + 1).padStart(2, "0")}</span>
           </div>
-          <h3 className="mt-5 text-[length:var(--step-1)] leading-snug tracking-[-0.01em]">{s.title}</h3>
+          <h3 className="mt-5 text-[length:var(--fs-lead)] leading-snug tracking-[-0.01em]">{s.title}</h3>
           <div className={cn("mt-3 leading-[1.6]", tone === "ink" ? "text-ink-muted" : "text-muted-foreground")}>{s.body}</div>
           {s.note ? <p className={cn("label mt-4", tone === "ink" ? "text-ink-foreground" : "text-foreground")}>{s.note}</p> : null}
         </Reveal>
@@ -31,7 +31,7 @@ export function Timeline({ steps }: { steps: Step[] }) {
           <span className="num display relative pt-6 text-[length:var(--step-3)] text-primary">
             {String(i + 1).padStart(2, "0")}
           </span>
-          <h3 className="border-t border-border pt-7 text-[length:var(--step-1)] leading-snug">{s.title}</h3>
+          <h3 className="border-t border-border pt-7 text-[length:var(--fs-lead)] leading-snug">{s.title}</h3>
           <div className="col-start-2 pb-8 pt-2 leading-[1.6] text-muted-foreground md:col-start-3 md:border-t md:border-border md:pt-7">{s.body}</div>
         </Reveal>
       ))}

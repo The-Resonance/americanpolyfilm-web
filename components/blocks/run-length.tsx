@@ -36,7 +36,7 @@ export function RunLength() {
             { k: "Gauge", u: "mil", v: mil, set: setMil },
           ].map((f) => (
             <label key={f.k} htmlFor={`${id}-${f.k}`} className="flex flex-col gap-2">
-              <span className="text-[0.9375rem] font-medium">{f.k}</span>
+              <span className="text-[0.875rem] font-medium">{f.k}</span>
               <span className="relative">
                 <input
                   id={`${id}-${f.k}`}
@@ -50,7 +50,7 @@ export function RunLength() {
             </label>
           ))}
         </div>
-        <p className="mt-8 text-[0.9375rem] leading-[1.6] text-muted-foreground">
+        <p className="mt-8 text-[0.875rem] leading-[1.6] text-muted-foreground">
           A planning estimate at a density of about 1.2 g/cm³. Grades vary, so your quote states the minimum in yards for your exact spec.
         </p>
       </div>
@@ -58,7 +58,7 @@ export function RunLength() {
         <p className="label text-ink-muted">Roughly</p>
         {yards && sqyd ? (
           <div>
-            <p className="num display text-[length:var(--step-6)]">{Math.round(yards).toLocaleString("en-US")}</p>
+            <p className="num display text-[length:var(--fs-h1)]">{Math.round(yards).toLocaleString("en-US")}</p>
             <p className="mt-2 font-mono text-primary">linear yards</p>
             <p className="num mt-8 text-ink-muted">About {Math.round(sqyd).toLocaleString("en-US")} square yards of film</p>
           </div>

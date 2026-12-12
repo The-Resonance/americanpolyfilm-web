@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUp } from "lucide-react";
 import { contact, nav, pages, primaryCta, type PageKey } from "@/lib/site";
 import { ApiMark } from "./logo";
 import { ActionLink } from "./action-link";
+import { BrandBars } from "@/components/elements/brand-bars";
 
 const magnets: { k: PageKey; label: string; line: string }[] = [
   { k: "filmFinder", label: "Tool", line: "Find your film" },
@@ -26,8 +27,8 @@ export function SiteFooter() {
       {/* Statement */}
       <div className="shell flex flex-col gap-10 pt-28 md:flex-row md:items-end md:justify-between md:pt-40">
         <div>
-          <p className="label text-film">Start your project</p>
-          <p className="display mt-6 text-[length:clamp(2.5rem,1.4rem+4vw,5.5rem)] leading-[0.98] text-white">
+          <p className="label flex items-center gap-2.5 text-film"><BrandBars />Start your project</p>
+          <p className="display mt-6 text-[length:var(--fs-h1)] leading-[0.98] text-white">
             The film shows up.
             <br />
             The date holds.
@@ -49,8 +50,8 @@ export function SiteFooter() {
           {magnets.map((m, i) => (
             <li key={m.k} className={`border-white/15 ${i % 2 === 0 ? "border-r" : ""} max-lg:[&:nth-child(-n+2)]:border-b ${i < 3 ? "lg:border-r" : "lg:border-r-0"}`}>
               <Link href={pages[m.k].href} className={`group flex h-full flex-col gap-3 py-6 ${i % 2 === 0 ? "pr-4" : "pl-4"} ${i === 0 ? "lg:pl-0 lg:pr-6" : "lg:px-6"}`}>
-                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-film">{m.label}</span>
-                <span className="flex items-start justify-between gap-3 text-[0.9375rem] leading-snug text-white">
+                <span className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-film">{m.label}</span>
+                <span className="flex items-start justify-between gap-3 text-[0.875rem] leading-snug text-white">
                   {m.line}
                   <ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0 text-white/50 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-white" strokeWidth={1.25} />
                 </span>
@@ -67,7 +68,7 @@ export function SiteFooter() {
 
       {/* Links and legal */}
       <div className="shell">
-        <div className="mt-10 grid gap-8 border-t border-white/15 py-8 font-mono text-[0.6875rem] uppercase tracking-[0.06em] md:mt-14 lg:grid-cols-12 lg:items-start">
+        <div className="mt-10 grid gap-8 border-t border-white/15 py-8 font-mono text-[0.75rem] uppercase tracking-[0.06em] md:mt-14 lg:grid-cols-12 lg:items-start">
           <address className="not-italic leading-[1.8] text-white/60 lg:col-span-4">
             {contact.street}, {contact.city}
             <br />
@@ -76,7 +77,7 @@ export function SiteFooter() {
             </a>
           </address>
           <nav aria-label="Footer" className="lg:col-span-5">
-            <ul className="grid grid-cols-3 gap-x-6 gap-y-3 text-white/80">
+            <ul className="grid grid-cols-3 gap-x-6 gap-y-3 font-sans text-[0.875rem] normal-case tracking-normal text-white/85">
               {nav.map((g) => (
                 <li key={g.label}>
                   <Link href={g.href} className="transition-colors hover:text-white">

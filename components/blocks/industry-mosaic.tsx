@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { industryImages, industryKeys, pages } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/reveal";
@@ -44,10 +43,9 @@ export function IndustryMosaic() {
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
             <div className="on-ink absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 text-ink-foreground md:p-8">
               <div>
-                <h3 className={cn("display", i === 0 ? "text-[length:var(--step-5)]" : i === 2 || i === 3 ? "text-[length:var(--step-2)] leading-[1.05]" : "text-[length:var(--step-3)]")}>{pages[k].title}</h3>
-                <p className="mt-3 max-w-[34ch] text-[0.9375rem] leading-snug text-ink-foreground/85">{lines[k]}</p>
+                <h3 className={cn("display decoration-1 underline-offset-[0.12em] group-hover:underline", i === 0 ? "text-[length:var(--fs-h2)]" : i === 2 || i === 3 ? "text-[length:var(--fs-h3)] leading-[1.05]" : "text-[length:var(--step-3)]")}>{pages[k].title}</h3>
+                <p className="mt-3 max-w-[34ch] text-[0.875rem] leading-snug text-ink-foreground/85">{lines[k]}</p>
               </div>
-              <ArrowRight aria-hidden className="size-6 shrink-0 text-film transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.25} />
             </div>
           </Link>
         </Reveal>

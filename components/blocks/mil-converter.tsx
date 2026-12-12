@@ -60,12 +60,12 @@ export function MilConverter() {
             value={[Math.min(Math.max(mil, 1), 40)]}
             onValueChange={([v]) => fromMil(String(v))}
           />
-          <div className="num mt-3 flex justify-between font-mono text-[0.8125rem] text-muted-foreground">
+          <div className="num mt-3 flex justify-between font-mono text-[0.875rem] text-muted-foreground">
             <span>1 mil</span>
             <span>40 mil</span>
           </div>
         </div>
-        <p className="mt-8 text-[0.9375rem] text-muted-foreground" aria-live="polite">
+        <p className="mt-8 text-[0.875rem] text-muted-foreground" aria-live="polite">
           {outOfRange
             ? "That is outside the 1 to 40 mil we run. Tell us what the film has to do and we'll say what's possible."
             : `1 mil is 0.0254 mm, or 25.4 microns. ${fmt(mil, 2)} mil is ${fmt(mil * 25.4, 1)} microns.`}

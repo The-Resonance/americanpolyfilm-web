@@ -17,7 +17,7 @@ export default function SpecPage() {
         <div className="shell grid gap-12 pb-20 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <nav aria-label="Breadcrumb" className="text-[0.8125rem] text-muted-foreground">
+              <nav aria-label="Breadcrumb" className="text-[0.875rem] text-muted-foreground">
                 {crumbs().map((c) => (
                   <Link key={c.href} href={c.href} className="hover:underline">
                     {c.label}
@@ -25,14 +25,14 @@ export default function SpecPage() {
                 ))}
               </nav>
               <Reveal>
-                <p className="mt-10 flex items-baseline gap-3 font-mono text-[0.9375rem] leading-snug text-muted-foreground md:mt-16">
+                <p className="mt-10 flex items-baseline gap-3 font-mono text-[0.875rem] leading-snug text-muted-foreground md:mt-16">
                   <span aria-hidden className="label shrink-0 bg-ink px-1.5 py-0.5 text-ink-foreground">
                     Q
                   </span>
                   <span>{pages.spec.question}</span>
                 </p>
-                <h1 className="display mt-8 text-[length:var(--step-6)]">Send your spec for a quote.</h1>
-                <p className="mt-7 text-[length:var(--step-1)] leading-[1.5] text-muted-foreground">
+                <h1 className="display mt-8 text-[length:var(--fs-h1)]">Send your spec for a quote.</h1>
+                <p className="mt-7 text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">
                   Only your name and work email are required, so leave blank anything you don&apos;t know yet. Your quote states the minimum, the price and the
                   ship date.
                 </p>

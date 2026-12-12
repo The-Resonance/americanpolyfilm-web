@@ -51,7 +51,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn("max-w-[44rem]", className)}>
-      <h2 className={cn("display", size === "lg" ? "text-[length:var(--step-5)]" : "text-[length:var(--step-4)]")}>{title}</h2>
+      <h2 className={cn("display", size === "lg" ? "text-[length:var(--fs-h2)]" : "text-[length:var(--step-4)]")}>{title}</h2>
       {intro ? <div className={cn("mt-5 text-[1.0625rem] leading-[1.6]", muted)}>{intro}</div> : null}
     </Reveal>
   );

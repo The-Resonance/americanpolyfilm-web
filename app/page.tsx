@@ -100,7 +100,7 @@ export default function HomePage() {
                     {g.mark}
                   </span>
                   <span className="display text-[length:var(--fs-h2)] leading-none md:col-span-3">{g.name}</span>
-                  <span className="font-mono text-[0.8125rem] uppercase tracking-[0.04em] text-ink-foreground/70 md:col-span-2">{g.survives}</span>
+                  <span className="font-mono text-[0.875rem] uppercase tracking-[0.04em] text-ink-foreground/70 md:col-span-2">{g.survives}</span>
                   <span className="max-w-[46ch] leading-[1.55] text-ink-foreground/85 md:col-span-4">{g.line}</span>
                   <ArrowRight aria-hidden className="hidden size-5 justify-self-end text-film transition-transform duration-300 group-hover:translate-x-1 md:col-span-1 md:block" strokeWidth={1.25} />
                 </Link>
@@ -129,7 +129,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="label text-muted-foreground">Making TPU film in Branford since 1998</p>
-            <p className="display mt-6 text-[length:var(--fs-h2)] leading-[1.04]">&ldquo;Everybody who works here is in quality.&rdquo;</p>
+            <p className="display mt-6 text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
             <SpecReadout
               tone="paper"
               className="mt-12 border-t border-border pt-8"
@@ -153,7 +153,7 @@ export default function HomePage() {
               <ol className="mt-12 grid gap-8 border-t border-border pt-8">
                 {steps.map((s, i) => (
                   <Reveal as="li" key={s.title} delay={i * 0.06} className="grid grid-cols-[3rem_1fr] gap-4">
-                    <span className="num font-mono text-[0.8125rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="num font-mono text-[0.875rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
                     <div>
                       <h3 className="text-[length:var(--fs-h3)] tracking-[-0.015em]">{s.title}</h3>
                       <p className="mt-2 max-w-[42ch] leading-[1.6] text-muted-foreground">{s.body}</p>
@@ -182,7 +182,7 @@ export default function HomePage() {
               <Link href={pages[t.k].href} className="group on-ink relative flex aspect-[4/5] flex-col justify-between overflow-hidden bg-ink p-8 text-ink-foreground md:aspect-[3/4]">
                 <Image src={t.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.85),rgba(2,14,29,0.15)_55%,rgba(2,14,29,0.6))]" />
-                <h3 className="display relative max-w-[16ch] text-[length:clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-[1.08]">{t.title}</h3>
+                <h3 className="display relative max-w-[16ch] text-[length:var(--step-3)] leading-[1.08]">{t.title}</h3>
                 <span className="relative inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.04em]">
                   {t.cta}
                   <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.25} />

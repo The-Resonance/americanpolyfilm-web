@@ -152,7 +152,7 @@ export function FilmFinder() {
             <span key={i} className={cn("h-1 w-8 transition-colors duration-300 sm:w-12", i < step ? "bg-brand" : i === step ? "bg-foreground" : "bg-border")} />
           ))}
         </div>
-        <p className="num font-mono text-[0.8125rem] text-muted-foreground" aria-live="polite">
+        <p className="num font-mono text-[0.875rem] text-muted-foreground" aria-live="polite">
           {done ? "Your starting point" : `${step + 1} of ${questions.length}`}
         </p>
       </div>
@@ -203,14 +203,14 @@ export function FilmFinder() {
                 { k: "Finish", v: result.finish, n: null },
               ].map((r) => (
                 <div key={r.k} className="bg-card p-6 first:pl-0 sm:first:pl-0">
-                  <dt className="text-[0.8125rem] text-muted-foreground">{r.k}</dt>
+                  <dt className="text-[0.875rem] text-muted-foreground">{r.k}</dt>
                   <dd className={cn("mt-2 leading-[1.5]", r.n && "")}>{r.v}</dd>
-                  {r.n ? <dd className="mt-2 text-[0.9375rem] leading-[1.5] text-muted-foreground">{r.n}</dd> : null}
+                  {r.n ? <dd className="mt-2 text-[0.875rem] leading-[1.5] text-muted-foreground">{r.n}</dd> : null}
                 </div>
               ))}
             </dl>
 
-            <p className="mt-10 max-w-[60ch] border-l-2 border-brand pl-5 text-[0.9375rem] leading-[1.6] text-muted-foreground">
+            <p className="mt-10 max-w-[60ch] border-l-2 border-brand pl-5 text-[0.875rem] leading-[1.6] text-muted-foreground">
               This is a starting point, not a spec. Our engineers confirm the grade with you, and samples settle what a page can&apos;t.
             </p>
 

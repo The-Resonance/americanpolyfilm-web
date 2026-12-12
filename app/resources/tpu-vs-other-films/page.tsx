@@ -86,7 +86,7 @@ export default function TpuVsOtherPage() {
               <div key={c} className="contents">
                 <div className="bg-background p-6 pl-0 font-medium">{c}</div>
                 {materials.map((m) => (
-                  <div key={m.name + c} className={cn("p-6 text-[0.9375rem] leading-[1.55]", m.ours ? "bg-accent text-foreground" : "bg-card text-muted-foreground")}>
+                  <div key={m.name + c} className={cn("p-6 text-[0.875rem] leading-[1.55]", m.ours ? "bg-accent text-foreground" : "bg-card text-muted-foreground")}>
                     {m.rows[c]}
                   </div>
                 ))}
@@ -94,7 +94,7 @@ export default function TpuVsOtherPage() {
             ))}
             <div className="bg-background p-6 pl-0 font-medium">Best for</div>
             {materials.map((m) => (
-              <div key={m.name + "best"} className={cn("p-6 text-[0.9375rem] font-medium leading-[1.55]", m.ours ? "bg-accent" : "bg-card")}>
+              <div key={m.name + "best"} className={cn("p-6 text-[0.875rem] font-medium leading-[1.55]", m.ours ? "bg-accent" : "bg-card")}>
                 {m.best}
               </div>
             ))}
@@ -108,7 +108,7 @@ export default function TpuVsOtherPage() {
               <dl className="mt-6 grid gap-4">
                 {criteria.map((c) => (
                   <div key={c}>
-                    <dt className={cn("text-[0.8125rem]", m.ours ? "text-brand-foreground/75" : "text-muted-foreground")}>{c}</dt>
+                    <dt className={cn("text-[0.875rem]", m.ours ? "text-brand-foreground/75" : "text-muted-foreground")}>{c}</dt>
                     <dd className="mt-1 leading-[1.5]">{m.rows[c]}</dd>
                   </div>
                 ))}

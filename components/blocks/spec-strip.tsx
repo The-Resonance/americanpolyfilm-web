@@ -21,8 +21,8 @@ export function SpecStrip({ specs, tone = "ink" }: { specs: Spec[]; tone?: "ink"
           <dt className={cn("label", tone === "ink" ? "text-ink-muted" : "text-muted-foreground")}>{s.label}</dt>
           <dd className="flex flex-col gap-2">
             <span className="num display text-[length:var(--step-3)] xl:whitespace-nowrap">{s.value}</span>
-            <span className={cn("font-mono text-[0.9375rem]", tone === "ink" ? "text-primary" : "text-primary")}>{s.unit}</span>
-            <span className={cn("text-[0.9375rem] leading-snug", tone === "ink" ? "text-ink-muted" : "text-muted-foreground")}>{s.note}</span>
+            <span className={cn("font-mono text-[0.875rem]", tone === "ink" ? "text-primary" : "text-primary")}>{s.unit}</span>
+            <span className={cn("text-[0.875rem] leading-snug", tone === "ink" ? "text-ink-muted" : "text-muted-foreground")}>{s.note}</span>
           </dd>
         </Reveal>
       ))}

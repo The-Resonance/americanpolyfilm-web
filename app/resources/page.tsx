@@ -49,7 +49,7 @@ export default function ResourcesPage() {
           <Reveal delay={0.05} className="md:col-span-5">
             <Link href={pages.pilotRun.href} className="group flex h-full flex-col justify-between gap-10 bg-card p-8 shadow-[inset_0_0_0_1px_var(--border)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_var(--brand)]">
               <div>
-                <h2 className="display text-[length:var(--fs-h3)] md:text-[1.75rem]">Pilot run planner</h2>
+                <h2 className="display text-[length:var(--fs-h3)] md:text-[length:var(--step-3)]">Pilot run planner</h2>
                 <p className="mt-3 leading-[1.6] text-muted-foreground">Parts and gauge in. Pounds, square yards and roll length out.</p>
               </div>
               <span className="inline-flex items-center gap-2 font-medium text-primary">
@@ -61,7 +61,7 @@ export default function ResourcesPage() {
           <Reveal delay={0.1} className="md:col-span-5">
             <Link href={pages.checklist.href} className="group flex h-full flex-col justify-between gap-10 bg-ink p-8 text-ink-foreground">
               <div>
-                <h2 className="display text-[length:var(--fs-h3)] md:text-[1.75rem]">The TPU film checklist</h2>
+                <h2 className="display text-[length:var(--fs-h3)] md:text-[length:var(--step-3)]">The TPU film checklist</h2>
                 <p className="mt-3 leading-[1.6] text-ink-muted">Ten things a spec needs, with what each one changes. Print it or work through it here.</p>
               </div>
               <span className="inline-flex items-center gap-2 font-medium">

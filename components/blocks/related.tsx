@@ -14,7 +14,7 @@ export function Related({ keys, title = "Related questions" }: { keys: PageKey[]
             <li key={k} className="border-t border-border last:border-b">
               <Link href={pages[k].href} className="group grid items-center gap-2 py-6 md:grid-cols-[1fr_auto] md:gap-8">
                 <span>
-                  <span className="block text-[length:var(--step-1)] tracking-[-0.01em] transition-colors group-hover:text-primary">
+                  <span className="block text-[length:var(--fs-lead)] tracking-[-0.01em] transition-colors group-hover:text-primary">
                     {pages[k].question}
                   </span>
                   <span className="mt-1 block text-muted-foreground">{pages[k].title}</span>

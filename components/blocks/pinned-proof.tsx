@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BrandBars } from "@/components/elements/brand-bars";
 
 type Proof = { index: string; title: string; body: string; fact: string };
 
@@ -35,7 +36,8 @@ export function PinnedProof() {
         <Image src="/media/film-light.webp" alt="" aria-hidden fill sizes="100vw" className="object-cover object-[60%_40%]" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,14,29,0.92)_0%,rgba(2,14,29,0.7)_42%,rgba(2,14,29,0.05)_100%)]" />
         <div className="shell absolute inset-x-0 top-24 md:top-28">
-          <h2 id="proof-heading" className="label text-film">
+          <h2 id="proof-heading" className="label flex items-center gap-2.5 text-film">
+            <BrandBars />
             Why teams switch to us
           </h2>
         </div>
@@ -49,9 +51,9 @@ export function PinnedProof() {
                 <p className="num font-mono text-[0.75rem] tracking-[0.06em] text-white/60">
                   {p.index} <span className="text-white/30">/ 03</span>
                 </p>
-                <p className="display mt-6 text-balance text-[length:clamp(2.25rem,1.3rem+3.6vw,4.75rem)] leading-[1]">{p.title}</p>
+                <p className="display mt-6 text-balance text-[length:var(--fs-h1)] leading-[1]">{p.title}</p>
                 <p className="mt-6 max-w-[42ch] text-pretty text-[length:var(--fs-lead)] leading-[1.5] text-white/80">{p.body}</p>
-                <p className="mt-10 inline-block border-t border-film pt-3 font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-film">{p.fact}</p>
+                <p className="mt-10 inline-block border-t border-film pt-3 font-mono text-[0.875rem] uppercase tracking-[0.06em] text-film">{p.fact}</p>
               </div>
             </div>
           </div>

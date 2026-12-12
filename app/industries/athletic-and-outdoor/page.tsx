@@ -46,7 +46,7 @@ export default function OutdoorPage() {
           </div>
           <div className="bleed-r py-20 md:py-28 lg:pl-16">
             <p className="label text-primary">One of our favorite projects</p>
-            <h2 className="display mt-6 max-w-[16ch] text-[length:var(--step-5)]">It started with a phone call.</h2>
+            <h2 className="display mt-6 max-w-[16ch] text-[length:var(--fs-h2)]">It started with a phone call.</h2>
             <dl className="mt-12 max-w-xl">
               {story.map((s) => (
                 <Reveal key={s.k} className="grid grid-cols-[7rem_1fr] gap-6 border-t border-ink-line py-5">

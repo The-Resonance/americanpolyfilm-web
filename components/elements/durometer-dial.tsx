@@ -77,7 +77,7 @@ export function DurometerDial({ tone = "paper", className }: { tone?: "paper" | 
           Shore A
         </text>
       </svg>
-      <dl className={cn("grid gap-5 text-[0.9375rem] leading-[1.55]", onInk ? "text-ink-muted" : "text-muted-foreground")}>
+      <dl className={cn("grid gap-5 text-[0.875rem] leading-[1.55]", onInk ? "text-ink-muted" : "text-muted-foreground")}>
         <div className="grid grid-cols-[3rem_1fr] gap-3">
           <dt className="num font-mono text-primary">70</dt>
           <dd>Softer. The lower end feels soft against skin.</dd>

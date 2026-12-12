@@ -51,7 +51,7 @@ export function LoopVideo({ src, poster, label, className }: { src: string; post
       <button
         type="button"
         onClick={toggle}
-        className="absolute bottom-4 right-4 inline-flex h-10 items-center gap-2 bg-ink/80 px-3 text-[0.8125rem] font-medium text-ink-foreground backdrop-blur transition-colors hover:bg-ink"
+        className="absolute bottom-4 right-4 inline-flex h-10 items-center gap-2 bg-ink/80 px-3 text-[0.875rem] font-medium text-ink-foreground backdrop-blur transition-colors hover:bg-ink"
         aria-label={playing ? "Pause video" : "Play video"}
       >
         {playing ? <Pause aria-hidden className="size-3.5" /> : <Play aria-hidden className="size-3.5" />}

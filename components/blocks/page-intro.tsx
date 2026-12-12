@@ -1,3 +1,4 @@
+import { BrandBars } from "@/components/elements/brand-bars";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -33,7 +34,7 @@ export function PageIntro({
         <div className={cn(variant === "split" && media ? "lg:col-span-7" : "")}>
           {crumbs.length ? (
             <nav aria-label="Breadcrumb">
-              <ol className={cn("flex flex-wrap items-center gap-2 text-[0.8125rem]", blue ? "text-brand-foreground/80" : "text-muted-foreground")}>
+              <ol className={cn("flex flex-wrap items-center gap-2 text-[0.875rem]", blue ? "text-brand-foreground/80" : "text-muted-foreground")}>
                 {crumbs.map((c, i) => (
                   <li key={c.href} className="flex items-center gap-2">
                     {i > 0 ? <span aria-hidden>/</span> : null}
@@ -47,7 +48,7 @@ export function PageIntro({
           ) : null}
           <Reveal>
             <p className={cn("label mt-10 flex max-w-[60ch] items-baseline gap-3 md:mt-16", blue ? "text-brand-foreground/85" : "text-muted-foreground")}>
-              <span aria-hidden className={cn("inline-block h-px w-6 shrink-0 translate-y-[-0.3em]", blue ? "bg-brand-foreground/70" : "bg-brand")} />
+              <BrandBars className={cn("translate-y-[0.05em]", blue ? "text-brand-foreground/80" : "text-primary")} />
               <span>{question}</span>
             </p>
           </Reveal>
@@ -56,7 +57,7 @@ export function PageIntro({
           </Reveal>
           {lede ? (
             <Reveal delay={0.12}>
-              <div className={cn("measure mt-7 text-[length:var(--step-1)] leading-[1.5]", blue ? "text-brand-foreground/90" : "text-muted-foreground")}>{lede}</div>
+              <div className={cn("measure mt-7 text-[length:var(--fs-lead)] leading-[1.5]", blue ? "text-brand-foreground/90" : "text-muted-foreground")}>{lede}</div>
             </Reveal>
           ) : null}
           {children ? (

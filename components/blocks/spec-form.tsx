@@ -207,7 +207,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             />
             <span>
               <span className="font-medium">Send me a sample too</span>
-              <span className="block text-[0.9375rem] text-muted-foreground">About two square yards of in stock film, shipped within two business days.</span>
+              <span className="block text-[0.875rem] text-muted-foreground">About two square yards of in stock film, shipped within two business days.</span>
             </span>
           </label>
         </div>
@@ -236,7 +236,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
               "Start your project"
             )}
           </button>
-          <p className="text-[0.9375rem] text-muted-foreground">A person replies within one business day, not an auto reply.</p>
+          <p className="text-[0.875rem] text-muted-foreground">A person replies within one business day, not an auto reply.</p>
         </div>
       </fieldset>
     </form>
@@ -246,10 +246,10 @@ export function SpecForm({ compact }: { compact?: boolean }) {
 function Step({ n, title, hint }: { n: string; title: string; hint?: string }) {
   return (
     <div className="flex gap-5">
-      <span className="num font-mono text-[0.9375rem] text-primary">{n}</span>
+      <span className="num font-mono text-[0.875rem] text-primary">{n}</span>
       <div>
-        <p className="text-[length:var(--step-1)] leading-snug">{title}</p>
-        {hint ? <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">{hint}</p> : null}
+        <p className="text-[length:var(--fs-lead)] leading-snug">{title}</p>
+        {hint ? <p className="mt-1.5 text-[0.875rem] text-muted-foreground">{hint}</p> : null}
       </div>
     </div>
   );
@@ -279,7 +279,7 @@ function TextField({
 }) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={id} className="text-[0.9375rem] font-medium">
+      <label htmlFor={id} className="text-[0.875rem] font-medium">
         {label}
         {required ? <span className="text-primary"> *</span> : null}
       </label>
@@ -306,7 +306,7 @@ function TextField({
 function NumberField({ id, name, label, unit, hint }: { id: string; name: string; label: string; unit: string; hint?: string }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-[0.9375rem] font-medium">
+      <label htmlFor={id} className="text-[0.875rem] font-medium">
         {label}
       </label>
       <div className="relative">
@@ -314,7 +314,7 @@ function NumberField({ id, name, label, unit, hint }: { id: string; name: string
         <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-[0.875rem] text-muted-foreground">{unit}</span>
       </div>
       {hint ? (
-        <p id={`${id}-hint`} className="text-[0.8125rem] text-muted-foreground">
+        <p id={`${id}-hint`} className="text-[0.875rem] text-muted-foreground">
           {hint}
         </p>
       ) : null}
@@ -325,7 +325,7 @@ function NumberField({ id, name, label, unit, hint }: { id: string; name: string
 function TextArea({ id, name, label, placeholder }: { id: string; name: string; label: string; placeholder?: string }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-[0.9375rem] font-medium">
+      <label htmlFor={id} className="text-[0.875rem] font-medium">
         {label}
       </label>
       <textarea id={id} name={name} rows={4} placeholder={placeholder} className={cn(inputCls, "h-auto py-3 leading-relaxed")} />
@@ -348,13 +348,13 @@ function Choice({
 }) {
   return (
     <fieldset>
-      <legend className="text-[0.9375rem] font-medium">{legend}</legend>
+      <legend className="text-[0.875rem] font-medium">{legend}</legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {options.map((o) => (
           <label
             key={o}
             className={cn(
-              "inline-flex h-11 cursor-pointer items-center border px-4 text-[0.9375rem] transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
+              "inline-flex h-11 cursor-pointer items-center border px-4 text-[0.875rem] transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
               value === o ? "border-ink bg-ink text-ink-foreground" : "border-input bg-background hover:border-foreground/50",
             )}
           >
