@@ -1,10 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { pages } from "@/lib/site";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { HeroVideo } from "@/components/blocks/hero-video";
 import { ResistanceMarks } from "@/components/elements/spec-readout";
-import { Seal } from "@/components/elements/seal";
 
 const specs = [
   { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
@@ -13,72 +13,79 @@ const specs = [
 ];
 
 /**
- * The approved homepage from the Melt Strength concept (Figma, laptop
- * mockup): the film render full bleed, a light headline on the left, the seal
- * bottom left, and on the right a white card with a plant photo and the two
- * asks sitting on the electric blue spec panel.
+ * Home hero after the T1 Energy reference: real footage of the line full
+ * screen, the header floating over it, the headline set light at the bottom
+ * left with one ask, and a small card bottom right that leads to the
+ * checklist. Square corners, as in the APi brand. Under it, the electric blue
+ * spec band from the Melt Strength boards.
  */
 export function HomeHero() {
   return (
-    <section className="on-ink relative overflow-hidden bg-ink text-white">
-      <HeroVideo src="/media/hero-film.mp4" poster="/media/hero-film-poster.jpg" controlClassName="right-[var(--gutter)] top-6" />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgba(2,14,29,0.72)_0%,rgba(2,14,29,0.35)_42%,rgba(2,14,29,0)_70%)]" />
+    <>
+      <section className="on-ink relative -mt-16 h-[100svh] min-h-[600px] overflow-hidden bg-ink text-white md:-mt-[72px] md:min-h-[680px]">
+        <HeroVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.45)_0%,rgba(2,14,29,0)_22%,rgba(2,14,29,0)_45%,rgba(2,14,29,0.72)_100%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0)_30%,rgba(2,14,29,0.55)_55%,rgba(2,14,29,0.6)_100%)] md:hidden" />
 
-      <div className="shell relative grid min-h-[calc(100svh-4rem)] gap-12 pb-20 pt-16 md:min-h-[calc(100svh-72px)] md:pt-24 lg:grid-cols-12 lg:gap-8 lg:pb-0">
-        <div className="flex flex-col lg:col-span-6 lg:pb-16">
-          <Reveal>
-            <h1 className="display text-[length:var(--fs-display)] leading-[0.98] tracking-[-0.03em]">TPU film, made to order.</h1>
-            <p className="display mt-5 max-w-[19ch] text-[length:var(--fs-h3)] leading-[1.3] tracking-[-0.01em] text-white/70">From your first sample to full production.</p>
-          </Reveal>
-          <Reveal delay={0.1} className="mt-10 max-w-[38ch]">
-            <p className="text-[length:var(--fs-lead)] leading-[1.5] text-white/85">
-              The real question is which supplier will make your film, in your quantity, and still pick up the phone. We will.
-            </p>
-          </Reveal>
-          <Seal className="mt-auto hidden w-24 pt-12 text-white/80 lg:block" />
-        </div>
-
-        {/* The card on the spec panel, as in the Figma homepage */}
-        <Reveal delay={0.18} className="self-end lg:col-span-6 lg:col-start-7">
-          <div className="ml-auto max-w-[560px] bg-white p-3 text-ink [--primary-foreground:#ffffff] [--primary:#0066dd]">
-            <div className="relative aspect-[16/9] overflow-hidden bg-ice">
-              <Image src="/media/line.webp" alt="The blown film line on the floor in Branford" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="photo-grade object-cover" />
-              <div aria-hidden className="photo-tint" />
-            </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-2 pb-2 pt-4">
-              <ActionLink href={pages.spec.href} tone="primary">
+        <div className="shell absolute inset-x-0 bottom-0 flex flex-col gap-8 pb-8 md:flex-row md:items-end md:justify-between md:pb-14">
+          <Reveal className="max-w-[44rem]">
+            <h1 className="display text-[length:var(--fs-display)] leading-[1] tracking-[-0.03em] md:text-[clamp(3rem,1.4rem+3.6vw,5.25rem)]">TPU film, made to order.</h1>
+            <p className="mt-4 text-[length:var(--fs-lead)] leading-[1.45] text-white/80">From your first sample to full production.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <ActionLink href={pages.spec.href} tone="light">
                 Request samples
               </ActionLink>
-              <TextLink href={pages.spec.href}>Production quote</TextLink>
+              <TextLink href={pages.spec.href} className="text-white">
+                Production quote
+              </TextLink>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="mt-0 bg-brand px-6 py-7 text-white md:px-8 lg:-mr-[var(--gutter)] lg:pr-[var(--gutter)]">
-            <div className="flex flex-col gap-7 md:flex-row md:items-start md:gap-0">
-              <p className="font-mono text-[0.8125rem] uppercase leading-[1.35] tracking-[0.02em] md:w-[8.5rem] md:shrink-0">
-                TPU film made
-                <br />
-                to order
-                <br />
-                Branford, CT
-              </p>
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:gap-0">
-                {specs.map((s) => (
-                  <div key={s.label} className="md:border-l-[3px] md:border-white md:px-4">
-                    <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-white/75">{s.label}</dt>
-                    <dd className="num mt-1 whitespace-nowrap font-mono text-[1rem] leading-tight">{s.value}</dd>
-                    <dd className="mt-0.5 font-mono text-[0.6875rem] text-white/75">{s.note}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-5">
+          <Reveal delay={0.15} className="shrink-0">
+            <Link
+              href={pages.checklist.href}
+              className="group flex w-full items-stretch gap-4 bg-ink/70 p-3 backdrop-blur-md transition-colors hover:bg-ink/85 md:w-[22rem]"
+            >
+              <span className="flex flex-1 flex-col justify-between py-1 pl-1">
+                <span className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/80">
+                  <span aria-hidden className="size-1.5 bg-white" />
+                  Checklist
+                </span>
+                <span className="mt-3 text-[0.9375rem] leading-[1.35] text-white decoration-1 underline-offset-4 group-hover:underline">
+                  {pages.checklist.question}
+                </span>
+              </span>
+              <span className="relative block aspect-square w-24 shrink-0 overflow-hidden bg-ice">
+                <Image src="/media/film-light.webp" alt="" fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* The spec band from the brand boards */}
+      <section className="bg-brand text-white">
+        <div className="shell grid gap-10 py-12 md:py-14 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <p className="max-w-[36ch] text-[length:var(--fs-lead)] leading-[1.5] lg:col-span-5">
+            The real question is which supplier will make your film, in your quantity, and still pick up the phone. We will.
+          </p>
+          <div className="lg:col-span-7">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-0">
+              {specs.map((s) => (
+                <div key={s.label} className="sm:border-l-[3px] sm:border-white sm:px-5">
+                  <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-white/80">{s.label}</dt>
+                  <dd className="num mt-1 whitespace-nowrap font-mono text-[length:var(--fs-lead)] leading-tight">{s.value}</dd>
+                  <dd className="mt-0.5 font-mono text-[0.6875rem] text-white/80">{s.note}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/30 pt-5">
               <ResistanceMarks className="text-white" />
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-white/75">ISO 9001:2015</p>
+              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-white/80">ISO 9001:2015 · Branford, CT</p>
             </div>
           </div>
-        </Reveal>
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

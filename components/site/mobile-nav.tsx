@@ -24,7 +24,7 @@ export function MobileNav() {
       <SheetTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-10 items-center px-4 text-[0.875rem] text-ink shadow-[inset_0_0_0_1px_var(--input)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)] lg:hidden"
+          className="inline-flex h-10 items-center px-4 text-[0.875rem] text-ink shadow-[inset_0_0_0_1px_var(--input)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)] group-data-[over=true]/h:text-white group-data-[over=true]/h:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)] lg:hidden"
           aria-label="Open menu"
         >
           Menu
