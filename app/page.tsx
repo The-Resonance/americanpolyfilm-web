@@ -37,9 +37,10 @@ const faqs = [
 export default function HomePage() {
   return (
     <ScrollFX>
+      <div className="blueprint">
       <HomeHero />
 
-      <Section bg="#ffffff" className="bg-white">
+      <Section>
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading size="lg" title="Where our film ends up." intro="Most of it goes into single use medical products. The rest ends up in jackets, inflatables and industrial parts." />
           <TextLink href={pages.industries.href} className="shrink-0">
@@ -54,7 +55,7 @@ export default function HomePage() {
       <FilmStack />
 
       {/* Honest fit, from the copy doc */}
-      <Section bg="#ffffff" className="bg-white">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
@@ -71,7 +72,7 @@ export default function HomePage() {
       </Section>
 
       {/* The three grades as a selection table (after Formlabs): swatch, grade, what it survives, what it is used for */}
-      <section data-bg="#020e1d" className="on-ink bg-ink text-ink-foreground">
+      <section className="on-ink text-ink-foreground">
         <div className="shell py-24 md:py-36">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-8">
@@ -133,7 +134,7 @@ export default function HomePage() {
       </section>
 
       {/* Proof: the plant, and the line the team says about quality */}
-      <Section bg="#ffffff" className="bg-white">
+      <Section>
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div className="relative aspect-[4/3] overflow-hidden bg-ink">
@@ -159,7 +160,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section tone="card" id="spec" bg="#f3f8fc">
+      <Section id="spec">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -183,7 +184,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section tone="card" bg="#f3f8fc">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading title="Questions buyers ask first." />
@@ -206,6 +207,7 @@ export default function HomePage() {
           </dl>
         </div>
       </Section>
+      </div>
     </ScrollFX>
   );
 }

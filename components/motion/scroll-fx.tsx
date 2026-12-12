@@ -10,7 +10,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /**
  * Scroll choreography for the home page, driven by data attributes so the
  * markup stays plain:
- *   data-bg="#hex"     section background the page fades to while it is in view
  *   data-fx="lines"    children [data-line] rise out of a mask on load
  *   data-fx="words"    words brighten one by one as the block scrolls through
  *   data-fx="parallax" image drifts against the scroll inside its frame
@@ -28,23 +27,6 @@ export function ScrollFX({ children }: { children: React.ReactNode }) {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // 1. The page changes color as you scroll from one section to the next
-        const sections = gsap.utils.toArray<HTMLElement>("[data-bg]", el);
-        if (sections.length) {
-          gsap.set(el, { backgroundColor: sections[0].dataset.bg });
-          gsap.set(sections, { backgroundColor: "transparent" });
-          sections.forEach((s) => {
-            ScrollTrigger.create({
-              trigger: s,
-              start: "top 60%",
-              end: "bottom 60%",
-              onToggle: (self) => {
-                if (self.isActive) gsap.to(el, { backgroundColor: s.dataset.bg, duration: 0.7, ease: "power2.out", overwrite: "auto" });
-              },
-            });
-          });
-        }
-
         // 2. Masked line reveal for the hero headline
         gsap.utils.toArray<HTMLElement>("[data-fx='lines']", el).forEach((block) => {
           gsap.from(block.querySelectorAll("[data-line]"), {

@@ -1,7 +1,8 @@
 import { pages } from "@/lib/site";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
-import { HeroVideo } from "@/components/blocks/hero-video";
+import { ElasticFilm } from "@/components/blocks/elastic-film";
+import { DimensionLine } from "@/components/elements/dimension-line";
 
 const specs = [
   { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
@@ -17,7 +18,7 @@ const specs = [
  */
 export function HomeHero() {
   return (
-    <section data-bg="#020e1d" className="on-ink bg-ink text-ink-foreground">
+    <section className="on-ink text-ink-foreground">
       <div className="shell pb-16 pt-16 md:pb-24 md:pt-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <Reveal className="lg:col-span-8">
@@ -47,10 +48,19 @@ export function HomeHero() {
           </Reveal>
         </div>
 
-        {/* The sheet: film in a framed cell, specs as the row under it */}
-        <Reveal delay={0.2} className="mt-14 border border-white/15 md:mt-20">
+        {/* The sheet: the film itself in a framed cell, drawn like a blueprint, specs as the row under it */}
+        <Reveal delay={0.2} className="mt-14 md:mt-20">
+          <DimensionLine label="Width, up to 100 in" className="mb-3 text-film/80" />
+          <div className="relative border border-white/15">
           <div className="relative aspect-square overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9]">
-            <HeroVideo src="/media/hero-film.mp4" poster="/media/hero-film-poster.jpg" />
+            <ElasticFilm poster="/media/hero-film-poster.jpg" video="/media/hero-film.mp4" className="absolute inset-0 h-full w-full cursor-crosshair" />
+            <p className="pointer-events-none absolute left-4 top-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/70 [text-shadow:0_1px_10px_rgba(2,14,29,0.8)] md:left-6 md:top-6">Fig. 01 · Blown TPU film</p>
+            <p className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2.5 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/80 [text-shadow:0_1px_10px_rgba(2,14,29,0.8)] md:bottom-6 md:left-6">
+              <span aria-hidden className="relative flex size-2.5"><span className="absolute inset-0 animate-ping rounded-full bg-film/60 motion-reduce:hidden" /><span className="relative size-2.5 rounded-full bg-film" /></span>
+              <span className="sm:hidden">Touch the film</span>
+              <span className="hidden sm:inline">Push the film</span>
+            </p>
+            <p className="num pointer-events-none absolute bottom-4 right-4 hidden font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white/70 [text-shadow:0_1px_10px_rgba(2,14,29,0.8)] sm:block md:bottom-6 md:right-6">41.28° N · 72.82° W</p>
           </div>
           <dl className="grid grid-cols-2 border-t border-white/15 lg:grid-cols-4">
             {specs.map((s, i) => (
@@ -64,6 +74,7 @@ export function HomeHero() {
               </div>
             ))}
           </dl>
+          </div>
         </Reveal>
       </div>
     </section>
