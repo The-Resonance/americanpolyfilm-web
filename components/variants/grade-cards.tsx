@@ -21,10 +21,10 @@ export function GradeCards() {
           Three grades. <span className="text-ink/40">Pick by what the product has to survive.</span>
         </h2>
       </div>
-      <div className="grid border-y border-border md:grid-cols-3">
+      <div className="grid border-y border-border lg:grid-cols-3">
         {grades.map((g, i) => (
-          <div key={g.name} className={`flex min-w-0 flex-col ${i > 0 ? "border-t border-border md:border-l md:border-t-0" : ""}`}>
-            <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6 md:p-8">
+          <div key={g.name} className={`flex min-w-0 flex-col ${i > 0 ? "border-t border-border lg:border-l lg:border-t-0" : ""}`}>
+            <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6 md:p-8 lg:flex-col lg:justify-start xl:flex-row xl:justify-between">
               <h3 className="display text-[length:var(--step-4)] leading-none">{g.name}</h3>
               <dl className="min-w-0 font-mono text-[0.6875rem] uppercase leading-[1.6] tracking-[0.03em]">
                 <div className="flex gap-3">
@@ -37,7 +37,7 @@ export function GradeCards() {
                 </div>
               </dl>
             </div>
-            <div className="relative mx-6 aspect-[4/3] overflow-hidden bg-ink md:mx-8">
+            <div className="relative mx-6 aspect-[4/3] overflow-hidden bg-ink md:mx-8 md:aspect-[16/9] lg:aspect-[4/3]">
               <Image src={g.img} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
             </div>
             <div className="mt-auto flex items-end justify-between gap-6 p-6 md:p-8">
