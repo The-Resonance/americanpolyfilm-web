@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 /**
  * On the home page the header sits over the hero footage, transparent with
  * white type, and turns into the white bar once the page scrolls. Every
- * other page gets the white bar straight away. Children style themselves
+ * other page gets the white bar straight away. The bottom line is a shadow,
+ * not a border, so the bar is exactly as tall as the hero pulls up under it
+ * and no strip of page shows above the footage. Children style themselves
  * with group-data-[over=true]/h variants.
  */
 export function HeaderShell({ children }: { children: React.ReactNode }) {
@@ -25,7 +27,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
   return (
     <header
       data-over={over}
-      className="group/h sticky top-0 z-40 border-b border-border bg-white text-ink transition-[background-color,border-color,color] duration-300 data-[over=true]:border-transparent data-[over=true]:bg-transparent data-[over=true]:text-white"
+      className="group/h sticky top-0 z-40 bg-white text-ink shadow-[0_1px_0_var(--border)] transition-[background-color,box-shadow,color] duration-300 data-[over=true]:bg-transparent data-[over=true]:text-white data-[over=true]:shadow-none"
     >
       {children}
     </header>

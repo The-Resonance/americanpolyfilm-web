@@ -3,12 +3,9 @@ import Link from "next/link";
 import { pages } from "@/lib/site";
 import { HomeHero } from "@/components/blocks/home-hero";
 import { Section, SectionHeading } from "@/components/blocks/section";
-import { OptionTag } from "@/components/variants/option-tag";
 import { HeroSplit } from "@/components/variants/hero-split";
-import { HeroStatement } from "@/components/variants/hero-statement";
 import { IndustryList } from "@/components/variants/industry-list";
 import { GradeCards } from "@/components/variants/grade-cards";
-import { StepsPanel } from "@/components/variants/steps-panel";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
 import { FilmStack } from "@/components/blocks/film-stack";
@@ -18,11 +15,6 @@ import { SpecReadout } from "@/components/elements/spec-readout";
 
 
 
-const steps = [
-  { title: "Start your project", body: "What it goes into, then thickness, width and how much, if you know them. Gaps are fine." },
-  { title: "Get a quote and a sample", body: "The quote states the minimum, the price and the ship date. Test the sample on your own line first." },
-  { title: "We extrude it to order", body: "On our lines in Branford, with the same people on it from the quote to the last roll." },
-];
 
 const faqs = [
   { q: "What's the minimum order?", a: "A standard production run starts around 1,500 to 2,000 lb. Your quote states the exact minimum for your spec.", href: pages.minimum.href },
@@ -37,11 +29,6 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      {/* Comparison options: each alternative sits right under the section it could replace */}
-      <OptionTag option="B" of="Hero" after="Digital Metal" />
-      <HeroSplit />
-      <OptionTag option="C" of="Hero" after="Vast" />
-      <HeroStatement />
 
       <IndustryList />
 
@@ -90,22 +77,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Section id="spec">
+      <HeroSplit />
+
+      <Section id="spec" className="pt-16 md:pt-20">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <SectionHeading size="lg" title="Start your project. Get a quote and a sample." intro="Don't have a full spec yet? That's normal. Tell us what the film has to do, what it touches and what it has to survive. We'll recommend a film, a thickness and a hardness, then send samples you can test yourself." />
-              <ol className="mt-12 grid gap-8 border-t border-border pt-8">
-                {steps.map((s, i) => (
-                  <Reveal as="li" key={s.title} delay={i * 0.06} className="grid grid-cols-[3rem_1fr] gap-4">
-                    <span className="num font-mono text-[0.875rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3 className="text-[length:var(--fs-h3)] tracking-[-0.015em]">{s.title}</h3>
-                      <p className="mt-2 max-w-[42ch] leading-[1.6] text-muted-foreground">{s.body}</p>
-                    </div>
-                  </Reveal>
-                ))}
-              </ol>
+              <p className="max-w-[40ch] text-[length:var(--fs-lead)] leading-[1.55] text-muted-foreground">
+                Don&apos;t have a full spec yet? That&apos;s normal. Tell us what the film has to do, what it touches and what it has to survive. We&apos;ll recommend a film, a thickness and a hardness, then send samples you can test yourself.
+              </p>
             </div>
           </div>
           <div className="lg:col-span-7">
@@ -113,8 +93,6 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
-      <OptionTag option="B" of="How it works" after="Digital Metal" />
-      <StepsPanel />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">

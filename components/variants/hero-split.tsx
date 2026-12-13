@@ -9,28 +9,24 @@ const steps = [
 ];
 
 /**
- * Hero option B, after Digital Metal (a casting manufacturer with instant
- * quotes): a split screen. White half with the stacked headline and the three
- * steps as cells along the bottom; navy half with the film render and one
- * floating card for the sample ask.
+ * How it works, after Digital Metal (a casting manufacturer with instant
+ * quotes): a split screen. White half with the heading and the three steps
+ * as cells along the bottom; navy half with the film render and one floating
+ * card for the sample ask. Sits right before the spec form.
  */
 export function HeroSplit() {
   return (
-    <section className="grid lg:min-h-[calc(100svh-72px)] lg:grid-cols-2">
+    <section aria-labelledby="how-heading" className="grid border-t border-border lg:min-h-[44rem] lg:grid-cols-2">
       <div className="flex flex-col justify-between bg-white text-ink">
         <div className="px-[var(--gutter)] pb-14 pt-16 md:pt-24 lg:pr-12">
-          <h2 className="display text-[clamp(2.5rem,1.4rem+3.4vw,4.75rem)] leading-[1] tracking-[-0.03em]">
-            TPU film,
-            <br />
-            made to order.
-            <br />
-            <span className="text-ink/40">From your first sample to full production.</span>
+          <h2 id="how-heading" className="display max-w-[14ch] text-[length:var(--fs-h2)] leading-[1.04]">
+            Start your project. <span className="text-ink/40">Get a quote and a sample.</span>
           </h2>
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <ActionLink href={pages.spec.href} tone="primary">
-              Request samples
+            <ActionLink href="#spec" tone="primary">
+              Start your project
             </ActionLink>
-            <TextLink href={pages.spec.href}>Production quote</TextLink>
+            <TextLink href={pages.firstOrder.href}>Your first order</TextLink>
           </div>
         </div>
         <ol className="grid border-t border-border sm:grid-cols-3">
@@ -49,7 +45,7 @@ export function HeroSplit() {
             <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">Samples</p>
             <p className="mt-2 text-[0.9375rem] leading-[1.4]">In stock film ships within two business days.</p>
           </div>
-          <a href={pages.spec.href} aria-label="Request samples" className="grid w-14 place-items-center bg-brand text-white transition-colors hover:bg-ink">
+          <a href="#spec" aria-label="Request samples" className="grid w-14 place-items-center bg-brand text-white transition-colors hover:bg-ink">
             <span aria-hidden className="text-lg">→</span>
           </a>
         </div>
