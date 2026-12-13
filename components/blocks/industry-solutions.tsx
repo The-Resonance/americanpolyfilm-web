@@ -6,10 +6,10 @@ import { Factory, Mountain, Shield, Shirt, Stethoscope, Wind } from "lucide-reac
 import { industryImages, industryKeys, pages } from "@/lib/site";
 import { ActionLink } from "@/components/site/action-link";
 
-type Key = (typeof industryKeys)[number];
+export type Key = (typeof industryKeys)[number];
 
 /** Each industry's own headline, lede and use list, taken from its page. */
-const data: Record<Key, { icon: typeof Factory; title: string; lede: string; uses: string[] }> = {
+export const industryData: Record<Key, { icon: typeof Factory; title: string; lede: string; uses: string[] }> = {
   medical: {
     icon: Stethoscope,
     title: "Medical TPU film, made in the U.S. to your spec.",
@@ -72,14 +72,14 @@ const data: Record<Key, { icon: typeof Factory; title: string; lede: string; use
  */
 export function IndustrySolutions() {
   const [active, setActive] = useState<Key>(industryKeys[0]);
-  const d = data[active];
+  const d = industryData[active];
   const i = industryKeys.indexOf(active);
 
   return (
     <div>
       <div role="tablist" aria-label="Industries" className="grid grid-cols-6">
         {industryKeys.map((k, n) => {
-          const Icon = data[k].icon;
+          const Icon = industryData[k].icon;
           const on = k === active;
           return (
             <button

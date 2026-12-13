@@ -16,7 +16,7 @@ const grades = [
 export function GradeCards() {
   return (
     <section className="bg-white">
-      <div className="shell py-24 md:py-32">
+      <div className="shell section-y">
         <h2 className="display max-w-[18ch] text-[length:var(--fs-h2)] leading-[1.04]">
           Three grades. <span className="text-ink/40">Pick by what the product has to survive.</span>
         </h2>

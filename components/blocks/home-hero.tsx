@@ -66,7 +66,7 @@ export function HomeHero() {
 
       {/* The sentence, then the specs ruled like a datasheet on the white page */}
       <section className="bg-white text-ink">
-        <div className="shell py-20 md:py-28">
+        <div className="shell section-y">
           <p className="display max-w-[30ch] text-[clamp(1.5rem,1.1rem+1.3vw,2.25rem)] leading-[1.2] tracking-[-0.015em]">
             The real question is which supplier will make your film, in your quantity, and still pick up the phone. <span className="text-ink/40">We will.</span>
           </p>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
-import { IndustrySolutions } from "@/components/blocks/industry-solutions";
+import { IndustryScroll } from "@/components/blocks/industry-scroll";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
@@ -19,7 +19,7 @@ export default function IndustriesPage() {
         lede="Almost nobody starts with TPU. Most people get here after something else failed: it didn't stretch, didn't seal or didn't hold up. If that sounds familiar, you're in good company."
       />
       <Section className="pt-0 md:pt-0">
-        <IndustrySolutions />
+        <IndustryScroll />
         <Reveal className="mt-16 grid gap-6 border-t border-border pt-10 md:grid-cols-12">
           <p className="label text-muted-foreground md:col-span-3">Where it goes</p>
           <p className="measure text-[length:var(--fs-lead)] leading-[1.55] md:col-span-9">
