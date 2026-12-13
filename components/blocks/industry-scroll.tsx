@@ -5,6 +5,7 @@ import Image from "next/image";
 import { industryImages, industryKeys, pages } from "@/lib/site";
 import { TextLink } from "@/components/site/action-link";
 import { industryData, type Key } from "@/components/blocks/industry-solutions";
+import { MobilePicker } from "@/components/blocks/industry-mobile";
 
 /**
  * The industries as a pinned scroll: the plant photo stays fixed while the six
@@ -23,7 +24,7 @@ export function IndustryScroll() {
           if (e.isIntersecting) setActive((e.target as HTMLElement).dataset.key as Key);
         }
       },
-      { rootMargin: "-45% 0px -45% 0px" },
+      { rootMargin: "-25% 0px -70% 0px" },
     );
     items.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
@@ -32,9 +33,11 @@ export function IndustryScroll() {
   const n = industryKeys.indexOf(active);
 
   return (
-    <div className="grid lg:grid-cols-12 lg:gap-8">
-      <div className="sticky top-16 z-10 -mx-[var(--gutter)] bg-white lg:top-28 lg:col-span-6 lg:mx-0 lg:h-[calc(100svh-9rem)] lg:self-start">
-        <div className="relative h-[34svh] overflow-hidden bg-ink lg:h-full">
+    <>
+    <MobilePicker />
+    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-8">
+      <div className="sticky top-28 col-span-6 h-[calc(100svh-9rem)] self-start">
+        <div className="relative h-full overflow-hidden bg-ink">
           {industryKeys.map((k) => (
             <Image
               key={k}
@@ -52,7 +55,7 @@ export function IndustryScroll() {
         </div>
       </div>
 
-      <ol className="lg:col-span-5 lg:col-start-8">
+      <ol className="col-span-5 col-start-8 border-t border-ink">
         {industryKeys.map((k, i) => {
           const d = industryData[k];
           const on = k === active;
@@ -63,7 +66,7 @@ export function IndustryScroll() {
                 items.current[i] = el;
               }}
               data-key={k}
-              className={`border-b border-border py-10 transition-opacity duration-300 lg:flex lg:min-h-[70svh] lg:flex-col lg:justify-center lg:py-16 ${on ? "opacity-100" : "opacity-35"}`}
+              className={`flex min-h-[calc(100svh-9rem)] flex-col border-b border-border pb-16 pt-6 transition-opacity duration-300 last:min-h-0 last:border-b-0 ${on ? "opacity-100" : "opacity-35"}`}
             >
               <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-brand">
                 <span className="num">
@@ -89,5 +92,6 @@ export function IndustryScroll() {
         })}
       </ol>
     </div>
+    </>
   );
 }
