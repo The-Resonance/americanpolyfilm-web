@@ -1,25 +1,20 @@
-import Image from "next/image";
 import Link from "next/link";
 import { pages, primaryCta } from "@/lib/site";
+import { HeroVideo } from "@/components/blocks/hero-video";
 
 /**
  * The closing ask before the footer, after Semrush's CTA (A1): a centered
- * headline, one line and two buttons on the brand's folded blue film, with a
- * band of fine vertical strands rising from the bottom edge in film blue.
+ * headline, one line and two buttons over the folded blue film, in motion
+ * (full HD footage, muted and looping, no controls).
  */
 export function ClosingCta() {
   return (
     <section aria-labelledby="closing-heading" className="on-ink bg-ink px-3 pt-3 md:px-5 md:pt-5">
       <div className="relative isolate overflow-hidden text-white">
-        <Image src="/media/film-navy.webp" alt="" fill sizes="100vw" className="-z-20 object-cover object-[62%_45%] saturate-[1.15] brightness-[1.35]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_45%,rgba(2,14,29,0.25)_0%,rgba(2,14,29,0.25)_35%,rgba(2,14,29,0.5)_80%)]" />
-        {/* Fine strands rising from the bottom, like film streaks, fading upward */}
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 -z-10 h-[38%] bg-[repeating-linear-gradient(90deg,rgba(99,196,244,0.55)_0_1px,transparent_1px_7px)] [mask-image:linear-gradient(to_top,black,transparent)]"
-        />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1.5 bg-brand" />
-
+        <div className="absolute inset-0 -z-20">
+          <HeroVideo src="/media/cta-film.mp4" poster="/media/cta-film-poster.jpg" />
+        </div>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_50%,rgba(2,14,29,0.55)_0%,rgba(2,14,29,0.35)_55%,rgba(2,14,29,0.6)_100%)]" />
         <div className="mx-auto flex max-w-[56rem] flex-col items-center px-6 py-24 text-center md:py-36">
           <h2 id="closing-heading" className="display text-balance text-[clamp(2.5rem,1.6rem+3.4vw,5rem)] leading-[1] tracking-[-0.03em]">
             The film shows up. The date holds.
