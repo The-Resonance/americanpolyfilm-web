@@ -99,6 +99,13 @@
   * {
     @apply border-border;
   }
+  /* Nothing may widen the page sideways on a phone. clip, not hidden, so the
+     sticky header keeps working. */
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -223,4 +230,12 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Never show the browser's own play button over a background video */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
 }
