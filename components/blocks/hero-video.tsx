@@ -27,10 +27,21 @@ export function HeroVideo({ src, poster }: { src: string; poster: string; contro
         setFallback(true);
       }
     };
-    const play = () => v.play().catch(swap);
-    play();
-    const check = window.setTimeout(() => v.paused && swap(), 1500);
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : v.pause()));
+    let check = 0;
+    const play = () => {
+      v.play().catch(swap);
+      // Only judge a video that is on screen: one that is still paused
+      // 1.5 s after we asked it to play was blocked by the browser.
+      window.clearTimeout(check);
+      check = window.setTimeout(() => v.paused && swap(), 1500);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) play();
+      else {
+        window.clearTimeout(check);
+        v.pause();
+      }
+    });
     io.observe(v);
     return () => {
       io.disconnect();
