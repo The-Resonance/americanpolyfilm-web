@@ -27,7 +27,7 @@ export function SiteFooter() {
       <div className="shell py-10 md:py-14">
         <div className="grid border border-white/12 lg:grid-cols-12">
           {/* Site and contact */}
-          <div className={`${cell} grid grid-cols-2 gap-8 border-b lg:col-span-5 lg:border-r`}>
+          <div className={`${cell} grid gap-8 border-b sm:grid-cols-2 lg:col-span-5 lg:border-r`}>
             <nav aria-label="Footer">
               <p className={head}>Site</p>
               <ul className="mt-4">
@@ -46,7 +46,7 @@ export function SiteFooter() {
                 <a href={contact.phoneHref} className={`num block ${link}`}>
                   {contact.phone}
                 </a>
-                <a href={contact.emailHref} className={`block break-all ${link}`}>
+                <a href={contact.emailHref} className={`block ${link}`}>
                   {contact.email}
                 </a>
                 <span className="mt-3 block text-[0.875rem] leading-[1.6] text-white/60">

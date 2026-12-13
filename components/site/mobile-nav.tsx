@@ -4,14 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { contact, nav, pages, primaryCta } from "@/lib/site";
+import { contact, industryImages, nav, pages, primaryCta } from "@/lib/site";
+import { ApiLockup } from "./logo";
 import { ActionLink } from "./action-link";
 
 /**
- * Below laptop width the whole menu moves behind one outlined MENU button and
- * opens full screen on navy, with the film render behind the links.
+ * Below laptop width the whole menu moves behind one outlined Menu button and
+ * opens full screen as a white sheet that matches the header and the desktop
+ * dropdown: lockup and Close on top, sections in Plex Mono that open in
+ * place, each page with its question underneath, then the one blue ask.
  */
 export function MobileNav() {
   const pathname = usePathname();
@@ -30,56 +33,70 @@ export function MobileNav() {
           Menu
         </button>
       </SheetTrigger>
-      <SheetContent side="right" className="on-ink w-full gap-0 overflow-y-auto border-l-0 bg-ink p-0 text-ink-foreground sm:max-w-none [&>button]:hidden">
+      <SheetContent side="right" className="w-full gap-0 overflow-y-auto border-l-0 bg-white p-0 text-ink sm:max-w-none [&>button]:hidden">
         <SheetTitle className="sr-only">Menu</SheetTitle>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] opacity-60">
-          <Image src="/media/film-navy.webp" alt="" fill sizes="100vw" className="object-cover object-[30%_50%]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--ink),transparent_60%)]" />
-        </div>
-        <div className="shell relative flex h-16 items-center justify-between border-b border-ink-line md:h-[72px]">
-          <span className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-foreground/70">American Polyfilm</span>
+        <div className="shell sticky top-0 z-10 flex h-16 items-center justify-between bg-white shadow-[0_1px_0_var(--border)] md:h-[72px]">
+          <Link href="/" onClick={() => setOpen(false)} className="text-brand" aria-label="American Polyfilm home">
+            <ApiLockup className="h-7 w-auto md:h-8" />
+          </Link>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="inline-flex h-10 items-center px-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-white shadow-[inset_0_0_0_1px_rgba(234,242,248,0.45)]"
+            className="inline-flex h-10 items-center px-4 text-[0.875rem] text-ink shadow-[inset_0_0_0_1px_var(--input)]"
           >
             Close
           </button>
         </div>
-        <ul className="shell relative pt-4">
+        <ul className="shell pt-2">
           {nav.map((group) => (
-            <li key={group.label} className="border-b border-ink-line">
+            <li key={group.label} className="border-b border-border">
               <details className="group">
-                <summary className="flex h-[72px] cursor-pointer list-none items-center justify-between text-[length:var(--step-3)] tracking-[-0.03em] text-white [&::-webkit-details-marker]:hidden">
+                <summary className="flex h-16 cursor-pointer list-none items-center justify-between font-mono text-[0.8125rem] uppercase tracking-[0.06em] [&::-webkit-details-marker]:hidden">
                   {group.label}
-                  <Plus aria-hidden className="size-5 text-film transition-transform duration-200 group-open:rotate-45" strokeWidth={1.25} />
+                  <ChevronDown aria-hidden className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" strokeWidth={1.5} />
                 </summary>
-                <ul className="flex flex-col pb-6">
-                  {group.items.map((k) => (
-                    <li key={k}>
-                      <Link
-                        href={pages[k].href}
-                        aria-current={pathname === pages[k].href ? "page" : undefined}
-                        className="block py-2.5 text-[1.0625rem] text-ink-foreground/75 transition-colors hover:text-white aria-[current=page]:text-film"
-                      >
-                        {pages[k].title}
-                      </Link>
-                    </li>
-                  ))}
+                <ul className="flex flex-col gap-1 pb-6">
+                  {group.items.map((k) => {
+                    const img = group.label === "Industries" ? industryImages[k as keyof typeof industryImages] : null;
+                    return (
+                      <li key={k}>
+                        <Link
+                          href={pages[k].href}
+                          aria-current={pathname === pages[k].href ? "page" : undefined}
+                          className="group/l flex items-start gap-4 py-2.5"
+                        >
+                          {img ? (
+                            <span className="relative block size-12 shrink-0 overflow-hidden bg-ice">
+                              <Image src={img.src} alt="" fill sizes="48px" className="photo-grade object-cover" />
+                            </span>
+                          ) : null}
+                          <span className="flex flex-col gap-0.5">
+                            <span className="text-[1.0625rem] group-aria-[current=page]/l:text-primary">{pages[k].title}</span>
+                            <span className="text-[0.875rem] leading-snug text-muted-foreground">{pages[k].question}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                  <li>
+                    <Link href={group.href} className="mt-2 inline-block font-mono text-[0.75rem] uppercase tracking-[0.06em] text-primary">
+                      All {group.label.toLowerCase()}
+                    </Link>
+                  </li>
                 </ul>
               </details>
             </li>
           ))}
         </ul>
-        <div className="shell relative flex flex-col gap-6 py-10">
-          <ActionLink href={primaryCta.href} tone="light" size="lg" className="self-stretch sm:self-start">
+        <div className="shell flex flex-col gap-6 py-10">
+          <ActionLink href={primaryCta.href} tone="primary" size="lg" className="self-stretch sm:self-start">
             {primaryCta.label}
           </ActionLink>
-          <div className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-[0.875rem] uppercase tracking-[0.04em]">
-            <a href={contact.phoneHref} className="num text-white">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem]">
+            <a href={contact.phoneHref} className="num text-ink">
               {contact.phone}
             </a>
-            <a href={contact.paymentPortal} className="text-ink-foreground/70">
+            <a href={contact.paymentPortal} className="text-muted-foreground">
               Payment portal
             </a>
           </div>
