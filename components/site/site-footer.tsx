@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contact, nav, pages, type PageKey } from "@/lib/site";
+import { Instagram, Linkedin, Youtube } from "lucide-react";
+import { contact, nav, pages, socials, type PageKey } from "@/lib/site";
 import { ApiLockup } from "./logo";
 
 const magnets: { k: PageKey; line: string }[] = [
@@ -9,6 +10,8 @@ const magnets: { k: PageKey; line: string }[] = [
   { k: "supplierPacket", line: "Supplier packet for quality" },
   { k: "pilotRun", line: "Pilot run planner" },
 ];
+
+const socialIcon = { LinkedIn: Linkedin, YouTube: Youtube, Instagram } as const;
 
 const mono = "font-mono text-[0.6875rem] uppercase tracking-[0.06em]";
 const item = `${mono} block w-fit py-1 leading-[1.5] text-white/75 transition-colors hover:text-white`;
@@ -80,7 +83,19 @@ export function SiteFooter() {
                 Payment portal
               </a>
             </address>
-            <div className="mt-8 flex flex-col gap-4 border-t border-white/12 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <ul className="mt-8 flex gap-2 border-t border-white/12 pt-5">
+              {socials.map((x) => {
+                const Icon = socialIcon[x.label];
+                return (
+                  <li key={x.label}>
+                    <a href={x.href} aria-label={x.label} className="grid size-10 place-items-center bg-white/75 text-ink transition-colors hover:bg-brand hover:text-white">
+                      <Icon aria-hidden className="size-[1.125rem]" strokeWidth={1.75} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <span className={`${mono} text-white/40`}>© {new Date().getFullYear()} American Polyfilm, Inc.</span>
               <a href="#main" className={`${mono} text-white/40 transition-colors hover:text-white`}>
                 Back to top
