@@ -4,7 +4,6 @@ import { pages } from "@/lib/site";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { HeroVideo } from "@/components/blocks/hero-video";
-import { ResistanceMarks } from "@/components/elements/spec-readout";
 
 const specs = [
   { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
@@ -63,26 +62,21 @@ export function HomeHero() {
         </div>
       </section>
 
-      {/* The spec band from the brand boards */}
-      <section className="bg-brand text-white">
-        <div className="shell grid gap-10 py-12 md:py-14 lg:grid-cols-12 lg:items-start lg:gap-8">
-          <p className="max-w-[36ch] text-[length:var(--fs-lead)] leading-[1.5] lg:col-span-5">
-            The real question is which supplier will make your film, in your quantity, and still pick up the phone. We will.
+      {/* The specs as a quiet stat row on the white page, after Contra and Legora (A1):
+          large light numbers, small labels, one hairline. The sentence sits above them. */}
+      <section className="bg-white text-ink">
+        <div className="shell py-20 md:py-28">
+          <p className="display max-w-[30ch] text-[clamp(1.5rem,1.1rem+1.3vw,2.25rem)] leading-[1.2] tracking-[-0.015em]">
+            The real question is which supplier will make your film, in your quantity, and still pick up the phone. <span className="text-ink/40">We will.</span>
           </p>
-          <div className="lg:col-span-7">
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-0">
-              {specs.map((s) => (
-                <div key={s.label} className="sm:border-l-[3px] sm:border-white sm:px-5">
-                  <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-white/80">{s.label}</dt>
-                  <dd className="num mt-1 whitespace-nowrap font-mono text-[length:var(--fs-lead)] leading-tight">{s.value}</dd>
-                  <dd className="mt-0.5 font-mono text-[0.6875rem] text-white/80">{s.note}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/30 pt-5">
-              <ResistanceMarks className="text-white" />
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-white/80">ISO 9001:2015 · Branford, CT</p>
-            </div>
+          <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 md:grid-cols-4">
+            {[...specs, { label: "Production run", value: "From 1,500 lb", note: "Samples in 2 days" }].map((s) => (
+              <div key={s.label}>
+                <p className="display num text-[clamp(1.75rem,1.2rem+1.8vw,3rem)] leading-none tracking-[-0.02em]">{s.value}</p>
+                <p className="mt-3 text-[0.9375rem] text-ink">{s.label}</p>
+                <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">{s.note}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

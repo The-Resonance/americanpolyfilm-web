@@ -44,7 +44,7 @@ export function DesktopNav() {
                 onMouseEnter={() => setOpen(group.label)}
                 onClick={() => setOpen(open === group.label ? null : group.label)}
                 className={cn(
-                  "group inline-flex h-10 items-center gap-1.5 px-3 text-[0.9375rem] tracking-[-0.005em] transition-colors duration-150 xl:px-4",
+                  "group inline-flex h-10 items-center gap-1.5 px-3 font-mono text-[0.75rem] uppercase tracking-[0.06em] transition-colors duration-150 xl:px-4",
                   open === group.label || current ? "text-ink group-data-[over=true]/h:text-white" : "text-ink/70 hover:text-ink group-data-[over=true]/h:text-white/85 group-data-[over=true]/h:hover:text-white",
                 )}
               >
@@ -68,7 +68,7 @@ export function DesktopNav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="on-ink absolute inset-x-0 top-full border-b border-ink-line bg-ink text-ink-foreground shadow-[0_40px_60px_-30px_rgba(2,14,29,0.6)]"
+            className="absolute inset-x-0 top-full border-b border-border bg-white text-ink shadow-[0_30px_50px_-30px_rgba(2,14,29,0.35)]"
           >
             <Panel group={active} pathname={pathname ?? ""} />
           </motion.div>
@@ -81,17 +81,17 @@ export function DesktopNav() {
 function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
   const isIndustries = group.label === "Industries";
   return (
-    <div className="shell grid grid-cols-12 gap-10 py-10">
-      <div className="col-span-3 flex flex-col justify-between border-r border-ink-line pr-10">
+    <div className="shell grid grid-cols-12 gap-10 py-8">
+      <div className="col-span-3 flex flex-col justify-between">
         <div>
-          <p className="label text-film">{group.label}</p>
-          <p className="display mt-4 text-[length:var(--fs-h3)] leading-[1.15] text-white">{group.blurb}</p>
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">{group.label}</p>
+          <p className="display mt-3 max-w-[22ch] text-[1.125rem] leading-[1.3]">{group.blurb}</p>
         </div>
-        <Link href={group.href} className="mt-8 inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.04em] text-film">
-          <span className="link-underline">See all of {group.label.toLowerCase()}</span>
+        <Link href={group.href} className="mt-6 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-primary">
+          <span className="link-underline">All {group.label.toLowerCase()}</span>
         </Link>
       </div>
-      <ul className={cn("col-span-9 grid gap-x-8 gap-y-2", isIndustries ? "grid-cols-3" : "grid-cols-2")}>
+      <ul className={cn("col-span-9 grid content-start gap-x-8 gap-y-1", isIndustries ? "grid-cols-3" : "grid-cols-2")}>
         {group.items.map((key) => (
           <PanelItem key={key} k={key} withImage={isIndustries} current={pathname === pages[key].href} />
         ))}
@@ -105,19 +105,15 @@ function PanelItem({ k, withImage, current }: { k: PageKey; withImage: boolean; 
   const img = withImage ? industryImages[k as keyof typeof industryImages] : null;
   return (
     <li>
-      <Link
-        href={page.href}
-        aria-current={current ? "page" : undefined}
-        className="group flex gap-4 py-3 transition-colors"
-      >
+      <Link href={page.href} aria-current={current ? "page" : undefined} className="group flex items-start gap-4 py-2.5">
         {img ? (
-          <span className="relative block size-16 shrink-0 overflow-hidden bg-ink-line">
-            <Image src={img.src} alt="" fill sizes="64px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+          <span className="relative block size-12 shrink-0 overflow-hidden bg-ice">
+            <Image src={img.src} alt="" fill sizes="48px" className="photo-grade object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
           </span>
         ) : null}
-        <span className="flex flex-col gap-1">
-          <span className="text-white transition-colors group-hover:text-film">{page.title}</span>
-          <span className="text-[0.875rem] leading-snug text-ink-muted">{page.question}</span>
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[0.9375rem] transition-colors group-hover:text-primary">{page.title}</span>
+          <span className="text-[0.8125rem] leading-snug text-muted-foreground">{page.question}</span>
         </span>
       </Link>
     </li>
