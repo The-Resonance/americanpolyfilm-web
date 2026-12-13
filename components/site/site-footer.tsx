@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { contact, nav, pages, primaryCta, type PageKey } from "@/lib/site";
-import { ApiLockup, ApiMark } from "./logo";
+import { ApiLockup } from "./logo";
 import { ActionLink } from "./action-link";
 
 const magnets: { k: PageKey; line: string }[] = [
@@ -11,26 +11,30 @@ const magnets: { k: PageKey; line: string }[] = [
   { k: "pilotRun", line: "Pilot run planner" },
 ];
 
-const cell = "border-white/12 p-6 md:p-8";
 const head = "font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/50";
-const link = "text-[0.875rem] leading-[1.9] text-white/85 transition-colors hover:text-white";
+const link = "text-[0.9375rem] leading-[2] text-white/80 transition-colors hover:text-white";
 
 /**
- * Footer after Cofactr on footer.design (Grid): one framed grid of cells on
- * navy with small type. Top row: the site and contact columns, the free
- * tools, and an electric blue square with the APi mark. Bottom row: the
- * closing ask, the lockup at a normal size, and the legal lines.
+ * Footer, quiet and in the brand's terms: navy, no boxes and no grid of
+ * rules. The closing line with the one ask on the left, three small columns on
+ * the right, then a single hairline above the lockup and the legal lines.
  */
 export function SiteFooter() {
   return (
     <footer className="on-ink bg-ink text-ink-foreground">
-      <div className="shell py-10 md:py-14">
-        <div className="grid border border-white/12 lg:grid-cols-12">
-          {/* Site and contact */}
-          <div className={`${cell} grid gap-8 border-b sm:grid-cols-2 lg:col-span-5 lg:border-r`}>
+      <div className="shell pb-10 pt-20 md:pt-28">
+        <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <p className="display max-w-[14ch] text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-white">The film shows up. The date holds.</p>
+            <ActionLink href={primaryCta.href} tone="light" className="mt-10">
+              {primaryCta.label}
+            </ActionLink>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
             <nav aria-label="Footer">
               <p className={head}>Site</p>
-              <ul className="mt-4">
+              <ul className="mt-5">
                 {nav.map((g) => (
                   <li key={g.label}>
                     <Link href={g.href} className={link}>
@@ -41,15 +45,27 @@ export function SiteFooter() {
               </ul>
             </nav>
             <div>
+              <p className={head}>Free tools</p>
+              <ul className="mt-5">
+                {magnets.map((m) => (
+                  <li key={m.k}>
+                    <Link href={pages[m.k].href} className={link}>
+                      {m.line}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
               <p className={head}>Contact</p>
-              <address className="mt-4 not-italic">
+              <address className="mt-5 not-italic">
                 <a href={contact.phoneHref} className={`num block ${link}`}>
                   {contact.phone}
                 </a>
                 <a href={contact.emailHref} className={`block ${link}`}>
                   {contact.email}
                 </a>
-                <span className="mt-3 block text-[0.875rem] leading-[1.6] text-white/60">
+                <span className="mt-3 block text-[0.9375rem] leading-[1.6] text-white/55">
                   {contact.street}
                   <br />
                   {contact.city}
@@ -57,42 +73,11 @@ export function SiteFooter() {
               </address>
             </div>
           </div>
+        </div>
 
-          {/* Free tools */}
-          <div className={`${cell} border-b lg:col-span-4 lg:border-r`}>
-            <p className={head}>Free tools</p>
-            <ul className="mt-4">
-              {magnets.map((m) => (
-                <li key={m.k}>
-                  <Link href={pages[m.k].href} className={link}>
-                    {m.line}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* The brand cell */}
-          <div aria-hidden className="hidden aspect-square place-items-center border-b border-white/12 bg-brand text-white lg:col-span-3 lg:grid">
-            <ApiMark className="w-[42%]" title="" />
-          </div>
-
-          {/* Closing ask */}
-          <div className={`${cell} border-b lg:col-span-5 lg:border-b-0 lg:border-r`}>
-            <p className={head}>Start your project</p>
-            <p className="display mt-4 max-w-[16ch] text-[clamp(1.5rem,1.1rem+1.2vw,2.25rem)] leading-[1.1] text-white">The film shows up. The date holds.</p>
-            <ActionLink href={primaryCta.href} tone="light" className="mt-8">
-              {primaryCta.label}
-            </ActionLink>
-          </div>
-
-          {/* Lockup */}
-          <div className={`${cell} flex items-end border-b lg:col-span-4 lg:border-b-0 lg:border-r`}>
-            <ApiLockup className="w-full max-w-[19rem] text-white" />
-          </div>
-
-          {/* Legal */}
-          <div className={`${cell} flex flex-col justify-end gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/55 lg:col-span-3`}>
+        <div className="mt-20 flex flex-col gap-8 border-t border-white/12 pt-8 md:mt-28 md:flex-row md:items-end md:justify-between">
+          <ApiLockup className="w-[13rem] text-white md:w-[16rem]" />
+          <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/50">
             <a href={contact.paymentPortal} className="transition-colors hover:text-white">
               Payment portal
             </a>
@@ -100,7 +85,7 @@ export function SiteFooter() {
               Back to top
               <ArrowUp aria-hidden className="size-3" strokeWidth={1.5} />
             </a>
-            <p>© {new Date().getFullYear()} American Polyfilm, Inc.</p>
+            <span>© {new Date().getFullYear()} American Polyfilm, Inc.</span>
           </div>
         </div>
       </div>
