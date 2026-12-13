@@ -13,7 +13,7 @@ const layers = [
  */
 export function FilmLayers() {
   return (
-    <section aria-labelledby="layers-heading" className="bg-white py-24 text-ink md:py-32">
+    <section aria-labelledby="layers-heading" className="section-y bg-white text-ink">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-4">
           <h2 id="layers-heading" className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">

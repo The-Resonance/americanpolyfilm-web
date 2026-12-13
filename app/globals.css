@@ -239,3 +239,9 @@ video::-webkit-media-controls-overlay-play-button {
   display: none !important;
   -webkit-appearance: none;
 }
+
+/* One vertical rhythm for every section: two white sections meet at about
+   112px on a phone and 224px on a wide screen, never double that. */
+@utility section-y {
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem);
+}
