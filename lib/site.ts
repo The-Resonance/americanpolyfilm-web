@@ -66,7 +66,7 @@ export const industryImages: Record<(typeof industryKeys)[number], { src: string
   industrial: { src: "/media/roller-steel.webp", alt: "Steel roller and bearing on the take off deck" },
   textiles: { src: "/media/winder.webp", alt: "Film winding onto cores at the end of the line" },
   outdoor: { src: "/media/roller-blue.webp", alt: "TPU film running over a blue roller" },
-  inflatables: { src: "/media/film-ribbon.webp", alt: "Clear film curving like an inflated structure" },
+  inflatables: { src: "/media/bubble-die.webp", alt: "The blown film bubble rising off the die, held up by air" },
   defense: { src: "/media/rolls-crop.webp", alt: "Finished rolls of heavy gauge TPU film" },
 };
 

@@ -90,7 +90,7 @@ export function IndustrySolutions() {
               aria-controls="industry-panel"
               aria-label={pages[k].title}
               onClick={() => setActive(k)}
-              className={`flex aspect-square flex-col items-center justify-center gap-3 transition-colors md:aspect-auto md:h-24 ${on ? "bg-brand text-white" : n % 2 ? "bg-[#cfe3f1] text-ink/60 hover:text-ink" : "bg-ice text-ink/60 hover:text-ink"}`}
+              className={`flex aspect-square flex-col items-center justify-center gap-3 transition-colors md:aspect-auto md:h-24 ${on ? "bg-brand text-white" : n % 2 ? "bg-white text-ink/50 shadow-[inset_0_0_0_1px_var(--border)] hover:text-ink" : "bg-white text-ink/50 shadow-[inset_0_0_0_1px_var(--border)] hover:text-ink"}`}
             >
               <Icon aria-hidden className="size-5 md:size-6" strokeWidth={1.25} />
               <span className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.06em] md:block">{pages[k].title}</span>
@@ -106,27 +106,28 @@ export function IndustrySolutions() {
         </div>
         <div className="flex flex-col justify-between gap-6 bg-ice p-4 text-ink md:p-8 lg:col-span-4 lg:p-10">
           <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-brand">
-            <span className="num">{String(i + 1).padStart(2, "0")}</span>&nbsp;&nbsp;{pages[active].title}
+            <span className="num">{String(i + 1).padStart(2, "0")}</span>
+            <span className="hidden md:inline">&nbsp;&nbsp;{pages[active].title}</span>
           </p>
           <div>
             <h3 className="display text-pretty text-[1.125rem] leading-[1.15] md:text-[1.75rem] lg:text-[clamp(1.75rem,1.3rem+1vw,2.25rem)] lg:leading-[1.08]">{d.title}</h3>
             <p className="mt-5 hidden max-w-[40ch] leading-[1.6] text-ink/70 lg:block">{d.lede}</p>
-            <ActionLink href={pages[active].href} tone="ink" className="mt-8 hidden lg:inline-flex">
+            <ActionLink href={pages[active].href} tone="ink" size="md" className="mt-8 hidden lg:inline-flex">
               Learn more
             </ActionLink>
           </div>
         </div>
-        <ul className="col-span-2 grid content-start gap-3 bg-brand p-5 text-white md:p-8 lg:col-span-3 lg:gap-4 lg:p-10">
-          {d.uses.map((u) => (
-            <li key={u} className="flex gap-3 text-[0.875rem] leading-[1.45] lg:text-[0.9375rem]">
-              <span aria-hidden className="mt-[0.4em] size-1.5 shrink-0 bg-white" />
-              {u}
-            </li>
-          ))}
-        </ul>
-        <div className="col-span-2 flex flex-col gap-5 pt-6 md:flex-row md:items-end md:justify-between lg:hidden">
-          <p className="max-w-[44ch] text-[0.9375rem] leading-[1.55] text-muted-foreground">{d.lede}</p>
-          <ActionLink href={pages[active].href} tone="ink">
+        <div className="col-span-2 pt-6 lg:col-span-3 lg:pl-10 lg:pt-10">
+          <p className="max-w-[44ch] text-[0.9375rem] leading-[1.55] text-muted-foreground lg:hidden">{d.lede}</p>
+          <ul className="mt-6 border-t border-ink lg:mt-0">
+            {d.uses.map((u) => (
+              <li key={u} className="flex gap-3 border-b border-border py-3.5 text-[0.9375rem] leading-[1.45]">
+                <span aria-hidden className="mt-[0.45em] size-1.5 shrink-0 bg-brand" />
+                {u}
+              </li>
+            ))}
+          </ul>
+          <ActionLink href={pages[active].href} tone="ink" size="md" className="mt-8 lg:hidden">
             Learn more
           </ActionLink>
         </div>
