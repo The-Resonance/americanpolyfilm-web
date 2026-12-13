@@ -3,13 +3,13 @@ import Link from "next/link";
 import { pages } from "@/lib/site";
 import { HomeHero } from "@/components/blocks/home-hero";
 import { Section, SectionHeading } from "@/components/blocks/section";
-import { HeroSplit } from "@/components/variants/hero-split";
 import { IndustryList } from "@/components/variants/industry-list";
 import { GradeCards } from "@/components/variants/grade-cards";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
 import { FilmStack } from "@/components/blocks/film-stack";
 import { TextLink } from "@/components/site/action-link";
+import { QuestionList } from "@/components/blocks/question-list";
 import { Reveal } from "@/components/site/reveal";
 import { SpecReadout } from "@/components/elements/spec-readout";
 
@@ -23,6 +23,12 @@ const faqs = [
   { q: "How wide can the film be?", a: "Blown film runs up to about 100 inches wide on our lines. Under 6 inches, a slitting partner cuts it for you.", href: pages.films.href },
 ];
 
+
+const steps = [
+  { title: "Start your project", body: "What it goes into, then thickness, width and how much, if you know them. Gaps are fine." },
+  { title: "Get a quote and a sample", body: "The quote states the minimum, the price and the ship date. Test the sample on your own line first." },
+  { title: "We extrude it to order", body: "On our lines in Branford, with the same people on it from the quote to the last roll." },
+];
 
 export default function HomePage() {
   return (
@@ -77,15 +83,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HeroSplit />
-
-      <Section id="spec" className="pt-16 md:pt-20">
+      <Section id="spec">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <p className="max-w-[40ch] text-[length:var(--fs-lead)] leading-[1.55] text-muted-foreground">
-                Don&apos;t have a full spec yet? That&apos;s normal. Tell us what the film has to do, what it touches and what it has to survive. We&apos;ll recommend a film, a thickness and a hardness, then send samples you can test yourself.
-              </p>
+              <SectionHeading size="lg" title="Start your project. Get a quote and a sample." intro="Don't have a full spec yet? That's normal. Tell us what the film has to do, what it touches and what it has to survive. We'll recommend a film, a thickness and a hardness, then send samples you can test yourself." />
+              <ol className="mt-12 grid gap-8 border-t border-border pt-8">
+                {steps.map((s, i) => (
+                  <Reveal as="li" key={s.title} delay={i * 0.06} className="grid grid-cols-[3rem_1fr] gap-4">
+                    <span className="num font-mono text-[0.875rem] text-primary">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3 className="text-[length:var(--fs-h3)] tracking-[-0.015em]">{s.title}</h3>
+                      <p className="mt-2 max-w-[42ch] leading-[1.6] text-muted-foreground">{s.body}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </ol>
             </div>
           </div>
           <div className="lg:col-span-7">
@@ -102,19 +115,21 @@ export default function HomePage() {
               All questions
             </TextLink>
           </div>
-          <dl className="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:col-span-8">
-            {faqs.map((f, i) => (
-              <Reveal key={f.q} delay={(i % 2) * 0.05} className="border-t border-border pt-6">
-                <dt className="text-[length:var(--fs-h3)] tracking-[-0.015em]">{f.q}</dt>
-                <dd className="mt-3 leading-[1.6] text-muted-foreground">
-                  {f.a}{" "}
-                  <Link href={f.href} className="text-primary underline decoration-1 underline-offset-4">
-                    More
-                  </Link>
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
+          <div className="lg:col-span-8">
+            <QuestionList
+              items={faqs.map((f) => ({
+                q: f.q,
+                a: (
+                  <>
+                    {f.a}{" "}
+                    <Link href={f.href} className="text-primary underline decoration-1 underline-offset-4">
+                      More
+                    </Link>
+                  </>
+                ),
+              }))}
+            />
+          </div>
         </div>
       </Section>
     </>

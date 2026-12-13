@@ -23,10 +23,10 @@ export function GradeCards() {
       </div>
       <div className="grid border-y border-border md:grid-cols-3">
         {grades.map((g, i) => (
-          <div key={g.name} className={`flex flex-col ${i > 0 ? "border-t border-border md:border-l md:border-t-0" : ""}`}>
-            <div className="flex items-start justify-between gap-6 p-6 md:p-8">
+          <div key={g.name} className={`flex min-w-0 flex-col ${i > 0 ? "border-t border-border md:border-l md:border-t-0" : ""}`}>
+            <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6 md:p-8">
               <h3 className="display text-[length:var(--step-4)] leading-none">{g.name}</h3>
-              <dl className="font-mono text-[0.6875rem] uppercase leading-[1.6] tracking-[0.03em]">
+              <dl className="min-w-0 font-mono text-[0.6875rem] uppercase leading-[1.6] tracking-[0.03em]">
                 <div className="flex gap-3">
                   <dt className="text-muted-foreground">Survives</dt>
                   <dd>{g.survives}</dd>
@@ -41,7 +41,7 @@ export function GradeCards() {
               <Image src={g.img} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
             </div>
             <div className="mt-auto flex items-end justify-between gap-6 p-6 md:p-8">
-              <div>
+              <div className="min-w-0">
                 <p className="text-[0.9375rem]">{g.plain}</p>
                 <p className="mt-1 max-w-[30ch] text-[0.8125rem] leading-[1.5] text-muted-foreground">{g.uses}</p>
               </div>
