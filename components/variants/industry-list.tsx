@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { industryImages, industryKeys, pages } from "@/lib/site";
+import { IndustrySolutions } from "@/components/blocks/industry-solutions";
 
 const lines: Record<(typeof industryKeys)[number], string> = {
   medical: "Drapes, covers, wound care and other products used once and thrown away.",
@@ -27,21 +28,10 @@ export function IndustryList() {
       <div className="shell grid gap-12 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
           <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">Where our film ends up.</h2>
-          {/* Phones have no hover, so each industry gets its own photo and line */}
-          <ul className="mt-10 grid gap-10 lg:hidden">
-            {industryKeys.map((k) => (
-              <li key={k}>
-                <Link href={pages[k].href} className="group block">
-                  <span className="relative block aspect-[16/10] overflow-hidden bg-ice">
-                    <Image src={industryImages[k].src} alt={industryImages[k].alt} fill sizes="100vw" className="photo-grade object-cover" />
-                    <span aria-hidden className="photo-tint" />
-                  </span>
-                  <span className="display mt-4 block text-[1.75rem] leading-[1.1] tracking-[-0.02em]">{pages[k].title}</span>
-                  <span className="mt-1.5 block leading-[1.5] text-muted-foreground">{lines[k]}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* Phones have no hover: they get the Cofactr style picker instead, with square tiles to tap */}
+          <div className="mt-10 lg:hidden">
+            <IndustrySolutions />
+          </div>
           <ul className="mt-12 hidden lg:block">
             {industryKeys.map((k) => (
               <li key={k}>

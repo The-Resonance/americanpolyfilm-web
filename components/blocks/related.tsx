@@ -1,30 +1,35 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { pages, type PageKey } from "@/lib/site";
-import { Section } from "./section";
+import { cn } from "@/lib/utils";
 
-/** Related questions: the next thing a buyer usually asks, as full row links. */
+const tones = ["bg-ice text-ink", "bg-[#cfe3f1] text-ink", "bg-brand text-white"];
+
+/**
+ * Related questions as a row of the brand grid: square edged cells with no
+ * gaps and no rules, ice, a deeper ice and electric blue, as in the Melt
+ * Strength boards. Each cell is the next question a buyer usually asks.
+ */
 export function Related({ keys, title = "Related questions" }: { keys: PageKey[]; title?: string }) {
   return (
-    <Section tight>
-      <div className="grid gap-10 lg:grid-cols-12">
-        <h2 className="label text-muted-foreground lg:col-span-3">{title}</h2>
-        <ul className="lg:col-span-9">
-          {keys.map((k) => (
-            <li key={k} className="border-t border-border last:border-b">
-              <Link href={pages[k].href} className="group grid items-center gap-2 py-6 md:grid-cols-[1fr_auto] md:gap-8">
-                <span>
-                  <span className="block text-[length:var(--fs-lead)] tracking-[-0.01em] transition-colors group-hover:text-primary">
-                    {pages[k].question}
-                  </span>
-                  <span className="mt-1 block text-muted-foreground">{pages[k].title}</span>
-                </span>
-                <ArrowRight aria-hidden className="hidden size-5 transition-transform duration-200 group-hover:translate-x-1 md:block" strokeWidth={1.5} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Section>
+    <section aria-label={title} className="grid md:grid-cols-3">
+      {keys.slice(0, 3).map((k, i) => (
+        <Link
+          key={k}
+          href={pages[k].href}
+          className={cn("group flex min-h-[13rem] flex-col justify-between p-6 md:min-h-[20rem] md:p-8", tones[i % tones.length])}
+        >
+          <span className="flex items-start justify-between gap-6">
+            <span className={cn("font-mono text-[0.6875rem] uppercase tracking-[0.06em]", i === 2 ? "text-white/75" : "text-ink/55")}>
+              {i === 0 ? title : pages[k].title}
+            </span>
+            <ArrowUpRight aria-hidden className="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.5} />
+          </span>
+          <span className="mt-10 block max-w-[22ch] text-[clamp(1.25rem,1.05rem+0.7vw,1.75rem)] leading-[1.2] tracking-[-0.015em] decoration-1 underline-offset-[0.2em] group-hover:underline">
+            {pages[k].question}
+          </span>
+        </Link>
+      ))}
+    </section>
   );
 }

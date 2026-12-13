@@ -24,9 +24,10 @@ export function PageIntro({
   lede?: React.ReactNode;
   children?: React.ReactNode;
   media?: { src: string; alt: string; priority?: boolean };
-  variant?: "plain" | "split" | "blue";
+  variant?: "plain" | "split" | "blue" | "never";
 }) {
-  const blue = variant === "blue";
+  // The full electric blue intro is retired: every page opens on the white surface.
+  const blue = variant === "never";
   return (
     <section className={cn("relative", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
       <div className={cn("shell grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14", variant === "split" && media ? "lg:grid-cols-12 lg:items-end" : "")}>
