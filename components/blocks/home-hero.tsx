@@ -46,9 +46,9 @@ export function HomeHero() {
           <Reveal delay={0.15} className="shrink-0">
             <Link
               href={pages.checklist.href}
-              className="group flex w-full items-stretch gap-4 bg-ink/70 p-3 backdrop-blur-md transition-colors hover:bg-ink/85 md:w-[22rem]"
+              className="group flex w-full items-stretch gap-4 border-t border-white/15 pt-6 transition-colors md:w-[22rem] md:border-t-0 md:bg-ink/70 md:p-3 md:backdrop-blur-md md:hover:bg-ink/85"
             >
-              <span className="flex flex-1 flex-col justify-between py-1 pl-1">
+              <span className="flex flex-1 flex-col justify-between py-1 md:pl-1">
                 <span className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/80">
                   <span aria-hidden className="size-1.5 bg-white" />
                   Checklist
@@ -65,22 +65,24 @@ export function HomeHero() {
         </div>
       </section>
 
-      {/* The specs as a quiet stat row on the white page, after Contra and Legora (A1):
-          large light numbers, small labels, one hairline. The sentence sits above them. */}
+      {/* The sentence, then the specs ruled like a datasheet on the white page */}
       <section className="bg-white text-ink">
         <div className="shell py-20 md:py-28">
           <p className="display max-w-[30ch] text-[clamp(1.5rem,1.1rem+1.3vw,2.25rem)] leading-[1.2] tracking-[-0.015em]">
             The real question is which supplier will make your film, in your quantity, and still pick up the phone. <span className="text-ink/40">We will.</span>
           </p>
-          <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 md:grid-cols-4">
+          {/* The specs as a datasheet row: mono label, value, note, ruled like a TDS */}
+          <dl className="mt-14 border-y border-ink md:mt-20 md:grid md:grid-cols-4">
             {[...specs, { label: "Production run", value: "From 1,500 lb", note: "Samples in 2 days" }].map((s) => (
-              <div key={s.label}>
-                <p className="display num text-[clamp(1.75rem,1.2rem+1.8vw,3rem)] leading-none tracking-[-0.02em]">{s.value}</p>
-                <p className="mt-3 text-[0.9375rem] text-ink">{s.label}</p>
-                <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">{s.note}</p>
+              <div key={s.label} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-baseline gap-4 border-b border-border py-5 last:border-b-0 md:flex md:flex-col md:gap-0 md:border-b-0 md:border-l md:px-6 md:py-8 md:first:border-l-0 md:first:pl-0">
+                <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">{s.label}</dt>
+                <dd className="md:mt-10">
+                  <span className="display num block text-[1.5rem] leading-none tracking-[-0.02em] md:text-[clamp(1.75rem,1.1rem+1.4vw,2.75rem)]">{s.value}</span>
+                  <span className="mt-2 block text-[0.8125rem] text-brand md:mt-4">{s.note}</span>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
     </>

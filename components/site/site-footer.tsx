@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { contact, nav, pages, primaryCta, type PageKey } from "@/lib/site";
@@ -12,7 +13,7 @@ const magnets: { k: PageKey; line: string }[] = [
 ];
 
 const head = "font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/50";
-const link = "text-[0.9375rem] leading-[2] text-white/80 transition-colors hover:text-white";
+const link = "block w-fit py-1.5 text-[0.9375rem] leading-[1.35] text-white/80 transition-colors hover:text-white";
 
 /**
  * Footer, quiet and in the brand's terms: navy, no boxes and no grid of
@@ -21,7 +22,10 @@ const link = "text-[0.9375rem] leading-[2] text-white/80 transition-colors hover
  */
 export function SiteFooter() {
   return (
-    <footer className="on-ink bg-ink text-ink-foreground">
+    <footer className="on-ink relative isolate overflow-hidden bg-ink text-ink-foreground">
+      {/* The folded film from the brand study, behind everything, darkened on the reading side */}
+      <Image src="/media/film-navy.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-[18%_center] lg:object-[70%_center]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(2,14,29,0.15)_0%,rgba(2,14,29,0.4)_55%,rgba(2,14,29,0.85)_100%)] lg:bg-[linear-gradient(90deg,rgba(2,14,29,0.2)_0%,rgba(2,14,29,0.45)_50%,rgba(2,14,29,0.85)_100%)]" />
       <div className="shell pb-10 pt-20 md:pt-28">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
@@ -31,10 +35,10 @@ export function SiteFooter() {
             </ActionLink>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
             <nav aria-label="Footer">
               <p className={head}>Site</p>
-              <ul className="mt-5">
+              <ul className="mt-4 grid grid-cols-2 gap-x-8 sm:block">
                 {nav.map((g) => (
                   <li key={g.label}>
                     <Link href={g.href} className={link}>
@@ -46,7 +50,7 @@ export function SiteFooter() {
             </nav>
             <div>
               <p className={head}>Free tools</p>
-              <ul className="mt-5">
+              <ul className="mt-4">
                 {magnets.map((m) => (
                   <li key={m.k}>
                     <Link href={pages[m.k].href} className={link}>
@@ -56,7 +60,7 @@ export function SiteFooter() {
                 ))}
               </ul>
             </div>
-            <div className="col-span-2 sm:col-span-1">
+            <div>
               <p className={head}>Contact</p>
               <address className="mt-5 not-italic">
                 <a href={contact.phoneHref} className={`num block ${link}`}>
