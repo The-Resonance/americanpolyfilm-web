@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { ClosingCta } from "@/components/site/closing-cta";
 
 // Brand type from the Final Design Study in Figma: PP Telegraf for display and
 // text, IBM Plex Mono for labels and spec data.
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main" className="min-h-[60dvh]">
           {children}
         </main>
+        <ClosingCta />
         <SiteFooter />
       </body>
     </html>
