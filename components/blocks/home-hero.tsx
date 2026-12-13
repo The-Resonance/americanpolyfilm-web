@@ -1,3 +1,4 @@
+import { StatementScroll } from "@/components/blocks/statement-scroll";
 import Image from "next/image";
 import Link from "next/link";
 import { pages } from "@/lib/site";
@@ -64,14 +65,13 @@ export function HomeHero() {
         </div>
       </section>
 
+      <StatementScroll />
+
       {/* The sentence, then the specs ruled like a datasheet on the white page */}
       <section className="bg-white text-ink">
         <div className="shell section-y">
-          <p className="display max-w-[30ch] text-[clamp(1.5rem,1.1rem+1.3vw,2.25rem)] leading-[1.2] tracking-[-0.015em]">
-            The real question is which supplier will make your film, in your quantity, and still pick up the phone. <span className="text-ink/40">We will.</span>
-          </p>
           {/* The specs as a datasheet row: mono label, value, note, ruled like a TDS */}
-          <dl className="mt-14 border-y border-ink md:mt-20 md:grid md:grid-cols-4">
+          <dl className="border-y border-ink md:grid md:grid-cols-4">
             {[...specs, { label: "Production run", value: "From 1,500 lb", note: "Samples in 2 days" }].map((s) => (
               <div key={s.label} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-baseline gap-4 border-b border-border py-5 last:border-b-0 md:flex md:flex-col md:gap-0 md:border-b-0 md:border-l md:px-6 md:py-8 md:first:border-l-0 md:first:pl-0">
                 <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">{s.label}</dt>
