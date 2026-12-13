@@ -1,33 +1,34 @@
 import { Check, X } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 
-/** The honest fit check: who we are for and who we are not, side by side. */
+/**
+ * The honest fit check, ruled like a spec sheet on white: two columns under one
+ * ink line, each answer on its own hairline row. A good fit is marked with a
+ * blue square, not your supplier with an outlined one. No boxes, no navy card.
+ */
 export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: string[]; footnote?: string }) {
+  const col = (title: string, items: string[], yes: boolean, delay = 0) => (
+    <Reveal delay={delay} className="border-t border-ink">
+      <p className={`py-5 font-mono text-[0.6875rem] uppercase tracking-[0.06em] ${yes ? "text-brand" : "text-muted-foreground"}`}>{title}</p>
+      <ul>
+        {items.map((g) => (
+          <li key={g} className="flex items-start gap-4 border-t border-border py-5 text-[1.0625rem] leading-[1.45]">
+            <span aria-hidden className={`grid size-6 shrink-0 place-items-center ${yes ? "bg-brand text-white" : "text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)]"}`}>
+              {yes ? <Check className="size-3.5" strokeWidth={2.5} /> : <X className="size-3.5" strokeWidth={2} />}
+            </span>
+            <span className={yes ? "text-ink" : "text-muted-foreground"}>{g}</span>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+  );
   return (
-    <div className="grid gap-px bg-border md:grid-cols-2">
-      <Reveal className="bg-card p-8 md:p-12">
-        <p className="label text-primary">A good fit</p>
-        <ul className="mt-8 flex flex-col gap-5">
-          {good.map((g) => (
-            <li key={g} className="flex gap-4 text-[1.0625rem] leading-[1.5]">
-              <Check aria-hidden className="mt-1 size-5 shrink-0 text-primary" strokeWidth={2} />
-              {g}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-      <Reveal delay={0.06} className="on-ink bg-ink p-8 text-ink-foreground md:p-12">
-        <p className="label text-ink-muted">Not your supplier</p>
-        <ul className="mt-8 flex flex-col gap-5">
-          {notFit.map((g) => (
-            <li key={g} className="flex gap-4 text-[1.0625rem] leading-[1.5]">
-              <X aria-hidden className="mt-1 size-5 shrink-0 text-ink-muted" strokeWidth={2} />
-              {g}
-            </li>
-          ))}
-        </ul>
-        {footnote ? <p className="mt-10 border-t border-ink-line pt-6 text-ink-muted">{footnote}</p> : null}
-      </Reveal>
+    <div>
+      <div className="grid gap-12 md:grid-cols-2 md:gap-8">
+        {col("A good fit", good, true)}
+        {col("Not your supplier", notFit, false, 0.06)}
+      </div>
+      {footnote ? <p className="mt-10 text-muted-foreground">{footnote}</p> : null}
     </div>
   );
 }

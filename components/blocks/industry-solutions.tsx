@@ -77,8 +77,8 @@ export function IndustrySolutions() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Industries" className="flex flex-wrap gap-2 md:gap-3">
-        {industryKeys.map((k) => {
+      <div role="tablist" aria-label="Industries" className="grid grid-cols-6">
+        {industryKeys.map((k, n) => {
           const Icon = data[k].icon;
           const on = k === active;
           return (
@@ -90,40 +90,46 @@ export function IndustrySolutions() {
               aria-controls="industry-panel"
               aria-label={pages[k].title}
               onClick={() => setActive(k)}
-              className={`grid size-12 place-items-center transition-colors md:size-20 ${on ? "bg-brand text-white" : "text-ink/45 shadow-[inset_0_0_0_1px_var(--border)] hover:text-ink hover:shadow-[inset_0_0_0_1px_var(--ink)]"}`}
+              className={`flex aspect-square flex-col items-center justify-center gap-3 transition-colors md:aspect-auto md:h-24 ${on ? "bg-brand text-white" : n % 2 ? "bg-[#cfe3f1] text-ink/60 hover:text-ink" : "bg-ice text-ink/60 hover:text-ink"}`}
             >
-              <Icon aria-hidden className="size-5 md:size-7" strokeWidth={1.25} />
+              <Icon aria-hidden className="size-5 md:size-6" strokeWidth={1.25} />
+              <span className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.06em] md:block">{pages[k].title}</span>
             </button>
           );
         })}
       </div>
 
-      <div id="industry-panel" role="tabpanel" className="mt-6 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-5 gap-y-8 border-t border-ink pt-6 md:mt-8 md:gap-x-8 md:pt-8 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-4">
-          <div className="flex gap-3 lg:gap-6">
-            <span className="num pt-1 font-mono text-[0.6875rem] text-muted-foreground lg:pt-2 lg:text-[0.8125rem]">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="display text-[1.25rem] leading-[1.08] md:text-[1.75rem] lg:text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)]">{pages[active].title}</h3>
-          </div>
-          <div className="relative mt-4 aspect-[3/4] overflow-hidden bg-ice md:aspect-[4/3] lg:mt-8">
-            <Image key={active} src={industryImages[active].src} alt={industryImages[active].alt} fill sizes="(min-width: 1024px) 30vw, 40vw" className="photo-grade object-cover" />
-            <div aria-hidden className="photo-tint" />
+      <div id="industry-panel" role="tabpanel" className="grid grid-cols-2 lg:grid-cols-12">
+        <div className="relative aspect-square overflow-hidden bg-ink lg:col-span-5 lg:aspect-auto lg:min-h-[32rem]">
+          <Image key={active} src={industryImages[active].src} alt={industryImages[active].alt} fill sizes="(min-width: 1024px) 42vw, 50vw" className="photo-grade object-cover" />
+          <div aria-hidden className="photo-tint" />
+        </div>
+        <div className="flex flex-col justify-between gap-6 bg-ice p-4 text-ink md:p-8 lg:col-span-4 lg:p-10">
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-brand">
+            <span className="num">{String(i + 1).padStart(2, "0")}</span>&nbsp;&nbsp;{pages[active].title}
+          </p>
+          <div>
+            <h3 className="display text-pretty text-[1.125rem] leading-[1.15] md:text-[1.75rem] lg:text-[clamp(1.75rem,1.3rem+1vw,2.25rem)] lg:leading-[1.08]">{d.title}</h3>
+            <p className="mt-5 hidden max-w-[40ch] leading-[1.6] text-ink/70 lg:block">{d.lede}</p>
+            <ActionLink href={pages[active].href} tone="ink" className="mt-8 hidden lg:inline-flex">
+              Learn more
+            </ActionLink>
           </div>
         </div>
-        <div className="lg:col-span-4">
-          <p className="display text-[1.125rem] leading-[1.18] md:text-[1.5rem] lg:text-[clamp(1.5rem,1.2rem+1vw,2rem)] lg:leading-[1.15]">{d.title}</p>
-          <p className="mt-3 max-w-[42ch] text-[0.875rem] leading-[1.5] text-muted-foreground md:text-base lg:mt-6 lg:leading-[1.6]">{d.lede}</p>
-          <ActionLink href={pages[active].href} tone="ink" className="mt-5 lg:mt-10">
-            Learn more
-          </ActionLink>
-        </div>
-        <ul className="col-span-2 grid content-start gap-3 border-t border-border pt-6 lg:col-span-4 lg:gap-4 lg:border-t-0 lg:pt-0">
+        <ul className="col-span-2 grid content-start gap-3 bg-brand p-5 text-white md:p-8 lg:col-span-3 lg:gap-4 lg:p-10">
           {d.uses.map((u) => (
             <li key={u} className="flex gap-3 text-[0.875rem] leading-[1.45] lg:text-[0.9375rem]">
-              <span aria-hidden className="mt-[0.4em] size-2 shrink-0 bg-brand" />
+              <span aria-hidden className="mt-[0.4em] size-1.5 shrink-0 bg-white" />
               {u}
             </li>
           ))}
         </ul>
+        <div className="col-span-2 flex flex-col gap-5 pt-6 md:flex-row md:items-end md:justify-between lg:hidden">
+          <p className="max-w-[44ch] text-[0.9375rem] leading-[1.55] text-muted-foreground">{d.lede}</p>
+          <ActionLink href={pages[active].href} tone="ink">
+            Learn more
+          </ActionLink>
+        </div>
       </div>
     </div>
   );

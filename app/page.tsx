@@ -7,7 +7,7 @@ import { IndustryList } from "@/components/variants/industry-list";
 import { GradeCards } from "@/components/variants/grade-cards";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { FitCheck } from "@/components/blocks/fit-check";
-import { FilmStack } from "@/components/blocks/film-stack";
+import { FilmLayers } from "@/components/blocks/film-layers";
 import { TextLink } from "@/components/site/action-link";
 import { QuestionList } from "@/components/blocks/question-list";
 import { ApiMark } from "@/components/site/logo";
@@ -38,7 +38,7 @@ export default function HomePage() {
 
       <IndustryList />
 
-      <FilmStack />
+      <FilmLayers />
 
       <GradeCards />
 
