@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
- * Full bleed background loop that always autoplays: muted, inline, looping,
- * with no on screen control. React does not write the muted attribute into
- * the server HTML, and iOS Safari refuses to autoplay without it, so it is
- * set by hand before play() is called. The loop pauses only while off screen.
+ * Full bleed background loop that always moves. It tries the muted inline
+ * video first. If the browser refuses to play it (iPhone in Low Power Mode,
+ * data saver, any autoplay block), it swaps in an animated WebP of the same
+ * clip, which browsers keep animating. No controls are ever shown.
  */
 export function HeroVideo({ src, poster }: { src: string; poster: string; controlClassName?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [fallback, setFallback] = useState(false);
+  const anim = src.replace(/\.mp4$/, ".webp");
 
   useEffect(() => {
     const v = ref.current;
@@ -18,12 +20,28 @@ export function HeroVideo({ src, poster }: { src: string; poster: string; contro
     v.defaultMuted = true;
     v.setAttribute("muted", "");
     v.setAttribute("playsinline", "");
-    const play = () => v.play().catch(() => {});
+    let swapped = false;
+    const swap = () => {
+      if (!swapped) {
+        swapped = true;
+        setFallback(true);
+      }
+    };
+    const play = () => v.play().catch(swap);
     play();
+    const check = window.setTimeout(() => v.paused && swap(), 1500);
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : v.pause()));
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      window.clearTimeout(check);
+    };
   }, []);
+
+  if (fallback) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={anim} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />;
+  }
 
   return (
     <video

@@ -53,7 +53,7 @@ export function FilmStack() {
             The layer nobody sees. <span className="text-white/45">It does the job the fabric can&apos;t.</span>
           </h2>
         {/* The stack */}
-        <div data-stage className="relative lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1" aria-hidden>
+        <div data-stage className="relative max-lg:overflow-hidden lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1" aria-hidden>
           <div className="mx-auto aspect-square w-full max-w-[640px] [perspective:1800px]">
             <div className="relative h-full w-full [transform-style:preserve-3d] [transform:rotateX(58deg)_rotateZ(-36deg)_scale(0.86)]">
               {/* Backer: dark knit */}
