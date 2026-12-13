@@ -99,3 +99,14 @@ export const facts = {
 export function crumbs(...keys: PageKey[]) {
   return [{ label: "Home", href: "/" }, ...keys.map((k) => ({ label: pages[k].title, href: pages[k].href }))];
 }
+
+/**
+ * Social profiles shown as tiles in the footer.
+ * [CONFIRM] APi's real profile URLs are not in the docs yet. Each one points at
+ * "#" until the client sends the link; replace the href and it goes live.
+ */
+export const socials = [
+  { label: "LinkedIn", href: "#" },
+  { label: "YouTube", href: "#" },
+  { label: "Instagram", href: "#" },
+] as const;
