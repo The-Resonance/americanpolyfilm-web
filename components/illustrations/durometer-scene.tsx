@@ -57,7 +57,7 @@ export function DurometerScene({ className }: { className?: string }) {
       title="Shore A durometer"
       sub="The flexible end of the scale"
       label="A Shore A durometer on its test stand. The gauge lowers onto a TPU film sample and the needle swings up the scale."
-      viewBox="-165 -195 400 390"
+      viewBox="-144 -161 331 336"
       className={className}
     >
       {/* Leveling feet, back ones first */}

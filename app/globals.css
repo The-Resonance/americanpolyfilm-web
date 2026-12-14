@@ -395,8 +395,8 @@ body.wireframe .iso { --iso-accent: var(--ink-foreground); }
 @keyframes iso-flow { to { stroke-dashoffset: -7.01; } }
 @keyframes iso-drop { 0%, 30%, 100% { transform: translateY(-18px); } 50%, 78% { transform: translateY(0); } }
 @keyframes iso-dent { 0%, 46% { opacity: 0; } 52%, 76% { opacity: 1; } 84%, 100% { opacity: 0; } }
-@keyframes lam-fabric { 0%, 32%, 100% { transform: translateY(0); } 52%, 80% { transform: translateY(72.4px); } }
-@keyframes lam-film { 0%, 32%, 100% { transform: translateY(0); } 52%, 80% { transform: translateY(32px); } }
+@keyframes lam-fabric { 0%, 32%, 100% { transform: translateY(0); } 52%, 80% { transform: translateY(112.4px); } }
+@keyframes lam-film { 0%, 32%, 100% { transform: translateY(0); } 52%, 80% { transform: translateY(52px); } }
 @keyframes lam-tags { 0%, 30% { opacity: 1; } 40%, 84% { opacity: 0; } 96%, 100% { opacity: 1; } }
 @keyframes lam-sheen { 0% { transform: skewX(-30deg) translateX(0); } 100% { transform: skewX(-30deg) translateX(520px); } }
 @media (prefers-reduced-motion: reduce) {
