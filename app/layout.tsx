@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ReviewBar } from "@/components/wireframe/review-bar";
+import { Placeholders } from "@/components/wireframe/placeholders";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -47,13 +49,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${telegraf.variable} ${plexMono.variable} antialiased`}>
+      <body className={`${telegraf.variable} ${plexMono.variable} antialiased wireframe`}>
+        <ReviewBar />
         <SiteHeader />
         <main id="main" className="min-h-[60dvh]">
           {children}
         </main>
         <ClosingCta />
         <SiteFooter />
+        <Placeholders />
       </body>
     </html>
   );
