@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { contact, crumbs, pages } from "@/lib/site";
+import { contact, pages } from "@/lib/site";
 import { SpecForm } from "@/components/blocks/spec-form";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { Timeline } from "@/components/blocks/steps";
 import { Related } from "@/components/blocks/related";
 import { TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
-import Link from "next/link";
 
 export const metadata: Metadata = { title: "Send your spec for a quote", description: pages.spec.question };
 
@@ -17,15 +16,8 @@ export default function SpecPage() {
         <div className="shell grid gap-12 pb-20 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <nav aria-label="Breadcrumb" className="text-[0.875rem] text-muted-foreground">
-                {crumbs().map((c) => (
-                  <Link key={c.href} href={c.href} className="hover:underline">
-                    {c.label}
-                  </Link>
-                ))}
-              </nav>
               <Reveal>
-                <p className="mt-10 flex items-baseline gap-3 font-mono text-[0.875rem] leading-snug text-muted-foreground md:mt-16">
+                <p className="flex items-baseline gap-3 font-mono text-[0.875rem] leading-snug text-muted-foreground md:mt-16">
                   <span aria-hidden className="label shrink-0 bg-ink px-1.5 py-0.5 text-ink-foreground">
                     Q
                   </span>

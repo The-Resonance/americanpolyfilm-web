@@ -68,7 +68,8 @@ export function DesktopNav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-x-0 top-full border-b border-border bg-white text-ink shadow-[0_30px_50px_-30px_rgba(2,14,29,0.35)]"
+            className="absolute top-full mt-2 border border-border bg-white text-ink shadow-[0_30px_50px_-30px_rgba(2,14,29,0.35)]"
+            style={{ left: "max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)))", right: "max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)))" }}
           >
             <Panel group={active} pathname={pathname ?? ""} />
           </motion.div>
@@ -81,7 +82,7 @@ export function DesktopNav() {
 function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
   const isIndustries = group.label === "Industries";
   return (
-    <div className="shell grid grid-cols-12 gap-10 py-8">
+    <div className="grid grid-cols-12 gap-10 p-8">
       <div className="col-span-3 flex flex-col justify-between">
         <div>
           <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">{group.label}</p>

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/reveal";
 
@@ -10,7 +9,6 @@ type Crumb = { label: string; href: string };
  * headline. It is the site's through line: the sitemap was written as questions.
  */
 export function PageIntro({
-  crumbs = [],
   question,
   title,
   lede,
@@ -32,22 +30,8 @@ export function PageIntro({
     <section className={cn("relative", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
       <div className={cn("shell grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14", variant === "split" && media ? "lg:grid-cols-12 lg:items-end" : "")}>
         <div className={cn(variant === "split" && media ? "lg:col-span-7" : "")}>
-          {crumbs.length ? (
-            <nav aria-label="Breadcrumb">
-              <ol className={cn("flex flex-wrap items-center gap-2 text-[0.875rem]", blue ? "text-brand-foreground/80" : "text-muted-foreground")}>
-                {crumbs.map((c, i) => (
-                  <li key={c.href} className="flex items-center gap-2">
-                    {i > 0 ? <span aria-hidden>/</span> : null}
-                    <Link href={c.href} className="hover:underline">
-                      {c.label}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          ) : null}
           <Reveal>
-            <p className={cn("label mt-10 flex max-w-[60ch] items-baseline gap-3 md:mt-16", blue ? "text-brand-foreground/85" : "text-muted-foreground")}>
+            <p className={cn("label flex max-w-[60ch] items-baseline gap-3 md:mt-16", blue ? "text-brand-foreground/85" : "text-muted-foreground")}>
               <span>{question}</span>
             </p>
           </Reveal>
