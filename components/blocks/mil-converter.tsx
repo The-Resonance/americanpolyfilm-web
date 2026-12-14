@@ -1,62 +1,114 @@
 "use client";
 
-import { useId, useState } from "react";
-import { Slider } from "@/components/ui/slider";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { IsoBox } from "@/components/illustrations/iso-box";
+import { iso, line, poly, type P3 } from "@/components/illustrations/iso";
 
-const MM_PER_MIL = 0.0254;
 const PRESETS = [1, 5, 10, 20, 40];
+const W = 120;
+const D = 78;
+const thick = (mil: number) => 1.5 + mil * 1.35;
 
-function fmt(n: number, digits: number) {
-  if (!Number.isFinite(n)) return "";
-  return String(Number(n.toFixed(digits)));
+function fmt(n: number, d: number) {
+  return String(Number(n.toFixed(d)));
+}
+
+function arrow(a: P3, b: P3, s = 3.5) {
+  const [ax, ay] = iso(a);
+  const [bx, by] = iso(b);
+  const t = Math.atan2(by - ay, bx - ax);
+  const h = (k: number) => `${bx - s * Math.cos(t + k)} ${by - s * Math.sin(t + k)}`;
+  return `M${ax} ${ay}L${bx} ${by}M${h(0.5)}L${bx} ${by}L${h(-0.5)}`;
 }
 
 /**
- * Mil to millimeter converter in one compact card: two big numbers you can
- * type into, a few common gauges to tap, and the film drawn to scale against
- * the 40 mil ceiling, thickening as you drag.
+ * Mil to millimeter converter that runs itself: in view, it steps through the
+ * common gauges on its own, the film slab growing to scale against the 40 mil
+ * ceiling and the numbers counting with it. Tap a gauge to stop on it; it
+ * picks up again after a few quiet seconds.
  */
 export function MilConverter() {
-  const id = useId();
-  const [mil, setMil] = useState(10);
-  const [milText, setMilText] = useState("10");
-  const [mmText, setMmText] = useState(fmt(10 * MM_PER_MIL, 3));
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "-20% 0px" });
+  const reduce = useReducedMotion();
+  const [target, setTarget] = useState(10);
+  const [shown, setShown] = useState(10);
+  const skip = useRef(0);
+  const from = useRef(10);
 
-  const fromMil = (v: string) => {
-    setMilText(v);
-    const n = parseFloat(v);
-    if (!Number.isNaN(n)) {
-      setMil(n);
-      setMmText(fmt(n * MM_PER_MIL, 3));
-    } else setMmText("");
-  };
-  const fromMm = (v: string) => {
-    setMmText(v);
-    const n = parseFloat(v);
-    if (!Number.isNaN(n)) {
-      const m = n / MM_PER_MIL;
-      setMil(m);
-      setMilText(fmt(m, 2));
-    } else setMilText("");
+  /* Step through the presets while visible, unless someone just tapped one */
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const id = setInterval(() => {
+      if (skip.current > 0) {
+        skip.current -= 1;
+        return;
+      }
+      setTarget((cur) => PRESETS[(PRESETS.indexOf(cur) + 1) % PRESETS.length] ?? PRESETS[0]);
+    }, 2400);
+    return () => clearInterval(id);
+  }, [inView, reduce]);
+
+  /* Ease the number and the slab toward the target */
+  useEffect(() => {
+    const start = performance.now();
+    const a = from.current;
+    let raf = 0;
+    const tick = (now: number) => {
+      const k = reduce ? 1 : Math.min(1, (now - start) / 800);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      const v = a + (target - a) * e;
+      from.current = v;
+      setShown(v);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, reduce]);
+
+  const pick = (p: number) => {
+    skip.current = 3;
+    setTarget(p);
   };
 
-  const outOfRange = mil < 1 || mil > 40;
-  const pct = Math.min(Math.max(mil, 0), 40) / 40;
+  const h = thick(shown);
+  const hMax = thick(40);
+  const mil = Math.round(shown * 10) / 10;
+  const ghost = [
+    poly([[0, 0, hMax], [W, 0, hMax], [W, D, hMax], [0, D, hMax]]),
+    line([W, D, 0], [W, D, hMax]),
+    line([0, D, 0], [0, D, hMax]),
+    line([W, 0, 0], [W, 0, hMax]),
+  ].join("");
 
   return (
-    <div className="border border-border bg-background p-5 md:p-8">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <p className="label text-muted-foreground">Gauge converter</p>
+    <div ref={ref} className="iso grid border border-ink-line text-[var(--iso-text)] md:grid-cols-[1fr_1.1fr]">
+      <div className="flex flex-col justify-between gap-8 p-5 md:p-8">
+        <p className="font-mono text-[0.6875rem] uppercase leading-[1.75] tracking-[0.1em]">
+          <span className="block">Gauge converter</span>
+          <span className="block text-[var(--iso-muted)]">Mil to millimeters</span>
+        </p>
+        <div aria-live="polite">
+          <p className="num display text-[clamp(3rem,2.2rem+3vw,4.75rem)] leading-none tracking-[-0.03em]">
+            {fmt(mil, 1)}
+            <span className="ml-2 font-mono text-[1rem] tracking-normal text-[var(--iso-muted)]">mil</span>
+          </p>
+          <p className="num mt-4 font-mono text-[0.9375rem] text-[var(--iso-muted)]">
+            = {fmt(shown * 0.0254, 3)} mm · {fmt(shown * 25.4, 0)} µm
+          </p>
+        </div>
         <div className="flex gap-1.5" role="group" aria-label="Common gauges">
           {PRESETS.map((p) => (
             <button
               key={p}
               type="button"
-              onClick={() => fromMil(String(p))}
+              onClick={() => pick(p)}
+              aria-pressed={target === p}
               className={cn(
-                "num h-8 min-w-10 border px-2 font-mono text-[0.75rem] transition-colors",
-                Math.abs(mil - p) < 0.01 ? "border-ink bg-ink text-white" : "border-border text-muted-foreground hover:border-ink hover:text-ink",
+                "num h-9 min-w-11 border px-2 font-mono text-[0.75rem] transition-colors duration-300",
+                target === p ? "border-[var(--iso-text)] bg-[var(--iso-text)] text-[var(--iso-bg)]" : "border-[var(--iso-faint)] text-[var(--iso-muted)] hover:border-[var(--iso-text)]",
               )}
             >
               {p}
@@ -64,56 +116,22 @@ export function MilConverter() {
           ))}
         </div>
       </div>
-
-      <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-end gap-3 md:mt-8 md:gap-6">
-        <Field id={`${id}-mil`} label="Mil" unit="mil" value={milText} onChange={fromMil} />
-        <span aria-hidden className="pb-3 font-mono text-muted-foreground">=</span>
-        <Field id={`${id}-mm`} label="Millimeters" unit="mm" value={mmText} onChange={fromMm} />
+      <div className="relative flex items-center justify-center px-6 pb-8 md:px-8 md:py-10">
+        <svg viewBox="-78 -78 222 200" className="w-full max-w-[26rem]" fill="none" aria-hidden>
+          <path d={ghost} className="iso-thin" style={{ strokeDasharray: "2 2.5" }} />
+          <IsoBox at={[0, 0, 0]} size={[W, D, h]} accent />
+          <path d={arrow([W + 10, D, h + 16], [W + 10, D, h + 1]) + arrow([W + 10, D, -16], [W + 10, D, -1])} className="iso-accent-stroke" />
+          <path d={line([W, D, h], [W + 14, D, h]) + line([W, D, 0], [W + 14, D, 0])} className="iso-thin" />
+          {(() => {
+            const [x, y] = iso([0, 0, hMax]);
+            return (
+              <text x={x - 4} y={y - 6} textAnchor="end" className="iso-label">
+                40 MIL
+              </text>
+            );
+          })()}
+        </svg>
       </div>
-
-      {/* The film to scale: the dashed box is 40 mil, the fill is this gauge */}
-      <div className="mt-6 md:mt-8">
-        <div className="relative h-14 border border-dashed border-border bg-card md:h-16" aria-hidden>
-          <div
-            className="absolute inset-x-0 bottom-0 h-full origin-bottom bg-ink transition-transform duration-300 ease-out"
-            style={{ transform: `scaleY(${Math.max(pct, 0.03)})` }}
-          />
-          <span className="label absolute right-2 top-1.5 text-muted-foreground">40 mil</span>
-        </div>
-        <Slider
-          className="mt-4"
-          aria-label="Gauge in mil"
-          min={1}
-          max={40}
-          step={0.5}
-          value={[Math.min(Math.max(mil, 1), 40)]}
-          onValueChange={([v]) => fromMil(String(v))}
-        />
-      </div>
-
-      <p className="mt-4 text-[0.875rem] text-muted-foreground" aria-live="polite">
-        {outOfRange
-          ? "That is outside the 1 to 40 mil we run. Tell us what the film has to do and we'll say what's possible."
-          : `${fmt(mil, 2)} mil is ${fmt(mil * 25.4, 1)} microns. 1 mil is 0.0254 mm.`}
-      </p>
     </div>
-  );
-}
-
-function Field({ id, label, unit, value, onChange }: { id: string; label: string; unit: string; value: string; onChange: (v: string) => void }) {
-  return (
-    <label htmlFor={id} className="flex min-w-0 flex-col gap-1">
-      <span className="sr-only">{label}</span>
-      <span className="flex items-baseline gap-2 border-b border-ink pb-1 focus-within:border-primary">
-        <input
-          id={id}
-          inputMode="decimal"
-          value={value}
-          onChange={(e) => onChange(e.target.value.replace(/[^0-9.]/g, ""))}
-          className="num w-full min-w-0 bg-transparent font-mono text-[clamp(1.75rem,1.4rem+1.6vw,2.75rem)] leading-none focus:outline-none"
-        />
-        <span className="font-mono text-[0.875rem] text-muted-foreground">{unit}</span>
-      </span>
-    </label>
   );
 }
