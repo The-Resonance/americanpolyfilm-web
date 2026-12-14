@@ -6,10 +6,11 @@ import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { HeroVideo } from "@/components/blocks/hero-video";
 
-const specs = [
-  { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
-  { label: "Hardness", value: "70 to 95 A", note: "Shore A scale" },
-  { label: "Width", value: "Up to 100 in", note: "Blown film" },
+// The three proof points, word for word from John's copy doc (v1).
+const proof = [
+  { title: "Samples in days, not months.", body: "In stock film ships within two business days, or overnight if you send a FedEx account number. You get about two square yards to work with, not a postage stamp swatch." },
+  { title: "Production runs that make sense.", body: "Standard runs start around 1,500 to 2,000 lb." },
+  { title: "Two ways to make film.", body: "Blown film up to about 100\" wide. Flat die film up to 36\", with a matte finish." },
 ];
 
 /**
@@ -35,10 +36,10 @@ export function HomeHero() {
             <p className="mt-4 text-[length:var(--fs-lead)] leading-[1.45] text-white/80">From your first sample to full production.</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <ActionLink href={pages.spec.href} tone="light">
-                Request samples
+                Request a sample
               </ActionLink>
-              <TextLink href={pages.spec.href} className="text-white">
-                Production quote
+              <TextLink href={pages.checklist.href} className="text-white">
+                Download the spec checklist
               </TextLink>
             </div>
           </Reveal>
@@ -67,21 +68,17 @@ export function HomeHero() {
 
       <StatementScroll />
 
-      {/* The sentence, then the specs ruled like a datasheet on the white page */}
-      <section className="bg-white text-ink">
+      {/* Proof points from the copy doc, ruled like a datasheet on the white page */}
+      <section aria-label="Proof points" className="bg-white text-ink">
         <div className="shell section-y">
-          {/* The specs as a datasheet row: mono label, value, note, ruled like a TDS */}
-          <dl className="border-y border-ink md:grid md:grid-cols-4">
-            {[...specs, { label: "Production run", value: "From 1,500 lb", note: "Samples in 2 days" }].map((s) => (
-              <div key={s.label} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-baseline gap-4 border-b border-border py-5 last:border-b-0 md:flex md:flex-col md:gap-0 md:border-b-0 md:border-l md:px-6 md:py-8 md:first:border-l-0 md:first:pl-0">
-                <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">{s.label}</dt>
-                <dd className="md:mt-10">
-                  <span className="display num block text-[1.5rem] leading-none tracking-[-0.02em] md:text-[clamp(1.75rem,1.1rem+1.4vw,2.75rem)]">{s.value}</span>
-                  <span className="mt-2 block text-[0.8125rem] text-brand md:mt-4">{s.note}</span>
-                </dd>
-              </div>
+          <ul className="border-y border-ink md:grid md:grid-cols-3">
+            {proof.map((p) => (
+              <li key={p.title} className="border-b border-border py-6 last:border-b-0 md:border-b-0 md:border-l md:px-6 md:py-8 md:first:border-l-0 md:first:pl-0">
+                <h2 className="display text-[1.375rem] leading-[1.2] tracking-[-0.015em] md:text-[1.5rem]">{p.title}</h2>
+                <p className="mt-3 max-w-[38ch] text-[0.9375rem] leading-[1.55] text-muted-foreground">{p.body}</p>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </section>
     </>

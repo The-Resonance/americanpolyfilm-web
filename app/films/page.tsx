@@ -122,7 +122,7 @@ export default function FilmsPage() {
       <Section className="pt-0 md:pt-0">
         <div className="grid gap-16 lg:grid-cols-2">
           <Reveal>
-            <h2 className="display text-[length:var(--step-3)]">UV protection, two ways.</h2>
+            <h2 className="display text-[length:var(--step-3)]">UV protection two ways</h2>
             <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">
               You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable for good and needs no additive.
             </p>

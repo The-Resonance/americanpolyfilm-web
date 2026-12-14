@@ -44,7 +44,8 @@ export default function TextilesPage() {
       </Section>
 
       <Section>
-        <Statement>Yes, polyester costs less. But if it&apos;s washed, flexed or wet most of the time, polyether usually lasts longer.</Statement>
+        <p className="label mb-6 text-muted-foreground">Picking a film</p>
+        <Statement>Yes, polyester TPU costs less. But will your product be washed, flexed or wet most of the time? Then polyether usually lasts longer.</Statement>
         <p className="mt-8 text-[1.0625rem] text-muted-foreground">Not sure? We&apos;ll send both.</p>
       </Section>
 
