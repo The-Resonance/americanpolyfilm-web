@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
+import { SpecGrid } from "@/components/blocks/spec-grid";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { BarList } from "@/components/blocks/bar-list";
-import { FactRows } from "@/components/blocks/fact-rows";
 import { Steps } from "@/components/blocks/steps";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
@@ -56,12 +56,12 @@ export default function MedicalPage() {
             </Reveal>
           </div>
           <div className="lg:col-span-8">
-            <FactRows
-              rows={[
-                { term: "Polyester TPU", detail: "The economical choice for high volume products used once." },
-                { term: "Polyether TPU", detail: "Softer and stretchier, and it holds up to moisture over time." },
-                { term: "Aliphatic TPU", detail: "Stays clear and won't yellow." },
-                { term: "Antimicrobial additive", detail: "Available, mixed in when the film is made." },
+            <SpecGrid
+              items={[
+                { glyph: "rolls", term: "Polyester TPU", detail: "The economical choice for high volume products used once." },
+                { glyph: "moisture", term: "Polyether TPU", detail: "Softer and stretchier, and it holds up to moisture over time." },
+                { glyph: "uv", term: "Aliphatic TPU", detail: "Stays clear and won't yellow." },
+                { glyph: "additives", term: "Antimicrobial additive", detail: "Available, mixed in when the film is made." },
               ]}
             />
           </div>
