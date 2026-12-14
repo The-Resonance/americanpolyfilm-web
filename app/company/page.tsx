@@ -16,6 +16,14 @@ const beliefs = [
   { k: "The long game.", v: "We send samples to university labs, knowing most projects won't turn into orders. Today's grad students are tomorrow's engineers." },
 ];
 
+// Names and roles as John's copy doc gives them. Matt's role is still [CONFIRM], so it stays blank.
+const people = [
+  { name: "Paul", role: "Sales" },
+  { name: "John Ehmann", role: "General manager" },
+  { name: "Lizzie", role: "Customer service and inside sales" },
+  { name: "Matt", role: "" },
+];
+
 export default function CompanyPage() {
   return (
     <>
@@ -49,20 +57,24 @@ export default function CompanyPage() {
         <div className="grid gap-8 border-t border-foreground pt-10 lg:grid-cols-12">
           <p className="label text-muted-foreground lg:col-span-4">&ldquo;The new guys&rdquo;</p>
           <Statement className="lg:col-span-8">
-            Some industry veterans still call us the new guys. We&apos;ve been at this since 1998, so we&apos;ll take it as a compliment.
+            Some industry veterans still call us the new guys. We&apos;ve been at this for three decades, so we&apos;ll take it as a compliment.
           </Statement>
         </div>
       </Section>
 
       {/* A row of the brand grid: the warehouse photo and an ice cell */}
+      {/* The people: portrait on top, name and role below. A swipe row on phones, four across on desktop. */}
       <Section>
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">The people</h2>
-            <p className="mt-6 max-w-[38ch] text-[1.0625rem] leading-[1.6] text-muted-foreground">Paul (sales), John Ehmann (general manager), Lizzie (customer service and inside sales), Matt and others.</p>
-          </div>
-          <div data-wf-graphic="Team photos or short video" className="relative aspect-[16/9] bg-muted lg:col-span-8" />
-        </div>
+        <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">The people</h2>
+        <ul className="-mx-[var(--gutter)] mt-10 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+          {people.map((p) => (
+            <li key={p.name} className="group w-[72%] shrink-0 snap-start sm:w-[44%] md:w-auto">
+              <div data-wf-graphic={`Portrait: ${p.name}`} className="relative aspect-[4/5] overflow-hidden bg-muted transition-transform duration-500 ease-out group-hover:scale-[1.01]" />
+              <p className="mt-4 text-[1.125rem] leading-snug">{p.name}</p>
+              {p.role ? <p className="mt-1 text-[0.9375rem] text-muted-foreground">{p.role}</p> : null}
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <section className="grid lg:grid-cols-3">
