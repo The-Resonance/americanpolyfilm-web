@@ -12,17 +12,18 @@ import { cn } from "@/lib/utils";
  * in from below. Screen readers get the whole list once, as plain text.
  * With reduced motion it holds on the first option.
  */
-export function RotatingWord({ words, interval = 2400, className }: { words: string[]; interval?: number; className?: string }) {
-  const [i, setI] = useState(0);
+export function RotatingWord({ words, interval = 2400, className, index }: { words: string[]; interval?: number; className?: string; index?: number }) {
+  const [own, setI] = useState(0);
+  const i = index ?? own;
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { margin: "-10% 0px" });
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (reduce || !inView) return;
+    if (reduce || !inView || index !== undefined) return;
     const t = window.setInterval(() => setI((n) => (n + 1) % words.length), interval);
     return () => window.clearInterval(t);
-  }, [reduce, inView, interval, words.length]);
+  }, [reduce, inView, interval, words.length, index]);
 
   return (
     <span ref={ref} className={cn("relative -mb-[0.12em] inline-grid overflow-hidden pb-[0.12em] align-bottom", className)}>
