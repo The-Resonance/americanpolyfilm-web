@@ -74,10 +74,10 @@ export default function MedicalPage() {
           tone="ink"
           className="mt-14"
           steps={[
-            { title: "Your R&D team tells us what the film needs to do", body: "Application, what it touches, how it's processed. A drawing helps but isn't needed." },
-            { title: "Samples ship within days", body: "In stock film ships within two business days, so prototyping can start right away." },
-            { title: "You run your own testing", body: "Biocompatibility can take months. That's fine. We don't chase, and we're ready when it finishes." },
-            { title: "Your contract manufacturer orders by part number", body: "When the project moves to production, they order our film by part number." },
+            { title: "Your R&D team tells us what the film needs to do." },
+            { title: "Samples ship within days, so prototyping can start right away." },
+            { title: "You run your own testing.", body: "Biocompatibility can take months. That's fine; we'll be ready when you are." },
+            { title: "When the project moves to your contract manufacturer, they order our film by part number." },
           ]}
         />
       </Section>

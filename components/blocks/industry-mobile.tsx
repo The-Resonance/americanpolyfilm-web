@@ -79,17 +79,11 @@ export function MobilePicker() {
           ))}
           <div aria-hidden className="photo-tint" />
         </div>
-        <div aria-hidden className="h-[3px] bg-ice">
-          <div className="h-full bg-brand transition-[width] duration-500" style={{ width: `${((i + 1) / industryKeys.length) * 100}%` }} />
-        </div>
         </div>
         <div className="lg:col-span-6 lg:flex lg:flex-col lg:border-t lg:border-ink lg:pt-6">
 
         <p className="mt-6 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-brand lg:mt-0">
-          <span className="num">
-            {String(i + 1).padStart(2, "0")} / {String(industryKeys.length).padStart(2, "0")}
-          </span>
-          <span className="hidden lg:inline">&nbsp;&nbsp;{pages[active].title}</span>
+          <span className="hidden lg:inline">{pages[active].title}</span>
         </p>
         <h3 className="display mt-3 text-pretty text-[1.625rem] leading-[1.1] md:text-[2rem] lg:mt-4 lg:text-[clamp(2rem,1.4rem+1vw,2.5rem)]">{d.title}</h3>
         <p className="mt-4 max-w-[44ch] text-[0.9375rem] leading-[1.55] text-muted-foreground">{d.lede}</p>

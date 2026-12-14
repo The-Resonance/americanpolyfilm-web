@@ -9,12 +9,13 @@ import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "Industrial TPU film", description: pages.industrial.question };
 
+// What we can add, word for word from John's copy doc. Anti static is [CONFIRM] there.
 const additives = [
-  { name: "Flame retardant", code: "FR", body: "Compounded into the film for jobs that have to meet a flame test." },
-  { name: "UV protection", code: "UV", body: "You can add a UV additive to almost any film. If it has to stay clear for good, aliphatic film is UV stable on its own, no additive needed." },
-  { name: "Antimicrobial", code: "AM", body: "Mixed in when the film is made, and it works with all of our resins." },
-  { name: "Color and color matching", code: "CM", body: "Send us a target and we'll match it." },
-  { name: "Antistatic", code: "AS", body: "Permanent static dissipative film, formulated into the compound." },
+  { name: "Flame retardant (FR)", body: "" },
+  { name: "UV protection", body: "Yes, you can add a UV additive to almost any film. But if you need it to stay clear permanently, aliphatic film is UV stable on its own, with no additive needed." },
+  { name: "Antimicrobial", body: "" },
+  { name: "Color and color matching", body: "Send us a target and we'll match it." },
+  { name: "Anti static", body: "" },
 ];
 
 export default function IndustrialPage() {
@@ -32,12 +33,9 @@ export default function IndustrialPage() {
         <SectionHeading title="What we can add." />
         <ul className="mt-12 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-3">
           {additives.map((a, i) => (
-            <Reveal as="li" key={a.code} delay={i * 0.04} className="flex flex-col gap-6 bg-background p-8 md:p-10">
-              <span className="display text-[length:var(--fs-h2)] text-primary">{a.code}</span>
-              <div>
-                <h3 className="text-[length:var(--fs-lead)]">{a.name}</h3>
-                <p className="mt-2 leading-[1.6] text-muted-foreground">{a.body}</p>
-              </div>
+            <Reveal as="li" key={a.name} delay={i * 0.04} className="flex flex-col bg-background py-8 md:p-10">
+              <h3 className="display text-[length:var(--step-3)] leading-[1.15]">{a.name}</h3>
+              {a.body ? <p className="mt-3 leading-[1.6] text-muted-foreground">{a.body}</p> : null}
             </Reveal>
           ))}
           <li className="on-ink hidden flex-col justify-end bg-ink p-8 text-ink-foreground md:p-10 xl:flex">

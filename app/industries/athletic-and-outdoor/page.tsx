@@ -9,12 +9,6 @@ import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "TPU film for athletic and outdoor gear", description: pages.outdoor.question };
 
-const story = [
-  { k: "The call", v: "An apparel brand was moving production from overseas to the U.S." },
-  { k: "The brief", v: "Instead of a spec sheet, they sent us the product they were already making." },
-  { k: "The work", v: "We worked out a matching film, and samples went back and forth." },
-  { k: "Today", v: "That product is on shelves at major national retailers." },
-];
 
 export default function OutdoorPage() {
   return (
@@ -46,14 +40,9 @@ export default function OutdoorPage() {
           </div>
           <div className="bleed-r py-20 md:py-28 lg:pl-16">
             <h2 className="display max-w-[20ch] text-[length:var(--fs-h2)]">One of our favorite projects started with a phone call.</h2>
-            <dl className="mt-12 max-w-xl">
-              {story.map((s) => (
-                <Reveal key={s.k} className="grid grid-cols-[7rem_1fr] gap-6 border-t border-ink-line py-5">
-                  <dt className="label pt-1 text-ink-muted">{s.k}</dt>
-                  <dd className="text-[1.0625rem] leading-[1.55]">{s.v}</dd>
-                </Reveal>
-              ))}
-            </dl>
+            <p className="mt-8 max-w-xl text-[1.0625rem] leading-[1.6] text-ink-muted">
+              An apparel brand was moving production from overseas to the U.S. Instead of a spec sheet, they sent us the product they were already making. We worked out a matching film, samples went back and forth, and today that product is on shelves at major national retailers.
+            </p>
           </div>
         </div>
       </section>

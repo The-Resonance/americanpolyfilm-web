@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/reveal";
 
-type Step = { title: string; body: React.ReactNode; note?: string };
+type Step = { title: string; body?: React.ReactNode; note?: string };
 
 /** Numbered steps on a single rule. Horizontal on wide screens, stacked on small. */
 export function Steps({ steps, className, tone = "paper" }: { steps: Step[]; className?: string; tone?: "paper" | "ink" }) {
@@ -14,7 +14,7 @@ export function Steps({ steps, className, tone = "paper" }: { steps: Step[]; cla
             <span className={cn("num display text-[length:var(--step-3)]", tone === "ink" ? "text-primary" : "text-primary")}>{String(i + 1).padStart(2, "0")}</span>
           </div>
           <h3 className="mt-5 text-[length:var(--fs-lead)] leading-snug tracking-[-0.01em]">{s.title}</h3>
-          <div className={cn("mt-3 leading-[1.6]", tone === "ink" ? "text-ink-muted" : "text-muted-foreground")}>{s.body}</div>
+          {s.body ? <div className={cn("mt-3 leading-[1.6]", tone === "ink" ? "text-ink-muted" : "text-muted-foreground")}>{s.body}</div> : null}
           {s.note ? <p className={cn("label mt-4", tone === "ink" ? "text-ink-foreground" : "text-foreground")}>{s.note}</p> : null}
         </Reveal>
       ))}
