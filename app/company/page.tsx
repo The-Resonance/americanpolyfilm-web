@@ -3,6 +3,7 @@ import Image from "next/image";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
+import { PeopleRow } from "@/components/blocks/people-row";
 import { Statement } from "@/components/blocks/statement";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
@@ -66,15 +67,7 @@ export default function CompanyPage() {
       {/* The people: portrait on top, name and role below. A swipe row on phones, four across on desktop. */}
       <Section>
         <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">The people</h2>
-        <ul className="-mx-[var(--gutter)] mt-10 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-          {people.map((p) => (
-            <li key={p.name} className="group w-[72%] shrink-0 snap-start sm:w-[44%] md:w-auto">
-              <div data-wf-graphic={`Portrait: ${p.name}`} className="relative aspect-[4/5] overflow-hidden bg-muted transition-transform duration-500 ease-out group-hover:scale-[1.01]" />
-              <p className="mt-4 text-[1.125rem] leading-snug">{p.name}</p>
-              {p.role ? <p className="mt-1 text-[0.9375rem] text-muted-foreground">{p.role}</p> : null}
-            </li>
-          ))}
-        </ul>
+        <PeopleRow people={people} />
       </Section>
 
       <section className="grid lg:grid-cols-3">
