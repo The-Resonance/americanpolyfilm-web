@@ -22,12 +22,12 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const over = pathname === "/" && top;
+  const over = false && pathname === "/" && top; // floating header: never transparent text
 
   return (
     <header
       data-over={over}
-      className="group/h sticky top-0 z-40 bg-white text-ink shadow-[0_1px_0_var(--border)] transition-[background-color,box-shadow,color] duration-300 data-[over=true]:bg-transparent data-[over=true]:text-white data-[over=true]:shadow-none"
+      className="group/h pointer-events-none sticky top-0 z-40 text-ink"
     >
       {children}
     </header>
