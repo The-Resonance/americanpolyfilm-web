@@ -1,4 +1,5 @@
 import { SampleCard } from "@/components/blocks/sample-card";
+import { Confirm } from "@/components/wireframe/confirm";
 import Image from "next/image";
 import Link from "next/link";
 import { pages } from "@/lib/site";
@@ -71,7 +72,7 @@ export default function HomePage() {
           <div className="mt-12">
             <div className="flex items-center gap-5 border-t border-ink/15 pt-8">
               <ApiMark className="w-24 shrink-0 text-brand" />
-              <p className="text-[0.9375rem] leading-[1.5] text-ink/70">ISO 9001:2015 certified since 2007.</p>
+              <p className="text-[0.9375rem] leading-[1.5] text-ink/70">ISO 9001:2015 certified since 2007.<Confirm q={3} /></p>
             </div>
             <TextLink href={pages.quality.href} className="mt-10">
               How we check every run

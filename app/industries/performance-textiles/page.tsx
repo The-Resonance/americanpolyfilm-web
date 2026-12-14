@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
@@ -67,7 +68,7 @@ export default function TextilesPage() {
           <p className="label text-muted-foreground">Made in the U.S.</p>
           <h2 className="display mt-5 text-[length:var(--step-4)]">Moving lamination closer to home?</h2>
           <p className="mt-6 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-            Our film is made domestically, which helps with lead times and with programs that require U.S. content.
+            Our film is made domestically, which helps with lead times and with programs that require U.S. content.<Confirm q={4} />
           </p>
         </MediaSplit>
       </Section>

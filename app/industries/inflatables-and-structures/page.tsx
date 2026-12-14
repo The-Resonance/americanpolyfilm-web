@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section } from "@/components/blocks/section";
@@ -55,7 +56,7 @@ export default function InflatablesPage() {
 
       <Section tone="card">
         <p className="label text-muted-foreground">Soft robotics, too</p>
-        <Statement className="mt-6">For more than a decade, university labs have used our film to build soft robots. No, really.</Statement>
+        <Statement className="mt-6">For more than a decade, university labs have used our film to build soft robots. No, really.<Confirm q={9} /></Statement>
       </Section>
 
       <CtaBand tone="blue" title="Test both films." body="Tell us what it holds and for how long. We'll ship candidates within days." action="Request inflatable samples" />

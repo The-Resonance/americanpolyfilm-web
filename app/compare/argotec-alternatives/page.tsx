@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
@@ -23,7 +24,7 @@ export default function ArgotecPage() {
         crumbs={crumbs("compare")}
         question={pages.argotec.question}
         title="Looking for an alternative to Argotec for medical TPU film?"
-        lede="Argotec is a long established name in TPU film, and it's now part of Mativ. Plenty of teams are happy there. But if you need medical film made to order, with faster samples and a direct line to the people making it, here's how we compare."
+        lede={<>Argotec is a long established name in TPU film, and it&apos;s now part of Mativ. Plenty of teams are happy there. But if you need medical film made to order, with faster samples and a direct line to the people making it, here&apos;s how we compare.<Confirm q={8} /></>}
         media={{ src: "/media/bubble-frost.webp", alt: "Clear TPU film rising through the frost line of the blown film tower", priority: true }}
       />
 

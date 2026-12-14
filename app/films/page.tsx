@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages, primaryCta } from "@/lib/site";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { DataTable } from "@/components/blocks/data-table";
@@ -60,12 +61,12 @@ export default function FilmsPage() {
           <FactRows
             className="lg:col-span-8"
             rows={[
-              { term: "Hardness", detail: "Shore A scale only (for example, 87A). No Shore D." },
-              { term: "Thickness", detail: "1 to 40 mil, or 25 microns to 1 mm." },
+              { term: "Hardness", detail: <>Shore A scale only (for example, 87A). No Shore D.<Confirm q={2} /></> },
+              { term: "Thickness", detail: <>1 to 40 mil, or 25 microns to 1 mm.<Confirm q={2} /></> },
               { term: "Width", detail: "Blown film up to about 100 inches, depending on thickness. Flat die film up to 36 inches." },
               { term: "Finish", detail: "Blown film is glossy. Flat die film is matte." },
               { term: "Additives", detail: "Flame retardant, antimicrobial, UV, color and color matching." },
-              { term: "Standard run", detail: "About 1,500 to 2,000 lb for a standard production run." },
+              { term: "Standard run", detail: <>About 1,500 to 2,000 lb for a standard production run.<Confirm q={1} /></> },
             ]}
           />
         </div>
