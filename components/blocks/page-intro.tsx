@@ -5,11 +5,10 @@ import { Reveal } from "@/components/site/reveal";
 type Crumb = { label: string; href: string };
 
 /**
- * Every page opens with the buyer question it answers, set in mono above the
- * headline. It is the site's through line: the sitemap was written as questions.
+ * Every page opens with its headline. The buyer question each page answers
+ * stays in lib/site.ts (it drives the menu and related links) but is not shown here.
  */
 export function PageIntro({
-  question,
   title,
   lede,
   children,
@@ -30,13 +29,8 @@ export function PageIntro({
     <section className={cn("relative", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
       <div className={cn("shell grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14", variant === "split" && media ? "lg:grid-cols-12 lg:items-end" : "")}>
         <div className={cn(variant === "split" && media ? "lg:col-span-7" : "")}>
-          <Reveal>
-            <p className={cn("label flex max-w-[60ch] items-baseline gap-3 md:mt-16", blue ? "text-brand-foreground/85" : "text-muted-foreground")}>
-              <span>{question}</span>
-            </p>
-          </Reveal>
           <Reveal delay={0.06}>
-            <h1 className="display mt-6 max-w-[16ch] text-[length:var(--fs-h1)] leading-[1] md:mt-8">{title}</h1>
+            <h1 className="display mt-4 max-w-[16ch] text-[length:var(--fs-h1)] leading-[1] md:mt-12">{title}</h1>
           </Reveal>
           {lede ? (
             <Reveal delay={0.12}>

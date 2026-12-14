@@ -21,7 +21,7 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="shell flex h-16 items-center justify-between gap-3 md:h-[72px]">
-        <Link href="/" className="pointer-events-auto flex h-12 shrink-0 items-center text-ink" aria-label="American Polyfilm, home">
+        <Link href="/" className="pointer-events-auto flex h-12 shrink-0 items-center text-ink transition-colors duration-300 group-data-[logo=light]/h:text-white" aria-label="American Polyfilm, home">
           <ApiLockup className="w-[118px] md:w-[138px]" />
         </Link>
         <DesktopNav />
