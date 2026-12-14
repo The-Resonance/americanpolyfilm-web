@@ -57,7 +57,7 @@ export default function BigVsMtoPage() {
         <p className="text-[length:var(--fs-lead)]">It&apos;s less about better or worse, and more about which fits your project.</p>
       </div>
 
-      <CtaBand title="See for yourself." body="Send what you have. In stock samples ship within two business days." action="Request a sample" />
+      <CtaBand title="Request a sample and see for yourself." body="Send what you have. In stock samples ship within two business days." action="Request a sample" />
       <Related keys={["argotec", "compare", "minimum"]} />
     </>
   );

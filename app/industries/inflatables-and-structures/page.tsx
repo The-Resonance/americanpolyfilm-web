@@ -22,6 +22,9 @@ export default function InflatablesPage() {
         media={{ src: "/media/bubble-top.webp", alt: "Looking down into the blown film bubble from the tower platform", priority: true }}
       />
 
+      <div className="shell pb-10 md:pb-14">
+        <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">Helium or air?</h2>
+      </div>
       <section className="grid md:grid-cols-2">
         <Reveal className="on-brand bg-primary bleed-l py-20 text-brand-foreground md:py-28">
           <p className="label text-brand-foreground/85">If it holds</p>

@@ -23,7 +23,7 @@ export default function CompanyPage() {
         crumbs={crumbs()}
         question={pages.company.question}
         title="A family owned film maker that still answers the phone."
-        lede="American Polyfilm was started in 1998 by someone in the industry who needed a supplier that would actually help. That's still the whole idea."
+        lede="We've been making TPU film for about 30 years. American Polyfilm was started by someone in the industry who needed a supplier that would actually help. That's still the whole idea."
         media={{ src: "/media/winder-2.webp", alt: "Winders taking up finished film on the Branford plant floor", priority: true }}
       />
 
@@ -55,6 +55,16 @@ export default function CompanyPage() {
       </Section>
 
       {/* A row of the brand grid: the warehouse photo and an ice cell */}
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">The people</h2>
+            <p className="mt-6 max-w-[38ch] text-[1.0625rem] leading-[1.6] text-muted-foreground">Paul (sales), John Ehmann (general manager), Lizzie (customer service and inside sales), Matt and others.</p>
+          </div>
+          <div data-wf-graphic="Team photos or short video" className="relative aspect-[16/9] bg-muted lg:col-span-8" />
+        </div>
+      </Section>
+
       <section className="grid lg:grid-cols-3">
         <div className="relative aspect-[4/3] overflow-hidden bg-ink lg:col-span-2 lg:aspect-auto lg:min-h-[32rem]">
           <Image src="/media/warehouse.webp" alt="Finished film staged in the Branford warehouse" fill sizes="(min-width: 1024px) 66vw, 100vw" className="photo-grade object-cover" />

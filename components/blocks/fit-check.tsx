@@ -25,8 +25,8 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
   return (
     <div>
       <div className="grid gap-12 md:grid-cols-2 md:gap-8">
-        {col("A good fit", good, true)}
-        {col("Not your supplier", notFit, false, 0.06)}
+        {col("We're a good fit if", good, true)}
+        {col("We're not your supplier if", notFit, false, 0.06)}
       </div>
       {footnote ? <p className="mt-10 text-muted-foreground">{footnote}</p> : null}
     </div>

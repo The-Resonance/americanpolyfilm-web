@@ -58,7 +58,7 @@ export const industryData: Record<Key, { icon: typeof Factory; title: string; le
   },
   defense: {
     icon: Shield,
-    title: "TPU film for defense programs, made in the U.S.",
+    title: "U.S. made TPU film for defense programs.",
     lede: "Every roll is extruded in our facility in Branford, Connecticut.",
     uses: ["Flame retardant film for protective gear and shelters", "Inflatables and bladders", "Protective garments and bonded textiles"],
   },

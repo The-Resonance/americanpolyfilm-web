@@ -66,6 +66,13 @@ export default function CustomersPage() {
         </ol>
       </Section>
 
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-12">
+          <h2 className="display text-[length:var(--fs-h2)] leading-[1.04] lg:col-span-4">Reviews</h2>
+          <div data-wf-graphic="Google reviews, once we start collecting them" className="relative aspect-[16/7] bg-muted lg:col-span-8" />
+        </div>
+      </Section>
+
       <CtaBand tone="blue" title="Your product could be next." body="Send what you have. A person replies within one business day." action="Start your project" />
       <Related keys={["company", "outdoor", "medical"]} />
     </>

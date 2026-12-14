@@ -32,6 +32,7 @@ export default function ComparePage() {
       />
 
       <Section className="pt-0 md:pt-0">
+        <h2 className="display mb-10 text-[length:var(--fs-h2)] leading-[1.04]">The questions (and our answers)</h2>
         <div className="hidden grid-cols-12 gap-8 border-b border-foreground pb-4 md:grid">
           <p className="label col-span-1 text-muted-foreground">No.</p>
           <p className="label col-span-6 text-muted-foreground">Ask them</p>

@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const lead = "The real question is which supplier will make your film, in your quantity, and still pick up the phone.";
+const lead = "You've got a product, a spec (or half of one) and a short list of suppliers. The real question is which one will make your film, in your quantity, and still pick up the phone.";
 const close = "We will.";
 
 /**

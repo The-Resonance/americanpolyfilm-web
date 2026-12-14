@@ -29,6 +29,9 @@ export default function MattePage() {
       />
 
       <section className="on-ink bg-ink text-ink-foreground">
+        <div className="shell pt-12 md:pt-20">
+          <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">What&apos;s different about it</h2>
+        </div>
         <div className="shell grid md:grid-cols-3">
           {diffs.map((d, i) => (
             <Reveal key={d.k} delay={i * 0.05} className="border-t border-ink-line py-12 md:border-l md:border-t-0 md:px-8 md:py-20 md:first:border-l-0 md:first:pl-0">
