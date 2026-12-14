@@ -357,38 +357,49 @@ main p, main li, main dd, main summary, footer p { text-wrap: pretty; }
 
 .wfx .node .not-doc { color: #1c1c1c; font-weight: 500; }
 
-/* Isometric line drawings (components/illustrations) */
+/* Isometric line drawings (components/illustrations), after nominal.io */
 .iso {
   --iso-bg: color-mix(in oklab, var(--ink) 62%, black);
   --iso-text: var(--ink-foreground);
   --iso-muted: color-mix(in oklab, var(--ink-foreground) 55%, transparent);
-  --iso-line: color-mix(in oklab, var(--ink-foreground) 70%, transparent);
-  --iso-faint: color-mix(in oklab, var(--ink-foreground) 28%, transparent);
-  --iso-top: color-mix(in oklab, var(--ink-foreground) 13%, var(--iso-bg));
-  --iso-left: color-mix(in oklab, var(--ink-foreground) 8%, var(--iso-bg));
+  --iso-line: color-mix(in oklab, var(--ink-foreground) 62%, transparent);
+  --iso-faint: color-mix(in oklab, var(--ink-foreground) 26%, transparent);
+  --iso-top: color-mix(in oklab, var(--ink-foreground) 12%, var(--iso-bg));
+  --iso-left: color-mix(in oklab, var(--ink-foreground) 7%, var(--iso-bg));
   --iso-right: color-mix(in oklab, var(--ink-foreground) 4%, var(--iso-bg));
   --iso-accent: var(--brand);
   background-color: var(--iso-bg);
 }
 body.wireframe .iso { --iso-accent: var(--ink-foreground); }
-.iso-grid { stroke: color-mix(in oklab, var(--ink-foreground) 11%, transparent); stroke-width: 0.75; }
-.iso-solid path { stroke: var(--iso-line); stroke-width: 1; stroke-linejoin: round; }
+.iso-solid path { stroke: var(--iso-line); stroke-width: 0.75; stroke-linejoin: round; }
 .iso-top { fill: var(--iso-top); }
 .iso-left { fill: var(--iso-left); }
 .iso-right { fill: var(--iso-right); }
-.iso-solid-accent path { stroke: var(--iso-accent); }
-.iso-solid-accent .iso-top { fill: color-mix(in oklab, var(--iso-accent) 26%, var(--iso-bg)); }
-.iso-solid-accent .iso-left, .iso-solid-accent .iso-right { fill: color-mix(in oklab, var(--iso-accent) 40%, var(--iso-bg)); }
-.iso-stroke { stroke: var(--iso-line); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
-.iso-thin { stroke: var(--iso-faint); stroke-width: 0.75; }
+.iso-hole { fill: var(--iso-bg); }
+.iso-glass .iso-top { fill: color-mix(in oklab, var(--ink-foreground) 7%, transparent); }
+.iso-glass .iso-left, .iso-glass .iso-right { fill: color-mix(in oklab, var(--ink-foreground) 14%, var(--iso-bg)); }
+.iso-solid-accent path, .iso-solid-accent.iso-stroke { stroke: var(--iso-accent); }
+.iso-solid-accent .iso-top, .iso-solid-accent.iso-top { fill: color-mix(in oklab, var(--iso-accent) 22%, var(--iso-bg)); }
+.iso-solid-accent .iso-left, .iso-solid-accent .iso-right { fill: color-mix(in oklab, var(--iso-accent) 38%, var(--iso-bg)); }
+.iso-stroke { stroke: var(--iso-line); stroke-width: 0.75; stroke-linejoin: round; stroke-linecap: round; }
+.iso-thin { stroke: var(--iso-faint); stroke-width: 0.5; stroke-linecap: round; fill: none; }
 .iso-label { fill: var(--iso-muted); font-family: var(--font-plex-mono), ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; }
 .iso-label-accent { fill: var(--iso-accent); }
-.iso-flow { stroke: var(--iso-accent); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.01 7; animation: iso-flow 1.4s linear infinite; }
-.iso-float { animation: iso-float 5s ease-in-out infinite; }
-.iso-press { animation: iso-press 3.2s cubic-bezier(.6,0,.4,1) infinite; }
-.iso-pulse { animation: iso-pulse 3.2s cubic-bezier(.6,0,.4,1) infinite; transform-box: fill-box; transform-origin: center; }
+.iso-flow { stroke: var(--iso-accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.01 7; fill: none; animation: iso-flow 0.9s linear infinite; }
+.iso-dent { fill: color-mix(in oklab, var(--iso-accent) 40%, transparent); stroke: var(--iso-accent); stroke-width: 0.75; opacity: 0; animation: iso-dent 4s linear infinite; }
+.iso-drop { animation: iso-drop 4s cubic-bezier(.65,0,.35,1) infinite; }
+.lam-fabric { animation: lam-fabric 7s cubic-bezier(.65,0,.35,1) infinite; }
+.lam-film { animation: lam-film 7s cubic-bezier(.65,0,.35,1) infinite; }
+.lam-tags { animation: lam-tags 7s linear infinite; }
+.lam-sheen { animation: lam-sheen 3.5s cubic-bezier(.45,0,.55,1) infinite; }
 @keyframes iso-flow { to { stroke-dashoffset: -7.01; } }
-@keyframes iso-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes iso-press { 0%, 25%, 100% { transform: translateY(0); } 45%, 70% { transform: translateY(9px); } }
-@keyframes iso-pulse { 0%, 35%, 100% { opacity: 0; transform: scale(.6); } 50%, 70% { opacity: 1; transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .iso-flow, .iso-float, .iso-press, .iso-pulse { animation: none; } .iso-pulse { opacity: 1; } }
+@keyframes iso-drop { 0%, 30%, 100% { transform: translateY(-18px); } 50%, 78% { transform: translateY(0); } }
+@keyframes iso-dent { 0%, 46% { opacity: 0; } 52%, 76% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes lam-fabric { 0%, 32%, 100% { transform: translateY(0); } 52%, 80% { transform: translateY(72.4px); } }
+@keyframes lam-film { 0%, 32%, 100% { transform: translateY(0); } 52%, 80% { transform: translateY(32px); } }
+@keyframes lam-tags { 0%, 30% { opacity: 1; } 40%, 84% { opacity: 0; } 96%, 100% { opacity: 1; } }
+@keyframes lam-sheen { 0% { transform: skewX(-30deg) translateX(0); } 100% { transform: skewX(-30deg) translateX(520px); } }
+@media (prefers-reduced-motion: reduce) {
+  .iso-flow, .iso-drop, .iso-dent, .lam-fabric, .lam-film, .lam-tags, .lam-sheen { animation: none; }
+  .iso-dent { opacity: 1; }
+}

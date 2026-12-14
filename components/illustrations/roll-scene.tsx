@@ -1,55 +1,114 @@
+"use client";
+
+import { useReducedMotion } from "motion/react";
 import { IsoPanel } from "./iso-panel";
 import { IsoBox } from "./iso-box";
-import { iso, line, poly, ring } from "./iso";
+import { IsoCyl } from "./iso-cyl";
+import { iso, line, onDial, poly, ring, type P3 } from "./iso";
 
-const W = 230;
-const R = 55;
-const Z = R + 2;
-const SHEET = 180;
+const W = 200;
+const R = 58;
+const Z = 92;
+const T = 50; /* table top */
+const F = 150; /* table front edge */
 
-/** A wound roll of film sitting on its own unrolled sheet, with its two sizes. */
+/** An A-frame stand in the y-z plane, its visible face at x0 + 12. */
+function Stand({ x0 }: { x0: number }) {
+  const outer = (x: number): P3[] => [[x, -46, 0], [x, 46, 0], [x, 12, Z - 14], [x, -12, Z - 14]];
+  const inner = (x: number): P3[] => [[x, -28, 10], [x, 28, 10], [x, 0, Z - 38]];
+  const face = (x: number) => `${poly(outer(x))}${poly(inner(x))}`;
+  return (
+    <g>
+      <path d={face(x0)} fillRule="evenodd" className="iso-left iso-stroke" />
+      <path d={line([x0, 12, Z - 14], [x0 + 12, 12, Z - 14]) + line([x0, 46, 0], [x0 + 12, 46, 0]) + line([x0, -12, Z - 14], [x0 + 12, -12, Z - 14])} className="iso-stroke" />
+      <path d={poly([[x0, 12, Z - 14], [x0 + 12, 12, Z - 14], [x0 + 12, 46, 0], [x0, 46, 0]])} className="iso-right iso-stroke" />
+      <path d={face(x0 + 12)} fillRule="evenodd" className="iso-right iso-stroke" />
+      <IsoBox at={[x0 - 3, 36, 0]} size={[18, 18, 3]} />
+      <IsoBox at={[x0 - 3, -54, 0]} size={[18, 18, 3]} />
+      <IsoBox at={[x0 - 2, -16, Z - 14]} size={[16, 32, 6]} />
+      <IsoCyl axis="x" at={[x0 - 2, 0, Z]} r={13} len={16} />
+    </g>
+  );
+}
+
+function spinFrame(deg: number) {
+  const c: P3 = [W + 0.2, 0, Z];
+  const parts: string[] = [];
+  for (const k of [0, 120, 240]) parts.push(line(onDial(c, 30, deg + k, "yz"), onDial(c, 52, deg + k, "yz")));
+  parts.push(line(onDial(c, 20, deg + 60, "yz"), onDial(c, 25, deg + 60, "yz")));
+  return parts.join("");
+}
+
+/**
+ * A wound roll of TPU film on its stands, drawn from a real unwind stand:
+ * A-frames, bearing blocks, the shaft and core, the sheet running out across
+ * a table, with its width and a magnified edge for gauge.
+ */
 export function RollScene({ className }: { className?: string }) {
-  const far = ring([0, 0, Z], R, "yz").map(iso);
-  const near = ring([W, 0, Z], R, "yz").map(iso);
-  const n = [-0.5, Math.cos(Math.PI / 6)];
-  const dot = (p: [number, number]) => p[0] * n[0] + p[1] * n[1];
-  const pick = (pts: [number, number][], max: boolean) => pts.reduce((b, p) => ((max ? dot(p) > dot(b) : dot(p) < dot(b)) ? p : b));
-  const [f1, f0, n1, n0] = [pick(far, true), pick(far, false), pick(near, true), pick(near, false)];
-  const body = `M${f1.join(" ")}L${n1.join(" ")}L${n0.join(" ")}L${f0.join(" ")}Z`;
-  const DY = SHEET + 26;
-  const [wx0, wy0] = iso([0, DY, 0]);
-  const [wx1, wy1] = iso([W, DY, 0]);
-  const [mx, my] = iso([W / 2, DY, 0]);
-  const [tx, ty] = iso([W, SHEET * 0.62, 1]);
+  const reduce = useReducedMotion();
+  const frames = Array.from({ length: 25 }, (_, i) => spinFrame(-i * 15));
+  const [ex, ey] = iso([W * 0.72, F, T + 1]);
+  const mx = ex + 70;
+  const my = ey + 52;
+  const [d0x, d0y] = iso([0, F + 16, T]);
+  const [d1x, d1y] = iso([W, F + 16, T]);
   return (
     <IsoPanel
       id="roll"
       title="Roll of TPU film"
       sub="Width and gauge"
-      label="A roll of TPU film on its unrolled sheet, marked with its width, up to 100 inches, and its thickness, 1 to 40 mil."
-      viewBox="-205 -205 500 445"
-      floor={{ x: 40, y: 120 }}
+      label="A roll of TPU film turning on its unwind stand, the sheet running out across a table, marked up to 100 inches wide and 1 to 40 mil thick."
+      viewBox="-255 -215 525 430"
       className={className}
     >
-      <IsoBox at={[0, 0, 0]} size={[W, SHEET, 2]} accent />
-      {[0.25, 0.5, 0.75].map((k) => (
-        <path key={k} d={line([W * k, 62, 2.2], [W * k, SHEET - 4, 2.2])} className="iso-flow" />
-      ))}
-      <path d={poly(ring([0, 0, Z], R, "yz"))} className="iso-stroke fill-[var(--iso-right)]" />
-      <path d={body} className="fill-[var(--iso-left)]" />
-      <path d={`M${f1.join(" ")}L${n1.join(" ")}M${f0.join(" ")}L${n0.join(" ")}`} className="iso-stroke" />
-      <path d={poly(ring([W, 0, Z], R, "yz"))} className="iso-stroke fill-[var(--iso-top)]" />
-      {[22, 29, 36, 43, 50].map((r) => (
+      <defs>
+        <clipPath id="roll-lens">
+          <circle cx={mx} cy={my} r={30} />
+        </clipPath>
+      </defs>
+      <Stand x0={-34} />
+      <IsoBox at={[-34, -4, 0]} size={[W + 68, 8, 6]} />
+      <IsoCyl axis="x" at={[-46, 0, Z]} r={6} len={W + 92} />
+      {/* The roll: translucent body, wound layers on the end */}
+      <IsoCyl axis="x" at={[0, 0, Z]} r={R} len={W} />
+      {[26, 31, 36, 41, 46, 51, 55].map((r) => (
         <path key={r} d={poly(ring([W, 0, Z], r, "yz"))} className="iso-thin" />
       ))}
-      <path d={poly(ring([W, 0, Z], 15, "yz"))} className="iso-stroke fill-[var(--iso-bg)]" />
-      <path d={line([0, SHEET + 8, 0], [0, DY + 8, 0])} className="iso-thin" />
-      <path d={line([W, SHEET + 8, 0], [W, DY + 8, 0])} className="iso-thin" />
-      <path d={`M${wx0} ${wy0}L${wx1} ${wy1}`} className="iso-stroke" />
-      <text x={mx - 16} y={my + 20} textAnchor="end" className="iso-label">UP TO 100 IN</text>
-      <circle cx={tx} cy={ty} r={2} className="fill-[var(--iso-accent)]" />
-      <path d={`M${tx} ${ty}H${tx + 34}`} className="iso-thin" />
-      <text x={tx + 42} y={ty + 3.5} className="iso-label iso-label-accent">1 TO 40 MIL</text>
+      <path d={poly(ring([W, 0, Z], 20, "yz"))} className="iso-hole iso-stroke" />
+      <IsoCyl axis="x" at={[W - 1, 0, Z]} r={6} len={10} />
+      <path d={frames[0]} className="stroke-[var(--iso-accent)] [stroke-width:1.2] [stroke-linecap:round]">
+        {reduce ? null : <animate attributeName="d" values={frames.join(";")} dur="6s" repeatCount="indefinite" />}
+      </path>
+      {/* Table: legs, rail, top */}
+      {([[4, 68], [W - 9, 68], [4, F - 9], [W - 9, F - 9]] as const).map(([x, y]) => (
+        <g key={`${x}${y}`}>
+          <IsoBox at={[x, y, 4]} size={[5, 5, T - 8]} />
+          <IsoCyl axis="z" at={[x + 2.5, y + 2.5, 0]} r={5} len={4} />
+        </g>
+      ))}
+      <IsoBox at={[9, F - 8, 14]} size={[W - 18, 3, 4]} />
+      <IsoBox at={[0, 64, T - 4]} size={[W, F - 64, 4]} />
+      {/* The sheet running off the roll */}
+      <IsoBox at={[0, 40, T]} size={[W, F - 40, 1]} accent />
+      {[0.25, 0.5, 0.75].map((k) => (
+        <path key={k} d={line([W * k, 70, T + 1.2], [W * k, F - 6, T + 1.2])} className="iso-flow" />
+      ))}
+      <Stand x0={W + 22} />
+      <IsoCyl axis="x" at={[W + 36, 0, Z]} r={6} len={10} />
+      {/* Width */}
+      <path d={line([0, F + 6, T], [0, F + 22, T]) + line([W, F + 6, T], [W, F + 22, T])} className="iso-thin" />
+      <path d={`M${d0x} ${d0y}L${d1x} ${d1y}`} className="iso-stroke" />
+      <text x={d0x - 8} y={d0y + 4} textAnchor="end" className="iso-label">UP TO 100 IN</text>
+      {/* Gauge, magnified */}
+      <circle cx={ex} cy={ey} r={2} className="fill-[var(--iso-accent)]" />
+      <path d={`M${ex} ${ey}L${mx - 21} ${my - 21}`} className="iso-thin" />
+      <circle cx={mx} cy={my} r={30} className="iso-hole iso-stroke" />
+      <g clipPath="url(#roll-lens)">
+        <path d={`M${mx - 40} ${my - 3}L${mx + 40} ${my - 3}L${mx + 40} ${my + 3}L${mx - 40} ${my + 3}Z`} className="iso-solid-accent iso-top stroke-[var(--iso-accent)] [stroke-width:.8]" />
+        <path d={`M${mx + 4} ${my - 22}V${my - 6}M${mx + 4} ${my + 22}V${my + 6}`} className="iso-stroke" />
+        <path d={`M${mx + 1.5} ${my - 9}L${mx + 4} ${my - 5}L${mx + 6.5} ${my - 9}M${mx + 1.5} ${my + 9}L${mx + 4} ${my + 5}L${mx + 6.5} ${my + 9}`} className="iso-stroke" />
+      </g>
+      <text x={mx + 40} y={my + 3.5} className="iso-label iso-label-accent">1 TO 40 MIL</text>
     </IsoPanel>
   );
 }
