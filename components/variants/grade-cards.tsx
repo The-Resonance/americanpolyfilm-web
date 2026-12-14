@@ -30,7 +30,7 @@ export function GradeCards() {
                 href={pages.films.href}
                 className="group relative flex h-full gap-5 border border-white/15 p-3 transition-colors hover:border-white/40 lg:flex-col lg:gap-0"
               >
-                <span className={`grid aspect-square w-[38%] shrink-0 place-items-center p-3 sm:w-36 lg:w-full lg:p-12 ${g.tile}`}>
+                <span data-wf-graphic={`Graphic: ${g.survives.toLowerCase()}`} className={`grid aspect-square w-[38%] shrink-0 place-items-center p-3 sm:w-36 lg:w-full lg:p-12 ${g.tile}`}>
                   <g.Glyph />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col py-2 pr-2 lg:px-3 lg:pb-3 lg:pt-6">
