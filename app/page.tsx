@@ -12,7 +12,6 @@ import { FitCheck } from "@/components/blocks/fit-check";
 import { FilmLayers } from "@/components/blocks/film-layers";
 import { TextLink } from "@/components/site/action-link";
 import { QuestionList } from "@/components/blocks/question-list";
-import { ApiMark } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 
 
@@ -70,8 +69,7 @@ export default function HomePage() {
         <div className="flex flex-col justify-between bg-ice p-6 text-ink md:p-10">
           <p className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
           <div className="mt-12">
-            <div className="flex items-center gap-5 border-t border-ink/15 pt-8">
-              <ApiMark className="w-24 shrink-0 text-brand" />
+            <div className="border-t border-ink/15 pt-8">
               <p className="text-[0.9375rem] leading-[1.5] text-ink/70">ISO 9001:2015 certified since 2007.<Confirm q={3} /></p>
             </div>
             <TextLink href={pages.quality.href} className="mt-10">

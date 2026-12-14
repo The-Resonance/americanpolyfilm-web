@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ActionLink } from "@/components/site/action-link";
 import { industryImages, industryKeys, pages } from "@/lib/site";
 import { industryData } from "@/components/blocks/industry-solutions";
 
@@ -49,13 +48,9 @@ export function IndustryStack() {
                   ))}
                 </ul>
 
-                <Link
-                  href={pages[k].href}
-                  className="group mt-7 inline-flex h-12 w-fit items-center gap-6 bg-ice px-5 text-[0.9375rem] text-ink transition-colors hover:bg-brand hover:text-white md:mt-10"
-                >
+                <ActionLink href={pages[k].href} tone="primary" size="md" className="mt-7 w-fit md:mt-10">
                   Learn more
-                  <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.75} />
-                </Link>
+                </ActionLink>
               </div>
             </article>
           </li>
