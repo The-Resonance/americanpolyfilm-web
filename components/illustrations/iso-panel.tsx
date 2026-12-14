@@ -17,12 +17,12 @@ type Props = {
  */
 export function IsoPanel({ id, title, sub, label, viewBox, children, className }: Props) {
   return (
-    <figure className={cn("iso relative overflow-hidden border border-ink-line", className)}>
-      <figcaption className="absolute left-5 top-5 z-10 font-mono text-[0.6875rem] uppercase leading-[1.75] tracking-[0.1em] md:left-7 md:top-7">
+    <figure className={cn("iso relative flex flex-col overflow-hidden border border-ink-line", className)}>
+      <figcaption className="px-5 pt-5 font-mono text-[0.6875rem] uppercase leading-[1.75] tracking-[0.1em] md:px-7 md:pt-7">
         <span className="block text-[var(--iso-text)]">{title}</span>
         {sub ? <span className="block text-[var(--iso-muted)]">{sub}</span> : null}
       </figcaption>
-      <svg viewBox={viewBox} id={id} role="img" aria-label={label} className="block h-auto w-full" fill="none">
+      <svg viewBox={viewBox} id={id} role="img" aria-label={label} className="mx-auto block h-auto w-full max-w-[34rem] px-8 pb-10 pt-8 md:px-14 md:pb-14 md:pt-10" fill="none">
         {children}
       </svg>
     </figure>

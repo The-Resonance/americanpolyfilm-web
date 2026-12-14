@@ -58,7 +58,7 @@ export function RollScene({ className }: { className?: string }) {
       title="Roll of TPU film"
       sub="Width and gauge"
       label="A roll of TPU film turning on its unwind stand, the sheet running out across a table, marked up to 100 inches wide and 1 to 40 mil thick."
-      viewBox="-255 -215 525 430"
+      viewBox="-250 -171 516 363"
       className={className}
     >
       <defs>

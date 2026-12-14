@@ -5,7 +5,7 @@ import { iso, line, poly, type P3 } from "./iso";
 const W = 170;
 const D = 120;
 /* Exploded heights; the animation presses them down onto the backer. */
-const Z = { backer: 0, film: 42, fabric: 84 } as const;
+const Z = { backer: 0, film: 62, fabric: 124 } as const;
 const H = { backer: 10, film: 1.6, fabric: 9 } as const;
 
 /** Basket weave: each cell shows threads running one way or the other. */
@@ -59,8 +59,8 @@ function Leader({ z, n, accent }: { z: number; n: string; accent?: boolean }) {
   return (
     <g className="lam-tags">
       <circle cx={x} cy={y} r={2} className={accent ? "fill-[var(--iso-accent)]" : "fill-[var(--iso-line)]"} />
-      <path d={`M${x} ${y}H205`} className="iso-thin" />
-      <text x={212} y={y + 3.5} className={accent ? "iso-label iso-label-accent" : "iso-label"}>{n}</text>
+      <path d={`M${x} ${y}H200`} className="iso-thin" />
+      <text x={206} y={y + 3.5} className={accent ? "iso-label iso-label-accent" : "iso-label"}>{n}</text>
     </g>
   );
 }
@@ -79,7 +79,7 @@ export function LaminateScene({ className }: { className?: string }) {
       title="Laminate, exploded"
       sub="Fabric, APi film, backer"
       label="Drawing of a laminate: woven face fabric, the thin APi TPU film and a knit backer press together, then pull apart."
-      viewBox="-190 -175 450 360"
+      viewBox="-119 -147 353 306"
       className={className}
     >
       <defs>
