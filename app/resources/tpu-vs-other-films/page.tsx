@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
+import { SwipeRow } from "@/components/site/swipe-row";
 import { Reveal } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
 
@@ -100,9 +101,11 @@ export default function TpuVsOtherPage() {
             ))}
           </div>
         </div>
-        <div className="grid gap-3 lg:hidden">
+        <div className="lg:hidden">
+          <SwipeRow label="Materials compared" listClassName="-mx-[var(--gutter)] scroll-px-[var(--gutter)] gap-3 px-[var(--gutter)]" controlsClassName="md:flex">
           {materials.map((m, i) => (
-            <Reveal key={m.name} delay={i * 0.04} className={cn("p-7", m.ours ? "on-brand bg-primary text-brand-foreground" : "bg-card shadow-[inset_0_0_0_1px_var(--border)]")}>
+            <li key={m.name} className="w-[85%] shrink-0 snap-start sm:w-[60%]">
+            <Reveal delay={i * 0.04} className={cn("h-full p-7", m.ours ? "on-brand bg-primary text-brand-foreground" : "bg-card shadow-[inset_0_0_0_1px_var(--border)]")}>
               <h2 className="display text-[length:var(--fs-h3)]">{m.name}</h2>
               <p className={cn("mt-2 font-medium", m.ours ? "text-brand-foreground" : "")}>{m.best}</p>
               <dl className="mt-6 grid gap-4">
@@ -114,7 +117,9 @@ export default function TpuVsOtherPage() {
                 ))}
               </dl>
             </Reveal>
+            </li>
           ))}
+          </SwipeRow>
         </div>
         <p className="mt-8 max-w-[70ch] text-[0.875rem] leading-[1.6] text-muted-foreground">
           General traits of each material family. Grades within a family vary, so test samples in your own process before you choose.
