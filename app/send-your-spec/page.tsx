@@ -14,7 +14,7 @@ export default function SpecPage() {
     <>
       <section>
         <div className="shell grid gap-12 pb-20 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <Reveal>
                 <p className="flex items-baseline gap-3 font-mono text-[0.875rem] leading-snug text-muted-foreground md:mt-16">
@@ -47,7 +47,7 @@ export default function SpecPage() {
               </Reveal>
             </div>
           </div>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7">
             <SpecForm />
           </div>
         </div>
