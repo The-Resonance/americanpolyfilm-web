@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu as MenuIcon, X } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { contact, industryImages, nav, pages, primaryCta } from "@/lib/site";
 import { ApiLockup } from "./logo";
@@ -27,24 +27,25 @@ export function MobileNav() {
       <SheetTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-10 items-center px-4 text-[0.875rem] text-ink shadow-[inset_0_0_0_1px_var(--input)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)] group-data-[over=true]/h:text-white group-data-[over=true]/h:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)] lg:hidden"
+          className="grid size-12 place-items-center bg-white text-ink shadow-[inset_0_0_0_1px_var(--border)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)] lg:hidden"
           aria-label="Open menu"
         >
-          Menu
+          <MenuIcon aria-hidden className="size-5" strokeWidth={1.5} />
         </button>
       </SheetTrigger>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto border-l-0 bg-white p-0 text-ink sm:max-w-none [&>button]:hidden">
         <SheetTitle className="sr-only">Menu</SheetTitle>
-        <div className="shell sticky top-0 z-10 flex h-16 items-center justify-between bg-white shadow-[0_1px_0_var(--border)] md:h-[72px]">
-          <Link href="/" onClick={() => setOpen(false)} className="text-brand" aria-label="American Polyfilm home">
-            <ApiLockup className="h-7 w-auto md:h-8" />
+        <div className="sticky top-0 z-10 flex h-16 items-center justify-between bg-white px-3 md:h-[72px] md:px-5">
+          <Link href="/" onClick={() => setOpen(false)} className="flex h-12 items-center bg-ink px-4 text-white md:px-5" aria-label="American Polyfilm home">
+            <ApiLockup className="w-[118px] md:w-[138px]" />
           </Link>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="inline-flex h-10 items-center px-4 text-[0.875rem] text-ink shadow-[inset_0_0_0_1px_var(--input)]"
+            aria-label="Close menu"
+            className="grid size-12 place-items-center bg-ink text-white"
           >
-            Close
+            <X aria-hidden className="size-5" strokeWidth={1.5} />
           </button>
         </div>
         <ul className="shell pt-2">
