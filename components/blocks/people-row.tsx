@@ -7,20 +7,18 @@ type Person = { name: string; role: string };
 
 /**
  * The team as portraits with name and role below. On phones it is a swipe row
- * with a counter, a progress line that fills as you go, and square arrows; the
- * arrows grey out at either end. From tablet up it is a plain four column grid.
+ * with two square arrows on the left; each greys out at its end. From tablet
+ * up it is a plain four column grid.
  */
 export function PeopleRow({ people }: { people: Person[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const el = track.current;
     if (!el) return;
     const onScroll = () => {
       const max = el.scrollWidth - el.clientWidth;
-      setProgress(max > 0 ? el.scrollLeft / max : 0);
       const items = [...el.children] as HTMLElement[];
       const left = el.getBoundingClientRect().left;
       let best = 0;
@@ -64,14 +62,8 @@ export function PeopleRow({ people }: { people: Person[] }) {
         ))}
       </ul>
 
-      {/* Phone controls: counter, progress line, arrows */}
-      <div className="mt-8 flex items-center gap-4 md:hidden">
-        <span className="num w-14 shrink-0 font-mono text-[0.75rem] text-muted-foreground">
-          {String(index + 1).padStart(2, "0")} / {String(people.length).padStart(2, "0")}
-        </span>
-        <span aria-hidden className="relative h-px flex-1 bg-border">
-          <span className="absolute inset-y-0 left-0 bg-ink transition-[width] duration-150" style={{ width: `${Math.max(progress, 1 / people.length) * 100}%` }} />
-        </span>
+      {/* Phone controls: just the two arrows, on the left edge of the grid */}
+      <div className="mt-8 flex items-center md:hidden">
         <div className="flex gap-2">
           <button type="button" aria-label="Previous person" className={btn} onClick={() => go(-1)} disabled={index === 0}>
             <ArrowLeft className="size-4" strokeWidth={1.5} />
