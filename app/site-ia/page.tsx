@@ -19,7 +19,7 @@ const flow = [
   ["Industry", "Do you make film for my market?"],
   ["Film or Answer", "Can you make my spec, at my quantity?"],
   ["Trust", "Can I defend you to quality and purchasing?"],
-  ["Send your spec", "Quote and sample"],
+  ["Start your project", "Quote and sample"],
 ];
 
 export default function Page() {

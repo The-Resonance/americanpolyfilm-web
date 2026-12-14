@@ -6,8 +6,7 @@ import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { pages } from "@/lib/site";
-import { HeroVideo } from "@/components/blocks/hero-video";
+import { pages, primaryCta } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -44,7 +43,8 @@ export function SampleCard() {
     <section ref={root} aria-labelledby="sample-heading" className="bg-white px-3 py-3 md:px-5 md:py-5">
       <div className="on-ink relative aspect-[4/5] overflow-hidden md:aspect-auto bg-ink text-white md:h-[min(100svh,56rem)] md:min-h-[640px]">
         <div data-media className="absolute inset-0 will-change-transform">
-          <HeroVideo src="/media/bubble-rise.mp4" poster="/media/bubble-rise-poster.jpg" />
+          {/* John: the people behind the brand go here, since part of what APi sells is the relationship */}
+          <div data-wf-graphic="Video: the APi team at work in Branford" className="absolute inset-0 bg-ink" />
         </div>
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.7)_0%,rgba(2,14,29,0.15)_38%,rgba(2,14,29,0)_60%,rgba(2,14,29,0.55)_100%)]" />
 
@@ -67,7 +67,7 @@ export function SampleCard() {
           className="group absolute inset-x-6 bottom-6 flex items-center justify-between gap-4 bg-white p-4 pl-5 text-ink md:inset-x-auto md:bottom-10 md:left-10 md:w-[30rem] md:p-5 md:pl-7"
         >
           <span>
-            <span className="block font-mono text-[0.875rem] uppercase tracking-[0.08em] md:text-[1rem]">Request samples</span>
+            <span className="block font-mono text-[0.875rem] uppercase tracking-[0.08em] md:text-[1rem]">{primaryCta.label}</span>
             <span className="mt-1 block text-[0.875rem] leading-[1.35] text-muted-foreground">Samples in 2 days.</span>
           </span>
           <span className="grid size-12 shrink-0 place-items-center bg-brand text-white transition-colors group-hover:bg-ink md:size-14">

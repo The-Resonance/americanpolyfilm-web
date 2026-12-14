@@ -21,10 +21,10 @@ export function IndustryStack() {
         return (
           <li
             key={k}
-            className="sticky top-0"
+            className="sticky top-16 md:top-[108px]"
             style={{ zIndex: i + 1 }}
           >
-            <article className="grid h-[100svh] grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-[#f5f8fa] md:grid-cols-2 md:grid-rows-1">
+            <article className="grid h-[calc(100svh-4rem)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-[#f5f8fa] md:h-[calc(100svh-108px)] md:grid-cols-2 md:grid-rows-1">
               <div className="relative min-h-0 overflow-hidden bg-ink">
                 <Image src={industryImages[k].src} alt={industryImages[k].alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="photo-grade object-cover" />
                 <div aria-hidden className="photo-tint" />

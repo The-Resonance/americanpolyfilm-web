@@ -25,14 +25,14 @@ export function DesktopNav() {
 
   const hold = () => closeTimer.current && window.clearTimeout(closeTimer.current);
   const release = () => {
-    closeTimer.current = window.setTimeout(() => setState(null), 140);
+    closeTimer.current = window.setTimeout(() => setState(null), 260);
   };
 
   const active = nav.find((g) => g.label === open);
 
   return (
-    <nav aria-label="Main" className="hidden flex-1 lg:block" onMouseLeave={release} onMouseEnter={hold}>
-      <ul className="pointer-events-auto ml-auto flex h-12 w-fit items-center gap-1 bg-white px-2 shadow-[inset_0_0_0_1px_var(--border)]">
+    <nav aria-label="Main" className="hidden h-full flex-1 self-stretch lg:block" onMouseLeave={release} onMouseEnter={hold}>
+      <ul className="mx-auto flex h-full w-fit items-stretch gap-1">
         {nav.map((group) => {
           const current = group.items.some((k) => pathname?.startsWith(pages[k].href)) || pathname?.startsWith(group.href);
           return (
@@ -44,14 +44,12 @@ export function DesktopNav() {
                 onMouseEnter={() => setOpen(group.label)}
                 onClick={() => setOpen(open === group.label ? null : group.label)}
                 className={cn(
-                  "group inline-flex h-10 items-center gap-1.5 px-3 font-mono text-[0.75rem] uppercase tracking-[0.06em] transition-colors duration-150 xl:px-4",
-                  open === group.label || current ? "text-ink group-data-[over=true]/h:text-white" : "text-ink/70 hover:text-ink group-data-[over=true]/h:text-white/85 group-data-[over=true]/h:hover:text-white",
+                  "group relative inline-flex h-full items-center gap-1.5 px-3 text-[0.9375rem] tracking-[-0.005em] transition-colors duration-150 xl:px-4",
+                  open === group.label || current ? "text-ink" : "text-ink/70 hover:text-ink",
                 )}
               >
-                <span className="relative">
-                  {group.label}
-                  {current ? <span aria-hidden className="absolute -bottom-[23px] left-0 right-0 h-px bg-brand md:-bottom-[27px]" /> : null}
-                </span>
+                {group.label}
+                {current || open === group.label ? <span aria-hidden className="absolute inset-x-3 bottom-0 h-0.5 bg-brand xl:inset-x-4" /> : null}
                 <ChevronDown aria-hidden strokeWidth={1.25} className={cn("size-3 opacity-70 transition-transform duration-200", open === group.label && "rotate-180")} />
               </button>
             </li>
@@ -68,10 +66,14 @@ export function DesktopNav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-full mt-2 border border-border bg-white text-ink shadow-[0_30px_50px_-30px_rgba(2,14,29,0.35)]"
+            /* The menu fills the bar's full height and the panel hangs right off its bottom
+               edge, so the pointer never leaves the menu on its way down. */
+            className="absolute top-full"
             style={{ left: "max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)))", right: "max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)))" }}
           >
-            <Panel group={active} pathname={pathname ?? ""} />
+            <div className="border border-t-0 border-border bg-white text-ink shadow-[0_30px_50px_-30px_rgba(2,14,29,0.35)]">
+              <Panel group={active} pathname={pathname ?? ""} />
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>

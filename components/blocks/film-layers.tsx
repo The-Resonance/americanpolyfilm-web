@@ -18,7 +18,7 @@ export function FilmLayers() {
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-14">
         <Reveal className="lg:col-span-5 lg:row-start-1">
           <h2 id="layers-heading" className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
-            The layer nobody sees. <span className="text-ink/40">It does the job the fabric can&apos;t.</span>
+            The layer nobody sees <span className="text-ink/40">does the job everyone&nbsp;needs.</span>
           </h2>
         </Reveal>
         <Reveal className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
