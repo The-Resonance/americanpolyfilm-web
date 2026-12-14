@@ -54,7 +54,7 @@ export default function FaqPage() {
           <div className="grid gap-10 lg:grid-cols-12">
             <h2 className="label text-muted-foreground lg:col-span-3 lg:pt-7">{g.title}</h2>
             <div className="lg:col-span-9">
-              <QuestionList items={g.items} defaultOpen={i === 0 ? 0 : null} />
+              <QuestionList items={g.items} />
             </div>
           </div>
         </Section>

@@ -17,19 +17,29 @@ export function Disclosure({
   defaultOpen = false,
   className,
   buttonClassName,
+  open: openProp,
+  onOpenChange,
 }: {
   summary: (open: boolean) => React.ReactNode;
   children: React.ReactNode;
   defaultOpen?: boolean;
   className?: string;
   buttonClassName?: string;
+  /** Pass open and onOpenChange to control it from a parent, so only one row is open at a time. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const [inner, setInner] = useState(defaultOpen);
+  const open = openProp ?? inner;
+  const toggle = () => {
+    if (onOpenChange) onOpenChange(!open);
+    else setInner((o) => !o);
+  };
   const reduce = useReducedMotion();
   const id = useId();
   return (
     <div className={className} data-open={open}>
-      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className={buttonClassName}>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={toggle} className={buttonClassName}>
         {summary(open)}
       </button>
       <AnimatePresence initial={false}>

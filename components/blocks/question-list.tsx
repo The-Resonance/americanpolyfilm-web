@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { Plus } from "lucide-react";
 import { Disclosure } from "@/components/site/disclosure";
 
@@ -8,15 +10,17 @@ export type QA = { q: string; a: React.ReactNode };
 /**
  * Questions as accordion rows that open softly. Each row: the number in mono,
  * the question, and a square toggle that fills when open and turns its plus
- * into a cross. The first one starts open.
+ * into a cross. All start closed, and opening one closes the others.
  */
-export function QuestionList({ items, defaultOpen = 0 }: { items: QA[]; defaultOpen?: number | null }) {
+export function QuestionList({ items, defaultOpen = null }: { items: QA[]; defaultOpen?: number | null }) {
+  const [openIdx, setOpenIdx] = useState<number | null>(defaultOpen);
   return (
     <div className="border-b border-border">
       {items.map((item, i) => (
         <Disclosure
           key={item.q}
-          defaultOpen={i === defaultOpen}
+          open={openIdx === i}
+          onOpenChange={(o) => setOpenIdx(o ? i : null)}
           className="group border-t border-border"
           buttonClassName="grid w-full cursor-pointer grid-cols-[2.25rem_1fr_auto] items-start gap-x-3 py-6 text-left md:grid-cols-[3.5rem_1fr_auto] md:py-7"
           summary={(open) => (
