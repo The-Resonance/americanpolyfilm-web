@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { pages } from "@/lib/site";
-import { DropGlyph, ShieldGlyph, SunGlyph } from "./grade-glyphs";
+import { nb } from "@/lib/nb";
+import { IsoGlyph, type GlyphName } from "@/components/illustrations/iso-glyph";
 
 const grades = [
-  { name: "Aliphatic", plain: "Stays clear and never yellows.", survives: "Sunlight", Glyph: SunGlyph, tile: "bg-brand text-ink" },
-  { name: "Polyether", plain: "Softer, stretchier, holds up to moisture.", survives: "Moisture and cold", Glyph: DropGlyph, tile: "bg-[#63C4F4] text-ink" },
-  { name: "Polyester", plain: "Tough and economical.", survives: "Fuels, solvents, wear", Glyph: ShieldGlyph, tile: "bg-ice text-ink" },
+  { name: "Aliphatic", plain: "Stays clear and never yellows.", survives: "Sunlight", glyph: "uv" as GlyphName },
+  { name: "Polyether", plain: "Softer, stretchier, holds up to moisture.", survives: "Moisture and cold", glyph: "moisture" as GlyphName },
+  { name: "Polyester", plain: "Tough and economical.", survives: "Fuels, solvents, wear", glyph: "rolls" as GlyphName },
 ];
 
 /**
@@ -30,13 +31,11 @@ export function GradeCards() {
                 href={pages.films.href}
                 className="group relative flex h-full gap-5 border border-white/15 p-3 transition-colors hover:border-white/40 lg:flex-col lg:gap-0"
               >
-                <span data-wf-graphic={`Graphic: ${g.survives.toLowerCase()}`} className={`grid aspect-square w-[38%] shrink-0 place-items-center p-3 sm:w-36 lg:w-full lg:p-12 ${g.tile}`}>
-                  <g.Glyph />
-                </span>
+                <IsoGlyph name={g.glyph} className="w-[38%] sm:w-36 lg:w-full" />
                 <span className="flex min-w-0 flex-1 flex-col py-2 pr-2 lg:px-3 lg:pb-3 lg:pt-6">
                   <span className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/50">Survives {g.survives.toLowerCase()}</span>
                   <span className="display mt-2 text-[1.5rem] leading-[1.1] md:text-[1.75rem]">{g.name}</span>
-                  <span className="mt-2 text-[0.9375rem] leading-[1.45] text-[#63C4F4]">{g.plain}</span>
+                  <span className="mt-2 text-[0.9375rem] leading-[1.45] text-[#63C4F4]">{nb(g.plain)}</span>
                   <ArrowRight aria-hidden className="mt-auto size-6 self-end pt-0 text-[#63C4F4] transition-transform group-hover:translate-x-1 lg:mt-6" strokeWidth={1.5} />
                 </span>
               </Link>

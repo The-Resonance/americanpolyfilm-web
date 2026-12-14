@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { nb } from "@/lib/nb";
 import { Reveal } from "@/components/site/reveal";
 
 type Crumb = { label: string; href: string };
@@ -30,7 +31,7 @@ export function PageIntro({
       <div className={cn("shell grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14", variant === "split" && media ? "lg:grid-cols-12 lg:items-end" : "")}>
         <div className={cn(variant === "split" && media ? "lg:col-span-7" : "")}>
           <Reveal delay={0.06}>
-            <h1 className="display mt-4 max-w-[16ch] text-[length:var(--fs-h1)] leading-[1] md:mt-12">{title}</h1>
+            <h1 className="display mt-4 max-w-[16ch] text-[length:var(--fs-h1)] leading-[1] md:mt-12">{nb(title)}</h1>
           </Reveal>
           {lede ? (
             <Reveal delay={0.12}>

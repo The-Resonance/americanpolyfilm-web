@@ -7,13 +7,14 @@ import { PAGES } from "@/lib/wireframe-pages";
 export function ReviewBar() {
   const pathname = usePathname();
   const page = PAGES.find((p) => p.path === pathname);
-  const name = pathname === "/site-ia" ? "Site IA" : pathname === "/wireframes" ? "All pages" : page?.label ?? "Page";
+  const name = pathname === "/site-ia" ? "Site IA" : pathname === "/wireframes" ? "All pages" : pathname === "/questions" ? "Open questions" : page?.label ?? "Page";
   return (
     <div className="wf-review" role="region" aria-label="Wireframe review">
-      <span><b>Wireframes</b> · {name}{page ? <span className="wf-job"> · {page.template} template · Answers: “{page.question}”</span> : null}</span>
+      <span className="wf-crumb"><b>Wireframes</b> · {name}</span>
       <nav aria-label="Wireframes">
         <a href="/wireframes">All pages</a>
         <a href="/site-ia">Site IA</a>
+        <a href="/questions">Questions</a>
       </nav>
     </div>
   );

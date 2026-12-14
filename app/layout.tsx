@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Placeholders } from "@/components/wireframe/placeholders";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
+import { ReviewBar } from "@/components/wireframe/review-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { ClosingCta } from "@/components/site/closing-cta";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className={`${telegraf.variable} ${plexMono.variable} antialiased wireframe`}>
+        <ReviewBar />
         <SiteHeader />
         <main id="main" className="min-h-[60dvh]">
           {children}

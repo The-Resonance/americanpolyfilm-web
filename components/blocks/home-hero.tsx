@@ -36,7 +36,7 @@ export function HomeHero() {
         <div className="shell absolute inset-x-0 bottom-0 flex flex-col gap-8 pb-10 md:bottom-0 md:flex-row md:items-end md:justify-between md:pb-14 md:pt-0">
           <Reveal className="max-w-[44rem]">
             <h1 className="display text-[length:var(--fs-display)] leading-[1] tracking-[-0.03em] md:text-[clamp(3rem,1.4rem+3.6vw,5.25rem)]">TPU film, made to order.</h1>
-            <p className="mt-4 text-[length:var(--fs-lead)] leading-[1.45] text-white/80">From your first sample to full production.</p>
+            <p className="mt-4 text-[length:var(--fs-lead)] leading-[1.45] text-white/80">From your first sample to full&nbsp;production.</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <ActionLink href={pages.spec.href} tone="light">
                 Request a sample

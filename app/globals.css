@@ -293,14 +293,15 @@ body.wireframe [data-wf-graphic] { position: relative; background-color: #e6e6e6
 body.wireframe [data-wf-graphic]::after { content: attr(data-wf-graphic); position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content;
   max-width: 80%; padding: 4px 8px; background: #e6e6e6; color: #5c5c5c; text-align: center; font: 400 12px/1.4 ui-monospace, Menlo, monospace; }
 
-/* The review strip */
-.wf-review { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  min-height: 36px; padding: 6px var(--gutter, 20px); background: #1f1f1f; color: #d6d6d6; font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-.wf-review b { color: #fff; font-weight: 600; }
-.wf-review nav { display: flex; gap: 18px; }
-.wf-review .wf-job { color: #a8a8a8; }
-@media (max-width: 767px) { .wf-review .wf-job { display: none; } }
-.wf-review a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+/* The review strip, after Alex's MonetizeNow wireframes: light, slim, links on the right */
+.wf-review { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: nowrap;
+  height: 34px; padding: 0 var(--gutter, 20px); background: #f4f4f5; color: #52525b; border-bottom: 1px solid #e4e4e7;
+  font: 400 12.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+.wf-review .wf-crumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wf-review b { color: #18181b; font-weight: 600; }
+.wf-review nav { display: flex; flex-shrink: 0; gap: 16px; }
+.wf-review a { color: #18181b; text-decoration: none; }
+.wf-review a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Site IA and the page index */
 .wfx { padding-block: 48px 96px; color: #1c1c1c; }
@@ -407,3 +408,5 @@ body.wireframe .iso { --iso-accent: var(--ink-foreground); }
 .iso-glyph path, .iso-glyph circle { vector-effect: non-scaling-stroke; }
 .iso-glyph .iso-solid path, .iso-glyph .iso-stroke { stroke-width: 1px; }
 .iso-glyph .iso-thin { stroke-width: 0.7px; }
+/* The isometric tiles are drawings, not photos: they stay visible in the wireframes */
+body.wireframe img[data-keep-img] { opacity: 1 !important; filter: grayscale(1); }
