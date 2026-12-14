@@ -42,7 +42,7 @@ export function SiteHeader() {
           </Link>
           <DesktopNav />
           <div className="flex items-center gap-2">
-            <ActionLink href={primaryCta.href} tone="primary" size="md" className="hidden sm:inline-flex">
+            <ActionLink href={primaryCta.href} tone="primary" size="md" className="hidden sm:inline-flex lg:max-xl:hidden">
               {primaryCta.label}
             </ActionLink>
             <MobileNav />
