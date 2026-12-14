@@ -12,7 +12,7 @@ const close = "We will.";
 
 /**
  * The statement card, after ON.energy: the hero above it holds still while
- * this electric blue card, inset a few pixels from the edges, slides up over
+ * this electric blue card, edge to edge so it reads as part of the page, slides up over
  * it, and the sentence lights up word by word as the card rises. Same on
  * phones and desktop. With reduced motion everything is simply shown.
  */
@@ -47,7 +47,7 @@ export function StatementScroll() {
     ));
 
   return (
-    <section ref={root} aria-label="Why APi" className="relative z-10 px-2 md:px-3">
+    <section ref={root} aria-label="Why APi" className="relative z-10">
       <div className="bg-brand text-white">
         <div className="shell flex min-h-[100svh] items-center py-24">
           <p className="display max-w-[22ch] text-[clamp(2.125rem,1.1rem+3.6vw,5rem)] leading-[1.06] tracking-[-0.025em]">
