@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { industryImages, industryKeys, pages } from "@/lib/site";
 import { TextLink } from "@/components/site/action-link";
 import { industryData, type Key } from "@/components/blocks/industry-solutions";
@@ -32,10 +33,9 @@ export function MobilePicker() {
         ref={rail}
         role="tablist"
         aria-label="Industries"
-        className="-mx-[var(--gutter)] flex snap-x gap-2 overflow-x-auto px-[var(--gutter)] pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-[var(--gutter)] flex gap-6 overflow-x-auto border-b border-border px-[var(--gutter)] [scrollbar-width:none] lg:mx-0 lg:gap-8 lg:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {industryKeys.map((k) => {
-          const Icon = industryData[k].icon;
           const on = k === active;
           return (
             <button
@@ -46,10 +46,12 @@ export function MobilePicker() {
               aria-selected={on}
               aria-controls="industry-mobile-panel"
               onClick={() => setActive(k)}
-              className={`flex h-12 shrink-0 snap-start items-center gap-2.5 px-4 font-mono lg:h-14 lg:justify-center lg:px-3 lg:text-center text-[0.6875rem] uppercase tracking-[0.06em] transition-colors ${on ? "bg-brand text-white" : "text-ink/60 shadow-[inset_0_0_0_1px_var(--border)]"}`}
+              className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.06em] transition-colors duration-200 ${on ? "text-ink" : "text-muted-foreground"}`}
             >
-              <Icon aria-hidden className="size-[1.125rem]" strokeWidth={1.25} />
               {pages[k].title}
+              {on ? (
+                <motion.span layoutId="industry-underline" aria-hidden className="absolute inset-x-0 -bottom-px h-[2px] bg-ink" transition={{ type: "spring", stiffness: 500, damping: 40 }} />
+              ) : null}
             </button>
           );
         })}

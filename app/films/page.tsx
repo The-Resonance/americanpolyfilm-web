@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { crumbs, pages, primaryCta } from "@/lib/site";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { DataTable } from "@/components/blocks/data-table";
+import { TabTable } from "@/components/blocks/tab-table";
 import { FactRows } from "@/components/blocks/fact-rows";
 import { LoopVideo } from "@/components/blocks/loop-video";
 import { DurometerDial } from "@/components/elements/durometer-dial";
@@ -15,6 +16,12 @@ import { PageIntro } from "@/components/blocks/page-intro";
 import Image from "next/image";
 
 export const metadata: Metadata = { title: "Films we make to order", description: pages.films.question };
+
+const families: [string, string, string][] = [
+  ["Polyester TPU", "Tough and economical", "High volume single use medical, industrial, inflatables that hold helium"],
+  ["Polyether TPU", "Softer, stretchier, holds up to moisture", "Skin contact products, textiles, products that get wet"],
+  ["Aliphatic TPU", "Stays clear and never yellows", "Outdoor use and clear applications"],
+];
 
 export default function FilmsPage() {
   return (
@@ -37,16 +44,14 @@ export default function FilmsPage() {
 
       <Section>
         <SectionHeading title="Three film families." intro="The plain English version, and where each one usually ends up." />
-        <DataTable
-          className="mt-12"
-          caption="TPU film families"
-          head={["Film", "The plain English version", "Often used for"]}
-          rows={[
-            ["Polyester TPU", "Tough and economical", "High volume single use medical, industrial, inflatables that hold helium"],
-            ["Polyether TPU", "Softer, stretchier, holds up to moisture", "Skin contact products, textiles, products that get wet"],
-            ["Aliphatic TPU", "Stays clear and never yellows", "Outdoor use and clear applications"],
-          ]}
+        <TabTable
+          className="mt-10 md:hidden"
+          label="Film family"
+          rows={families.map(([tab, plain, uses]) => ({ tab, items: [{ k: "The plain English version", v: plain }, { k: "Often used for", v: uses }] }))}
         />
+        <div className="hidden md:block">
+          <DataTable className="mt-12" caption="TPU film families" head={["Film", "The plain English version", "Often used for"]} rows={families} />
+        </div>
       </Section>
 
       <Section tone="card">

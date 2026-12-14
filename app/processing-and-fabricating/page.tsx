@@ -3,7 +3,7 @@ import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { DataTable } from "@/components/blocks/data-table";
-import { ProcessPicker } from "@/components/blocks/process-picker";
+import { TabTable } from "@/components/blocks/tab-table";
 import { FactRows } from "@/components/blocks/fact-rows";
 import { Steps } from "@/components/blocks/steps";
 import { CtaBand } from "@/components/blocks/cta-band";
@@ -14,10 +14,10 @@ export const metadata: Metadata = { title: "Processing and fabricating TPU film"
 
 // The same table as data for the phone picker; null reads "Ask us".
 const processRows = [
-  { process: "RF and ultrasonic welding", grades: [{ grade: "Polyether", note: "Welds easily" }, { grade: "Polyester", note: "RF and ultrasonic weldable" }, { grade: "Aliphatic", note: null }] },
-  { process: "Heat activated bonding", grades: [{ grade: "Polyether", note: null }, { grade: "Polyester", note: "Acts as an adhesive when heated" }, { grade: "Aliphatic", note: null }] },
-  { process: "Lamination", grades: [{ grade: "Polyether", note: "Rated excellent. Often the adhesive or barrier layer in a multilayer build" }, { grade: "Polyester", note: "Rated excellent. Laminated to fabric, it makes the fabric weldable" }, { grade: "Aliphatic", note: "Formulated for lamination and adhesion" }] },
-  { process: "Bonding to other materials", grades: [{ grade: "Polyether", note: "Can be formulated for solvent based adhesives and PVC" }, { grade: "Polyester", note: null }, { grade: "Aliphatic", note: "Compatible with polyether, polyester, PVC and other substrates" }] },
+  { tab: "RF and ultrasonic welding", items: [{ k: "Polyether", v: "Welds easily" }, { k: "Polyester", v: "RF and ultrasonic weldable" }, { k: "Aliphatic", v: null }] },
+  { tab: "Heat activated bonding", items: [{ k: "Polyether", v: null }, { k: "Polyester", v: "Acts as an adhesive when heated" }, { k: "Aliphatic", v: null }] },
+  { tab: "Lamination", items: [{ k: "Polyether", v: "Rated excellent. Often the adhesive or barrier layer in a multilayer build" }, { k: "Polyester", v: "Rated excellent. Laminated to fabric, it makes the fabric weldable" }, { k: "Aliphatic", v: "Formulated for lamination and adhesion" }] },
+  { tab: "Bonding to other materials", items: [{ k: "Polyether", v: "Can be formulated for solvent based adhesives and PVC" }, { k: "Polyester", v: null }, { k: "Aliphatic", v: "Compatible with polyether, polyester, PVC and other substrates" }] },
 ];
 
 const ask = <span className="font-mono text-[0.875rem] text-muted-foreground">Ask us</span>;
@@ -48,7 +48,7 @@ export default function ProcessingPage() {
       <Section>
         <SectionHeading title="Which grade for which process." intro="Where a cell says Ask us, talk to us before you plan around it." />
         <div className="md:hidden">
-          <ProcessPicker rows={processRows} />
+          <TabTable label="Process" rows={processRows} />
         </div>
         <div className="hidden md:block">
           <DataTable
