@@ -60,13 +60,16 @@ export function Comments() {
   const [open, setOpen] = useState<string | null>(null);
   const [panel, setPanel] = useState(false);
   const [name, setName] = useState("");
+  const [known, setKnown] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [, setTick] = useState(0);
 
   useEffect(() => {
     try {
-      setName(localStorage.getItem("wf-name") ?? "");
+      const n = localStorage.getItem("wf-name") ?? "";
+      setName(n);
+      setKnown(Boolean(n));
     } catch {}
   }, []);
 
@@ -118,10 +121,12 @@ export function Comments() {
     }
   };
 
-  const saveName = (n: string) => {
-    setName(n);
+  const saveName = (n: string) => setName(n);
+  const remember = () => {
+    if (!name.trim()) return;
+    setKnown(true);
     try {
-      localStorage.setItem("wf-name", n);
+      localStorage.setItem("wf-name", name.trim());
     } catch {}
   };
 
@@ -140,7 +145,8 @@ export function Comments() {
 
   const post = async () => {
     if (!draft || !text.trim()) return;
-    await send("POST", { ...draft, vw: innerWidth, name: name || "Guest", text });
+    remember();
+    await send("POST", { ...draft, vw: innerWidth, name: name.trim() || "Guest", text });
     setDraft(null);
     setText("");
   };
@@ -161,10 +167,14 @@ export function Comments() {
                 <Thread
                   c={c}
                   name={name}
+                  known={known}
                   busy={busy}
                   onName={saveName}
                   onClose={() => setOpen(null)}
-                  onReply={(t) => send("POST", { replyTo: c.id, name: name || "Guest", text: t })}
+                  onReply={(t) => {
+                    remember();
+                    send("POST", { replyTo: c.id, name: name.trim() || "Guest", text: t });
+                  }}
                   onResolve={() => send("PATCH", { id: c.id, resolved: !c.resolved })}
                   onDelete={() => {
                     setOpen(null);
@@ -178,7 +188,7 @@ export function Comments() {
         {draft ? (
           <Pin n={list.length + 1} pos={{ x: draft.px, y: draft.py }} active docW={docW}>
             <div className="w-[min(18rem,calc(100vw-2rem))] border border-border bg-background p-3 text-left shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
-              {!name ? <input value={name} onChange={(e) => saveName(e.target.value)} placeholder="Your name" className="mb-2 h-9 w-full border border-border bg-background px-2 text-[0.875rem] focus:border-ink focus:outline-none" /> : null}
+              {!known ? <input value={name} onChange={(e) => saveName(e.target.value)} placeholder="Your name" className="mb-2 h-9 w-full border border-border bg-background px-2 text-[0.875rem] focus:border-ink focus:outline-none" /> : null}
               <textarea
                 autoFocus
                 value={text}
@@ -291,7 +301,7 @@ function Pin({ n, pos, active, resolved, docW, onClick, children }: { n: number;
   );
 }
 
-function Thread({ c, name, busy, onName, onClose, onReply, onResolve, onDelete }: { c: C; name: string; busy: boolean; onName: (n: string) => void; onClose: () => void; onReply: (t: string) => void; onResolve: () => void; onDelete: () => void }) {
+function Thread({ c, name, known, busy, onName, onClose, onReply, onResolve, onDelete }: { c: C; name: string; known: boolean; busy: boolean; onName: (n: string) => void; onClose: () => void; onReply: (t: string) => void; onResolve: () => void; onDelete: () => void }) {
   const [reply, setReply] = useState("");
   return (
     <div className="w-[min(18rem,calc(100vw-2rem))] border border-border bg-background text-left shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
@@ -320,7 +330,7 @@ function Thread({ c, name, busy, onName, onClose, onReply, onResolve, onDelete }
         ))}
       </div>
       <div className="border-t border-border p-3">
-        {!name ? <input value={name} onChange={(e) => onName(e.target.value)} placeholder="Your name" className="mb-2 h-9 w-full border border-border bg-background px-2 text-[0.875rem] focus:border-ink focus:outline-none" /> : null}
+        {!known ? <input value={name} onChange={(e) => onName(e.target.value)} placeholder="Your name" className="mb-2 h-9 w-full border border-border bg-background px-2 text-[0.875rem] focus:border-ink focus:outline-none" /> : null}
         <div className="flex gap-2">
           <input
             value={reply}
