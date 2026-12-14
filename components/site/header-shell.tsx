@@ -22,7 +22,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const over = pathname === "/" && top;
+  const over = false && pathname === "/" && top;
 
   return (
     <header

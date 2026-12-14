@@ -245,3 +245,23 @@ video::-webkit-media-controls-overlay-play-button {
 @utility section-y {
   padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem);
 }
+
+/* Dot field behind the brand statement: fine ice dots on navy, two offset
+   layers that breathe out of phase so the field seems to shimmer. */
+.dot-field {
+  background-image: radial-gradient(circle, rgba(220, 236, 246, 0.28) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 50% 60%, black 20%, transparent 80%);
+  animation: dot-breathe 6s ease-in-out infinite;
+}
+.dot-field-b {
+  background-position: 11px 11px;
+  animation-delay: -3s;
+}
+@keyframes dot-breathe {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot-field { animation: none; opacity: 0.6; }
+}
