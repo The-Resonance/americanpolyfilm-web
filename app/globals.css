@@ -265,7 +265,9 @@ body.wireframe .display { font-family: -apple-system, BlinkMacSystemFont, "Helve
 body.wireframe main > *:not(.pin-spacer), body.wireframe .pin-spacer > *, body.wireframe > footer, body.wireframe > section, body.wireframe > header { filter: grayscale(1); }
 /* Photos and video disappear; their frame becomes a labeled gray box. */
 body.wireframe main img, body.wireframe main video, body.wireframe footer img, body.wireframe footer video,
-body.wireframe > section img, body.wireframe > section video, body.wireframe [data-slot=sheet-content] img { opacity: 0 !important; }
+body.wireframe > section img, body.wireframe > section video, body.wireframe [data-slot=sheet-content] img, body.wireframe header img { opacity: 0 !important; }
+/* Menu thumbnails are too small to carry a label: a plain gray square says enough. */
+body.wireframe header .wf-label, body.wireframe [data-slot=sheet-content] .wf-label { display: none; }
 body.wireframe .photo-tint { display: none !important; }
 body.wireframe [data-wf] {
   background-color: #e6e6e6 !important;
@@ -296,6 +298,8 @@ body.wireframe [data-wf-graphic]::after { content: attr(data-wf-graphic); positi
   min-height: 36px; padding: 6px var(--gutter, 20px); background: #1f1f1f; color: #d6d6d6; font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
 .wf-review b { color: #fff; font-weight: 600; }
 .wf-review nav { display: flex; gap: 18px; }
+.wf-review .wf-job { color: #a8a8a8; }
+@media (max-width: 767px) { .wf-review .wf-job { display: none; } }
 .wf-review a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Site IA and the page index */

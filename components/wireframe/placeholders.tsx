@@ -19,7 +19,7 @@ function label(el: HTMLImageElement | HTMLVideoElement) {
 }
 
 function mark(root: ParentNode) {
-  root.querySelectorAll<HTMLImageElement | HTMLVideoElement>("main img, main video, footer img, footer video, [data-slot=sheet-content] img").forEach((el) => {
+  root.querySelectorAll<HTMLImageElement | HTMLVideoElement>("main img, main video, footer img, footer video, header img, [data-slot=sheet-content] img").forEach((el) => {
     const box = el.parentElement;
     if (!box || box.dataset.wf) return;
     // A WebP fallback beside its video shares the frame, so the first one marks it and the rest skip.
