@@ -3,11 +3,21 @@ import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section } from "@/components/blocks/section";
 import { DataTable } from "@/components/blocks/data-table";
+import { TabTable } from "@/components/blocks/tab-table";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "Big converter or made to order", description: pages.bigVsMto.question };
+
+const compareRows: [string, string, string][] = [
+  ["Getting a sample", "Often a formal request, and sometimes weeks or months", "In stock film ships within two days"],
+  ["Who you talk to", "Forms and general inboxes", "People who know the film, by phone or email"],
+  ["Minimums", "Can be high and firm", "About 1,500 to 2,000 lb for a standard run"],
+  ["Pricing", "May shift as company priorities shift", "Fair and steady"],
+  ["Your priority", "TPU may be one small line among many", "TPU film is what we do"],
+  ["Range and scale", "Broad portfolios, global sites", "Focused on TPU, made in the U.S."],
+];
 
 export default function BigVsMtoPage() {
   return (
@@ -20,19 +30,23 @@ export default function BigVsMtoPage() {
       />
 
       <Section className="pt-0 md:pt-0">
-        <DataTable
-          caption="A large multiproduct supplier compared with American Polyfilm"
-          highlight={2}
-          head={["", "Large multiproduct supplier", "American Polyfilm"]}
+        <TabTable
+          className="md:hidden"
+          label="Supplier"
+          defaultIndex={1}
           rows={[
-            ["Getting a sample", "Often a formal request, and sometimes weeks or months", "In stock film ships within two days"],
-            ["Who you talk to", "Forms and general inboxes", "People who know the film, by phone or email"],
-            ["Minimums", "Can be high and firm", "About 1,500 to 2,000 lb for a standard run"],
-            ["Pricing", "May shift as company priorities shift", "Fair and steady"],
-            ["Your priority", "TPU may be one small line among many", "TPU film is what we do"],
-            ["Range and scale", "Broad portfolios, global sites", "Focused on TPU, made in the U.S."],
+            { tab: "Large multiproduct supplier", items: compareRows.map(([k, v]) => ({ k, v })) },
+            { tab: "American Polyfilm", items: compareRows.map(([k, , v]) => ({ k, v })) },
           ]}
         />
+        <div className="hidden md:block">
+          <DataTable
+            caption="A large multiproduct supplier compared with American Polyfilm"
+            highlight={2}
+            head={["", "Large multiproduct supplier", "American Polyfilm"]}
+            rows={compareRows}
+          />
+        </div>
       </Section>
 
       <section className="grid lg:grid-cols-2">
