@@ -6,7 +6,8 @@ import { DataTable } from "@/components/blocks/data-table";
 import { TabTable } from "@/components/blocks/tab-table";
 import { FactRows } from "@/components/blocks/fact-rows";
 import { LoopVideo } from "@/components/blocks/loop-video";
-import { DurometerDial } from "@/components/elements/durometer-dial";
+import { DurometerScene } from "@/components/illustrations/durometer-scene";
+import { RollScene } from "@/components/illustrations/roll-scene";
 import { SpecReadout } from "@/components/elements/spec-readout";
 import { MilConverter } from "@/components/blocks/mil-converter";
 import { CtaBand } from "@/components/blocks/cta-band";
@@ -106,13 +107,30 @@ export default function FilmsPage() {
             intro="Durometer measures how hard or soft a material is. We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not your supplier, and we'd rather tell you now."
           />
           <div className="lg:col-span-7 lg:col-start-6">
-            <DurometerDial />
+            <DurometerScene />
+            <dl className="mt-10 grid gap-5 text-[0.9375rem] leading-[1.55] text-muted-foreground">
+              <div className="grid grid-cols-[3rem_1fr] gap-3 border-t border-border pt-5">
+                <dt className="num font-mono text-primary">70</dt>
+                <dd>Softer. The lower end feels soft against skin.</dd>
+              </div>
+              <div className="grid grid-cols-[3rem_1fr] gap-3 border-t border-border pt-5">
+                <dt className="num font-mono text-primary">95</dt>
+                <dd>Tougher, with more puncture, abrasion and chemical resistance.</dd>
+              </div>
+              <div className="grid grid-cols-[3rem_1fr] gap-3 border-t border-border pt-5">
+                <dt className="num font-mono text-foreground">D</dt>
+                <dd>Past 95 the scale switches to Shore D. We don&apos;t make Shore D film.</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </Section>
 
       <Section>
-        <SectionHeading title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. Narrower than 6 inches, a slitting partner cuts it down for you." />
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. Narrower than 6 inches, a slitting partner cuts it down for you." />
+          <RollScene className="lg:col-span-7 lg:col-start-6" />
+        </div>
         <SpecReadout
           tone="paper"
           className="mt-12 border-t border-border pt-10"
