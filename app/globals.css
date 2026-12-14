@@ -407,3 +407,15 @@ body.wireframe .iso { --iso-accent: var(--ink-foreground); }
 /* The isometric tiles are drawings, not photos: they stay visible in the wireframes */
 .iso-accent-stroke { stroke: var(--iso-accent); fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.1; }
 .iso-accent-fill { fill: var(--iso-accent); }
+
+/* Brand preview (the hero lab): full color inside wireframe mode, so design options can be judged */
+body.wireframe main > .brand-preview { filter: none; }
+body.wireframe .brand-preview {
+  --brand: #0077ff; --primary: #0077ff; --primary-foreground: #ffffff;
+  --ink: #020e1d; --ink-foreground: #eaf2f8; --ink-muted: #9fb0c3; --ink-line: #1c2b3e;
+  --ice: #dcecf6; --film: #63c4f4; --ring: #0077ff;
+}
+body.wireframe main .brand-preview img, body.wireframe main .brand-preview video { opacity: 1 !important; }
+body.wireframe main .brand-preview svg.lucide { visibility: visible !important; }
+/* A glyph on an electric blue tile: white lines, blue faces */
+.glyph-tile .iso { --iso-bg: var(--primary); --ink-foreground: #ffffff; --iso-accent: #ffffff; }
