@@ -255,11 +255,7 @@ body.wireframe {
   --brand: #3d3d3d; --primary: #2b2b2b; --primary-foreground: #ffffff;
   --ink: #2b2b2b; --ink-foreground: #f2f2f2; --ink-muted: #b5b5b5; --ink-line: #444444;
   --ice: #ececec; --film: #cfcfcf; --ring: #2b2b2b;
-  --font-telegraf: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-plex-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
-body.wireframe .display { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important; font-weight: 500; letter-spacing: -0.02em; }
 /* Hard coded tints (sky blue, pale blue) go gray too. Filter, not a token, so nothing is missed. */
 /* On each section, never on <main>: a filter on an ancestor would break the pinned scroll sections. */
 body.wireframe main > *:not(.pin-spacer), body.wireframe .pin-spacer > *, body.wireframe > footer, body.wireframe > section, body.wireframe > header { filter: grayscale(1); }
@@ -409,4 +405,5 @@ body.wireframe .iso { --iso-accent: var(--ink-foreground); }
 .iso-glyph .iso-solid path, .iso-glyph .iso-stroke { stroke-width: 1px; }
 .iso-glyph .iso-thin { stroke-width: 0.7px; }
 /* The isometric tiles are drawings, not photos: they stay visible in the wireframes */
-body.wireframe img[data-keep-img] { opacity: 1 !important; filter: grayscale(1); }
+.iso-accent-stroke { stroke: var(--iso-accent); fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.1; }
+.iso-accent-fill { fill: var(--iso-accent); }

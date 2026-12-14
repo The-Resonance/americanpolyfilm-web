@@ -2,12 +2,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { pages } from "@/lib/site";
 import { nb } from "@/lib/nb";
-import { IsoGlyph, type GlyphName } from "@/components/illustrations/iso-glyph";
 
 const grades = [
-  { name: "Aliphatic", plain: "Stays clear and never yellows.", survives: "Sunlight", glyph: "uv" as GlyphName },
-  { name: "Polyether", plain: "Softer, stretchier, holds up to moisture.", survives: "Moisture and cold", glyph: "moisture" as GlyphName },
-  { name: "Polyester", plain: "Tough and economical.", survives: "Fuels, solvents, wear", glyph: "rolls" as GlyphName },
+  { name: "Aliphatic", plain: "Stays clear and never yellows.", survives: "Sunlight" },
+  { name: "Polyether", plain: "Softer, stretchier, holds up to moisture.", survives: "Moisture and cold" },
+  { name: "Polyester", plain: "Tough and economical.", survives: "Fuels, solvents, wear" },
 ];
 
 /**
@@ -31,7 +30,7 @@ export function GradeCards() {
                 href={pages.films.href}
                 className="group relative flex h-full gap-5 border border-white/15 p-3 transition-colors hover:border-white/40 lg:flex-col lg:gap-0"
               >
-                <IsoGlyph name={g.glyph} className="w-[38%] sm:w-36 lg:w-full" />
+                <span data-wf-graphic={`Graphic: ${g.survives.toLowerCase()}`} className="block aspect-square w-[38%] shrink-0 self-center bg-muted sm:w-36 lg:w-full" />
                 <span className="flex min-w-0 flex-1 flex-col py-2 pr-2 lg:px-3 lg:pb-3 lg:pt-6">
                   <span className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/50">Survives {g.survives.toLowerCase()}</span>
                   <span className="display mt-2 text-[1.5rem] leading-[1.1] md:text-[1.75rem]">{g.name}</span>
