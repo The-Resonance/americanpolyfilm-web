@@ -58,7 +58,7 @@ const questions: Question[] = [
   {
     id: "feel",
     title: "How should it feel?",
-    help: "We run 70 to 95 on the Shore A scale.",
+    help: "We work on the Shore A scale only.",
     options: [
       { id: "soft", label: "Soft, close to skin" },
       { id: "middle", label: "Somewhere in the middle" },

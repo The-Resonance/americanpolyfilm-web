@@ -14,7 +14,7 @@ const items = [
   { k: "Chemistry", body: "Polyether suits skin contact and humid environments. Polyester brings tensile strength and puncture resistance but breaks down over time in high humidity. Aliphatic is the UV stable, optically clear grade. If you're unsure, leave it blank and describe the application." },
   { k: "Thickness", body: "A gauge in mil or microns, with a tolerance if you have one. We run 1 to 40 mil, or 25 µm to 1 mm." },
   { k: "Width", body: "The finished width, and the core your equipment takes. Blown film runs up to about 100 inches, flat die up to 36. Narrower widths are slit by a partner." },
-  { k: "Hardness", body: "A Shore A value or a range. Our film runs from 70 to 95 Shore A. Harder film is tougher; lower durometer film feels soft against skin. Shore D is outside what we make." },
+  { k: "Hardness", body: "A Shore A value or a range. We work on the Shore A scale, for example 87A. Harder film is tougher; lower durometer film feels soft against skin. Shore D is outside what we make." },
   { k: "Finish", body: "Gloss, matte, frosted or translucent, and how clear it has to be. Matte film comes from flat die extrusion and capacity is still growing, so flag it early." },
   { k: "Color or additives", body: "A Pantone reference or a physical color sample. Then name any additive, for example antimicrobial, flame retardant, static dissipative or UV stabilized." },
   { k: "Volume", body: "Two numbers: the first order and the yearly volume. A standard run is about 1,500 to 2,000 lb. If you only want a sample for now, say so." },

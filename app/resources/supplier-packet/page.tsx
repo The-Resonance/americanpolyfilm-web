@@ -15,7 +15,7 @@ const contents = [
   { k: "ISO 9001:2015 certificate", v: "Our quality system has been ISO certified since 2007." },
   { k: "TDS and SDS", v: "The technical and safety data sheets for the grade you're looking at." },
   { k: "Compliance letters", v: "The letters available for that grade. If you need something else, ask with your spec." },
-  { k: "Capability summary", v: "1 to 40 mil, up to about 100 inches wide, 70 to 95 Shore A, blown and flat die film." },
+  { k: "Capability summary", v: "1 to 40 mil, up to about 100 inches wide, Shore A, blown and flat die film." },
   { k: "How ordering works", v: "Minimums, samples, how the ship date is set, packaging and freight terms." },
   { k: "How to reach us", v: "Phone, email and the plant address in Branford, for your approved supplier file." },
 ];

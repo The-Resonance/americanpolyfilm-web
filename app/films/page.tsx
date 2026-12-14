@@ -55,7 +55,7 @@ export default function FilmsPage() {
           <FactRows
             className="lg:col-span-8"
             rows={[
-              { term: "Hardness", detail: "Shore A scale only, from 70 to 95 Shore A. No Shore D." },
+              { term: "Hardness", detail: "Shore A scale only (for example, 87A). No Shore D." },
               { term: "Thickness", detail: "1 to 40 mil, or 25 microns to 1 mm." },
               { term: "Width", detail: "Blown film up to about 100 inches, depending on thickness. Flat die film up to 36 inches." },
               { term: "Finish", detail: "Blown film is glossy. Flat die film is matte." },

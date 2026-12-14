@@ -136,7 +136,7 @@ export default function TpuVsOtherPage() {
             <SectionHeading title="When we'd point you elsewhere." />
             <ul className="mt-8 grid gap-4 text-[1.0625rem] leading-[1.6] text-muted-foreground">
               <li>You need PVC or polyethylene film. We don&apos;t make either.</li>
-              <li>The part needs Shore D hardness. We run 70 to 95 Shore A.</li>
+              <li>The part needs Shore D hardness. We work on the Shore A scale only.</li>
               <li>You need adhesive backed or lined film. We&apos;ll name partners who do it.</li>
             </ul>
           </Reveal>
