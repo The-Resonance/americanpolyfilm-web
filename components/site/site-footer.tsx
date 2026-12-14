@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Linkedin, Youtube } from "lucide-react";
 import { contact, nav, pages, socials, type PageKey } from "@/lib/site";
@@ -29,9 +28,6 @@ export function SiteFooter() {
         <div className="relative grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="relative z-10 lg:col-span-7">
             <ApiLockup className="w-[16rem] text-white md:w-[26rem] lg:w-[32rem]" />
-          </div>
-          <div aria-hidden className="relative mx-auto h-64 w-48 md:h-80 md:w-60 lg:col-span-5 lg:mx-0 lg:-mt-6 lg:h-[20rem] lg:w-[15rem] lg:justify-self-end">
-            <Image src="/media/bubble-dots.webp" alt="" fill sizes="22rem" className="object-contain object-bottom" />
           </div>
         </div>
 

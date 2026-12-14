@@ -9,6 +9,8 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { contact, industryImages, nav, pages, primaryCta } from "@/lib/site";
 import { ApiLockup } from "./logo";
 import { ActionLink } from "./action-link";
+import { Disclosure } from "./disclosure";
+import { motion } from "motion/react";
 
 /**
  * Below laptop width the whole menu moves behind one outlined Menu button and
@@ -51,20 +53,24 @@ export function MobileNav() {
         <ul className="shell pt-2">
           {nav.map((group) => (
             <li key={group.label} className="border-b border-border">
-              <details className="group">
-                <summary className="flex h-16 cursor-pointer list-none items-center justify-between font-mono text-[0.8125rem] uppercase tracking-[0.06em] [&::-webkit-details-marker]:hidden">
-                  {group.label}
-                  <ChevronDown aria-hidden className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" strokeWidth={1.5} />
-                </summary>
+              <Disclosure
+                buttonClassName="flex h-16 w-full items-center justify-between text-left font-mono text-[0.8125rem] uppercase tracking-[0.06em] transition-opacity active:opacity-60"
+                summary={(open) => (
+                  <>
+                    {group.label}
+                    <ChevronDown aria-hidden className={`size-4 text-muted-foreground transition-transform duration-300 ease-out ${open ? "rotate-180" : ""}`} strokeWidth={1.5} />
+                  </>
+                )}
+              >
                 <ul className="flex flex-col gap-1 pb-6">
-                  {group.items.map((k) => {
+                  {group.items.map((k, idx) => {
                     const img = group.label === "Industries" ? industryImages[k as keyof typeof industryImages] : null;
                     return (
-                      <li key={k}>
+                      <motion.li key={k} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 + idx * 0.035, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
                         <Link
                           href={pages[k].href}
                           aria-current={pathname === pages[k].href ? "page" : undefined}
-                          className="group/l flex items-start gap-4 py-2.5"
+                          className="group/l flex items-start gap-4 py-2.5 transition-[opacity,transform] duration-150 active:scale-[0.985] active:opacity-70"
                         >
                           {img ? (
                             <span className="relative block size-12 shrink-0 overflow-hidden bg-ice">
@@ -76,7 +82,7 @@ export function MobileNav() {
                             <span className="text-[0.875rem] leading-snug text-muted-foreground">{pages[k].question}</span>
                           </span>
                         </Link>
-                      </li>
+                      </motion.li>
                     );
                   })}
                   <li>
@@ -85,7 +91,7 @@ export function MobileNav() {
                     </Link>
                   </li>
                 </ul>
-              </details>
+              </Disclosure>
             </li>
           ))}
         </ul>

@@ -35,7 +35,7 @@ export function ActionLink({
   const body = (
     <>
       <span className={cn("flex flex-1 items-center", size === "sm" ? "px-4" : size === "md" ? "px-5" : "px-6", piece)}>{children}</span>
-      <span className={cn("relative grid aspect-square h-full shrink-0 place-items-center overflow-hidden", piece)} aria-hidden>
+      <span data-keep-icon className={cn("relative grid aspect-square h-full shrink-0 place-items-center overflow-hidden", piece)} aria-hidden>
         <ArrowRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-[300%]" strokeWidth={1.5} />
         <ArrowRight className="absolute size-4 -translate-x-[300%] transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-0" strokeWidth={1.5} />
       </span>

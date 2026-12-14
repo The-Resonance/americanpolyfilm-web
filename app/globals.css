@@ -283,8 +283,8 @@ body.wireframe .wf-label {
 /* Overlays meant to sit on footage would hide the box, so the gradient scrims go. */
 body.wireframe [class*="bg-gradient"], body.wireframe [class*="radial-gradient"] { background-image: none !important; }
 /* No icons, except the ones that work a control (menu, close, accordion chevrons). */
-body.wireframe main svg.lucide:not(button svg):not(summary svg), body.wireframe footer svg.lucide,
-body.wireframe > section svg.lucide, body.wireframe [data-wf-graphic] svg { visibility: hidden; }
+body.wireframe main svg.lucide:not(button svg):not(summary svg):not([data-keep-icon] svg), body.wireframe footer svg.lucide:not([data-keep-icon] svg),
+body.wireframe > section svg.lucide:not([data-keep-icon] svg), body.wireframe [data-wf-graphic] svg { visibility: hidden; }
 /* Drawn graphics (the grade glyphs) become a labeled box too. */
 body.wireframe [data-wf-graphic] { position: relative; background-color: #e6e6e6 !important;
   background-image:

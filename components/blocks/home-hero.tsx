@@ -23,8 +23,10 @@ const proof = [
 export function HomeHero() {
   return (
     <>
+      {/* After ON.energy: the hero holds still (sticky) and the statement card slides up over it */}
+      <div className="relative">
       {/* Full screen footage on every size, the words at the bottom over a navy fade */}
-      <section className="on-ink relative -mt-16 h-[100svh] min-h-[620px] overflow-hidden bg-ink text-white md:-mt-[72px] md:min-h-[680px]">
+      <section className="on-ink sticky top-0 -mt-16 h-[100svh] min-h-[620px] overflow-hidden bg-ink text-white md:-mt-[72px] md:min-h-[680px]">
         <div className="absolute inset-0">
           <HeroVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0.45)_0%,rgba(2,14,29,0)_22%,rgba(2,14,29,0.15)_40%,rgba(2,14,29,0.9)_100%)] md:bg-[linear-gradient(180deg,rgba(2,14,29,0.45)_0%,rgba(2,14,29,0)_22%,rgba(2,14,29,0)_45%,rgba(2,14,29,0.72)_100%)]" />
@@ -67,6 +69,7 @@ export function HomeHero() {
       </section>
 
       <StatementScroll />
+      </div>
 
       {/* Proof points from the copy doc, ruled like a datasheet on the white page */}
       <section aria-label="Proof points" className="bg-white text-ink">
