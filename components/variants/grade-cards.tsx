@@ -1,56 +1,48 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { pages } from "@/lib/site";
+import { DropGlyph, ShieldGlyph, SunGlyph } from "./grade-glyphs";
 
 const grades = [
-  { name: "Aliphatic", plain: "Stays clear and never yellows", survives: "Sunlight", uses: "Outdoor use and clear applications", img: "/media/film-light.webp" },
-  { name: "Polyether", plain: "Softer, stretchier, holds up to moisture", survives: "Moisture and cold", uses: "Skin contact products, textiles, products that get wet", img: "/media/film-navy.webp" },
-  { name: "Polyester", plain: "Tough and economical", survives: "Fuels, solvents, wear", uses: "High volume single use medical, industrial, inflatables that hold helium", img: "/media/film-deep.webp" },
+  { name: "Aliphatic", plain: "Stays clear and never yellows.", survives: "Sunlight", Glyph: SunGlyph, tile: "bg-brand text-ink" },
+  { name: "Polyether", plain: "Softer, stretchier, holds up to moisture.", survives: "Moisture and cold", Glyph: DropGlyph, tile: "bg-[#63C4F4] text-ink" },
+  { name: "Polyester", plain: "Tough and economical.", survives: "Fuels, solvents, wear", Glyph: ShieldGlyph, tile: "bg-ice text-ink" },
 ];
 
 /**
- * Home grades, after Infinite Machine's product cards (chosen over the table): three cells split
- * by hairlines. Name top left, a short mono spec list top right, the film as
- * the picture, and the plain line with the ask along the bottom.
+ * Home grades, after Cofactr's solutions list (A1): a navy section, the line
+ * centered, then one outlined card per grade with a colored square tile and
+ * its own line glyph (traced in on scroll), the name, the plain line in film
+ * blue and an arrow. Rows on phones and tablets, three columns on desktop.
  */
 export function GradeCards() {
   return (
-    <section className="bg-white">
+    <section className="on-ink bg-ink text-white">
       <div className="shell section-y">
-        <h2 className="display max-w-[18ch] text-[length:var(--fs-h2)] leading-[1.04]">
-          Three grades. <span className="text-ink/40">Pick by what the product has to survive.</span>
+        <h2 className="display mx-auto max-w-[20ch] text-balance text-center text-[length:var(--fs-h2)] leading-[1.06]">
+          Three grades. <span className="text-white/45">Pick by what the product has to survive.</span>
         </h2>
-      </div>
-      <div className="grid border-y border-border lg:grid-cols-3">
-        {grades.map((g, i) => (
-          <div key={g.name} className={`flex min-w-0 flex-col ${i > 0 ? "border-t border-border lg:border-l lg:border-t-0" : ""}`}>
-            <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6 md:p-8 lg:flex-col lg:justify-start xl:flex-row xl:justify-between">
-              <h3 className="display text-[length:var(--step-4)] leading-none">{g.name}</h3>
-              <dl className="min-w-0 font-mono text-[0.6875rem] uppercase leading-[1.6] tracking-[0.03em]">
-                <div className="flex gap-3">
-                  <dt className="text-muted-foreground">Survives</dt>
-                  <dd>{g.survives}</dd>
-                </div>
-                <div className="flex gap-3">
-                  <dt className="text-muted-foreground">Shore</dt>
-                  <dd>70 to 95 A</dd>
-                </div>
-              </dl>
-            </div>
-            <div className="relative mx-6 aspect-[4/3] overflow-hidden bg-ink md:mx-8 md:aspect-[16/9] lg:aspect-[4/3]">
-              <Image src={g.img} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
-            </div>
-            <div className="mt-auto flex items-end justify-between gap-6 p-6 md:p-8">
-              <div className="min-w-0">
-                <p className="text-[0.9375rem]">{g.plain}</p>
-                <p className="mt-1 max-w-[30ch] text-[0.8125rem] leading-[1.5] text-muted-foreground">{g.uses}</p>
-              </div>
-              <Link href={pages.spec.href} className="shrink-0 border border-ink px-4 py-2 text-[0.875rem] transition-colors hover:bg-ink hover:text-white">
-                Request
+
+        <ul className="mx-auto mt-12 grid max-w-[44rem] gap-4 md:mt-16 lg:max-w-none lg:grid-cols-3 lg:gap-5">
+          {grades.map((g) => (
+            <li key={g.name}>
+              <Link
+                href={pages.films.href}
+                className="group relative flex h-full gap-5 border border-white/15 p-3 transition-colors hover:border-white/40 lg:flex-col lg:gap-0"
+              >
+                <span className={`grid aspect-square w-[38%] shrink-0 place-items-center p-3 sm:w-36 lg:w-full lg:p-12 ${g.tile}`}>
+                  <g.Glyph />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col py-2 pr-2 lg:px-3 lg:pb-3 lg:pt-6">
+                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-white/50">Survives {g.survives.toLowerCase()}</span>
+                  <span className="display mt-2 text-[1.5rem] leading-[1.1] md:text-[1.75rem]">{g.name}</span>
+                  <span className="mt-2 text-[0.9375rem] leading-[1.45] text-[#63C4F4]">{g.plain}</span>
+                  <ArrowRight aria-hidden className="mt-auto size-6 self-end pt-0 text-[#63C4F4] transition-transform group-hover:translate-x-1 lg:mt-6" strokeWidth={1.5} />
+                </span>
               </Link>
-            </div>
-          </div>
-        ))}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
