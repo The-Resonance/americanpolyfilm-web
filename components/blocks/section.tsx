@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/reveal";
+import { nb } from "@/lib/nb";
 
 /** Section wrapper with a consistent rhythm. Tone picks the surface. */
 export function Section({
@@ -47,7 +48,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn("max-w-[44rem]", className)}>
-      <h2 className={cn("display", size === "lg" ? "text-[length:var(--fs-h2)]" : "text-[length:var(--step-4)]")}>{title}</h2>
+      <h2 className={cn("display", size === "lg" ? "text-[length:var(--fs-h2)]" : "text-[length:var(--step-4)]")}>{nb(title)}</h2>
       {intro ? <div className={cn("mt-5 text-[1.0625rem] leading-[1.6]", muted)}>{intro}</div> : null}
     </Reveal>
   );

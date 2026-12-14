@@ -12,13 +12,13 @@ import { ActionLink } from "./action-link";
 import { Disclosure } from "./disclosure";
 import { motion } from "motion/react";
 import { IsoGlyph } from "@/components/illustrations/iso-glyph";
-import type { GlyphName } from "@/components/illustrations/glyphs";
+import type { GlyphName } from "@/components/illustrations/iso-glyph";
 
 /* A small drawing for each page that has no photo of its own. */
 const menuGlyphs: Partial<Record<string, GlyphName>> = {
   films: "roll", matte: "matte", processing: "cut",
   compare: "versus", bigVsMto: "rolls", argotec: "versus",
-  pricing: "tag", minimum: "rolls", leadTime: "dial", sizeFirst: "width", firstOrder: "box",
+  pricing: "tag", minimum: "rolls", leadTime: "clock", sizeFirst: "width", firstOrder: "box",
   filmFinder: "layers", supplierPacket: "document", checklist: "checklist", pilotRun: "tower", tpuVsOther: "versus", secondSource: "plant", glossary: "document", faq: "document",
   company: "plant", quality: "seal", customers: "box", contact: "pin",
 };

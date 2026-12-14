@@ -20,9 +20,9 @@ import Image from "next/image";
 export const metadata: Metadata = { title: "Films we make to order", description: pages.films.question };
 
 const families: [string, string, string][] = [
-  ["Polyester TPU", "Tough and economical", "High volume single use medical, industrial, inflatables that hold helium"],
+  ["Polyester TPU", "Tough and\u00a0economical", "High volume single use medical, industrial, inflatables that hold helium"],
   ["Polyether TPU", "Softer, stretchier, holds up to moisture", "Skin contact products, textiles, products that get wet"],
-  ["Aliphatic TPU", "Stays clear and never yellows", "Outdoor use and clear applications"],
+  ["Aliphatic TPU", "Stays clear and never\u00a0yellows", "Outdoor use and clear applications"],
 ];
 
 export default function FilmsPage() {

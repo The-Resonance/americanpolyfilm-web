@@ -54,7 +54,7 @@ export default function TextilesPage() {
         <SectionHeading title="Width and format." />
         <DataTable
           className="mt-10"
-          caption="Blown and flat die film compared for textile lines"
+          caption={"Blown and flat die film compared for textile\u00a0lines"}
           head={["Process", "Width", "Finish"]}
           rows={[
             ["Blown film", "Up to about 100 in, depending on thickness", "A slight sheen"],

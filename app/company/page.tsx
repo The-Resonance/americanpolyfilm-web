@@ -59,7 +59,7 @@ export default function CompanyPage() {
         <div className="grid gap-8 border-t border-foreground pt-10 lg:grid-cols-12">
           <p className="label text-muted-foreground lg:col-span-4">&ldquo;The new guys&rdquo;</p>
           <Statement className="lg:col-span-8">
-            Some industry veterans still call us the new guys. We&apos;ve been at this for three decades, so we&apos;ll take it as a compliment.
+            Some industry veterans still call us the new guys. We&apos;ve been at this for three decades, so we&apos;ll take it as a&nbsp;compliment.
           </Statement>
         </div>
       </Section>

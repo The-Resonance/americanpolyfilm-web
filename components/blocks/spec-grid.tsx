@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { IsoGlyph } from "@/components/illustrations/iso-glyph";
-import type { GlyphName } from "@/components/illustrations/glyphs";
+import type { GlyphName } from "@/components/illustrations/iso-glyph";
 
 type Item = { glyph: GlyphName; term: ReactNode; detail: ReactNode };
 
