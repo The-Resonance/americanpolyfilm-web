@@ -17,7 +17,7 @@ const questions = [
   { q: "Can you match a color?", a: "Yes." },
   { q: "When I call, who picks up?", a: "A person who knows the film." },
   { q: "How often has your pricing changed this year?", a: "Ask everyone this one." },
-  { q: "Where is the film made?", a: "In the U.S., in Branford, Connecticut." },
+  { q: "Where is the film made?", a: "In the U.S." },
   { q: "Will you tell me if we're not a fit?", a: "Within the first few minutes." },
 ];
 
