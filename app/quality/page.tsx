@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
+import { SpecGrid, LogoSlot } from "@/components/blocks/spec-grid";
 import { Section } from "@/components/blocks/section";
 import { MediaSplit } from "@/components/blocks/media-split";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
-import { FileText, FlaskConical, MapPin, ShieldCheck } from "lucide-react";
-import { ApiMark } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "Quality and certification", description: pages.quality.question };
@@ -31,25 +30,23 @@ export default function QualityPage() {
         <div className="grid gap-12 border-t border-foreground pt-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="label text-muted-foreground">For your supplier file</p>
-            <ApiMark className="mt-10 hidden w-36 text-brand lg:block" />
+            <div className="mt-6 grid grid-cols-2 gap-3 lg:mt-10">
+              <LogoSlot name="ISO 9001:2015" />
+              <LogoSlot name="Registrar mark" />
+            </div>
           </div>
-          <dl className="lg:col-span-8">
-            {[
-              { icon: ShieldCheck, term: "Quality system", detail: <>ISO 9001:2015, and ISO certified since 2007. We aren&apos;t ISO 13485 certified. Tell us what your quality team requires and we&apos;ll show you how we support it.<Confirm q={3} /></> },
-              { icon: FileText, term: "Documentation", detail: <>A technical data sheet comes with every sample. A TDS, an SDS and compliance letters are available for every grade.<Confirm q={3} note="Certificate of analysis with each lot?" /></> },
-              { icon: FileText, term: "Traceability", detail: <Confirm q={3} note="Lot traceability" /> },
-              { icon: FlaskConical, term: "Raw materials", detail: "Resin from established resin makers. We don't publish specific suppliers." },
-              { icon: FlaskConical, term: "Biocompatibility", detail: <Confirm q={3} note="What data exists" /> },
-              { icon: MapPin, term: "Where it's made", detail: <>In our U.S. facility in Branford, Connecticut.<Confirm q={10} /></> },
-              { icon: MapPin, term: "Domestic content", detail: <Confirm q={4} note="Berry Amendment" /> },
-            ].map((r) => (
-              <div key={r.term} className="grid gap-3 border-b border-border py-7 first:pt-0 md:grid-cols-[2.5rem_14rem_1fr] md:gap-6">
-                <r.icon aria-hidden className="size-6 text-brand" strokeWidth={1.25} />
-                <dt className="text-[length:var(--fs-lead)] tracking-[-0.01em]">{r.term}</dt>
-                <dd className="leading-[1.6] text-muted-foreground">{r.detail}</dd>
-              </div>
-            ))}
-          </dl>
+          <SpecGrid
+            className="lg:col-span-8"
+            items={[
+              { glyph: "seal", term: "Quality system", detail: <>ISO 9001:2015, and ISO certified since 2007. We aren&apos;t ISO 13485 certified. Tell us what your quality team requires and we&apos;ll show you how we support it.<Confirm q={3} /></> },
+              { glyph: "document", term: "Documentation", detail: <>A technical data sheet comes with every sample. A TDS, an SDS and compliance letters are available for every grade.<Confirm q={3} note="Certificate of analysis with each lot?" /></> },
+              { glyph: "rolls", term: "Traceability", detail: <Confirm q={3} note="Lot traceability" /> },
+              { glyph: "pellets", term: "Raw materials", detail: "Resin from established resin makers. We don't publish specific suppliers." },
+              { glyph: "checklist", term: "Biocompatibility", detail: <Confirm q={3} note="What data exists" /> },
+              { glyph: "plant", term: "Where it's made", detail: <>In our U.S. facility in Branford, Connecticut.<Confirm q={10} /></> },
+              { glyph: "pin", term: "Domestic content", detail: <Confirm q={4} note="Berry Amendment" /> },
+            ]}
+          />
         </div>
       </Section>
 

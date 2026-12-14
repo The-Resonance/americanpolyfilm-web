@@ -4,7 +4,7 @@ import { crumbs, pages, primaryCta } from "@/lib/site";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { DataTable } from "@/components/blocks/data-table";
 import { TabTable } from "@/components/blocks/tab-table";
-import { FactRows } from "@/components/blocks/fact-rows";
+import { SpecGrid } from "@/components/blocks/spec-grid";
 import { LoopVideo } from "@/components/blocks/loop-video";
 import { DurometerScene } from "@/components/illustrations/durometer-scene";
 import { RollScene } from "@/components/illustrations/roll-scene";
@@ -59,15 +59,15 @@ export default function FilmsPage() {
       <Section tone="card">
         <div className="grid gap-12 lg:grid-cols-12">
           <SectionHeading className="lg:col-span-4" title="What we can make." />
-          <FactRows
+          <SpecGrid
             className="lg:col-span-8"
-            rows={[
-              { term: "Hardness", detail: <>Shore A scale only (for example, 87A). No Shore D.<Confirm q={2} /></> },
-              { term: "Thickness", detail: <>1 to 40 mil, or 25 microns to 1 mm.<Confirm q={2} /></> },
-              { term: "Width", detail: "Blown film up to about 100 inches, depending on thickness. Flat die film up to 36 inches." },
-              { term: "Finish", detail: "Blown film is glossy. Flat die film is matte." },
-              { term: "Additives", detail: "Flame retardant, antimicrobial, UV, color and color matching." },
-              { term: "Standard run", detail: <>About 1,500 to 2,000 lb for a standard production run.<Confirm q={1} /></> },
+            items={[
+              { glyph: "dial", term: "Hardness", detail: <>Shore A scale only (for example, 87A). No Shore D.<Confirm q={2} /></> },
+              { glyph: "gauge", term: "Thickness", detail: <>1 to 40 mil, or 25 microns to 1 mm.<Confirm q={2} /></> },
+              { glyph: "width", term: "Width", detail: "Blown film up to about 100 inches, depending on thickness. Flat die film up to 36 inches." },
+              { glyph: "gloss", term: "Finish", detail: "Blown film is glossy. Flat die film is matte." },
+              { glyph: "additives", term: "Additives", detail: "Flame retardant, antimicrobial, UV, color and color matching." },
+              { glyph: "rolls", term: "Standard run", detail: <>About 1,500 to 2,000 lb for a standard production run.<Confirm q={1} /></> },
             ]}
           />
         </div>
@@ -161,7 +161,9 @@ export default function FilmsPage() {
       </Section>
 
       <Section tone="card" tight>
-        <MilConverter />
+        <div className="mx-auto max-w-3xl">
+          <MilConverter />
+        </div>
       </Section>
 
       <CtaBand title="Tell us what the film has to do." body="We'll match a film and send samples, usually within two days." action="Request samples" secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />

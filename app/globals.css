@@ -403,3 +403,7 @@ body.wireframe .iso { --iso-accent: var(--ink-foreground); }
   .iso-flow, .iso-drop, .iso-dent, .lam-fabric, .lam-film, .lam-tags, .lam-sheen { animation: none; }
   .iso-dent { opacity: 1; }
 }
+/* The small tiles: keep hairlines readable at 48 to 80 px */
+.iso-glyph path, .iso-glyph circle { vector-effect: non-scaling-stroke; }
+.iso-glyph .iso-solid path, .iso-glyph .iso-stroke { stroke-width: 1px; }
+.iso-glyph .iso-thin { stroke-width: 0.7px; }

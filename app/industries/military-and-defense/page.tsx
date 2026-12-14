@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
@@ -30,6 +31,17 @@ export default function DefensePage() {
               For programs with domestic content requirements, that&apos;s one less thing to worry about.
             </p>
           </div>
+        </div>
+        <div className="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:grid-cols-3 md:gap-4">
+          {[
+            { src: "/media/hopper.webp", alt: "Resin going into the extruder in Branford" },
+            { src: "/media/tower.webp", alt: "The blown film bubble rising on our line" },
+            { src: "/media/winder.webp", alt: "Film winding onto a roll" },
+          ].map((m, i) => (
+            <div key={m.src} className={`relative overflow-hidden bg-ink-line ${i === 0 ? "col-span-2 aspect-[16/9] md:col-span-1 md:aspect-[4/5]" : "aspect-[4/5]"}`}>
+              <Image src={m.src} alt={m.alt} fill sizes="(min-width: 768px) 33vw, 50vw" className="photo-grade object-cover" />
+            </div>
+          ))}
         </div>
       </Section>
 

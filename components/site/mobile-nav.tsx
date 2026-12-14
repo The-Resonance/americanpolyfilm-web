@@ -11,6 +11,17 @@ import { ApiLockup } from "./logo";
 import { ActionLink } from "./action-link";
 import { Disclosure } from "./disclosure";
 import { motion } from "motion/react";
+import { IsoGlyph } from "@/components/illustrations/iso-glyph";
+import type { GlyphName } from "@/components/illustrations/glyphs";
+
+/* A small drawing for each page that has no photo of its own. */
+const menuGlyphs: Partial<Record<string, GlyphName>> = {
+  films: "roll", matte: "matte", processing: "cut",
+  compare: "versus", bigVsMto: "rolls", argotec: "versus",
+  pricing: "tag", minimum: "rolls", leadTime: "dial", sizeFirst: "width", firstOrder: "box",
+  filmFinder: "layers", supplierPacket: "document", checklist: "checklist", pilotRun: "tower", tpuVsOther: "versus", secondSource: "plant", glossary: "document", faq: "document",
+  company: "plant", quality: "seal", customers: "box", contact: "pin",
+};
 
 /**
  * Below laptop width the whole menu moves behind one outlined Menu button and
@@ -76,6 +87,8 @@ export function MobileNav() {
                             <span className="relative block size-12 shrink-0 overflow-hidden bg-ice">
                               <Image src={img.src} alt="" fill sizes="48px" className="photo-grade object-cover" />
                             </span>
+                          ) : menuGlyphs[k] ? (
+                            <IsoGlyph name={menuGlyphs[k]} className="size-12" />
                           ) : null}
                           <span className="flex flex-col gap-0.5">
                             <span className="text-[1.0625rem] group-aria-[current=page]/l:text-primary">{pages[k].title}</span>
