@@ -1,3 +1,4 @@
+import { SampleCard } from "@/components/blocks/sample-card";
 import Image from "next/image";
 import Link from "next/link";
 import { pages } from "@/lib/site";
@@ -41,6 +42,7 @@ export default function HomePage() {
       <FilmLayers />
 
       <GradeCards />
+      <SampleCard />
 
       {/* Honest fit, from the copy doc */}
       <Section>
