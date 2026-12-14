@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ChevronDown, Menu as MenuIcon, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu as MenuIcon, Phone, X } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { contact, industryImages, nav, pages, primaryCta } from "@/lib/site";
 import { ApiLockup } from "./logo";
@@ -32,6 +32,7 @@ const menuGlyphs: Partial<Record<string, GlyphName>> = {
 export function MobileNav() {
   const pathname = usePathname();
   const [openOn, setOpenOn] = useState<string | null>(null);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const open = openOn === pathname;
   const setOpen = (v: boolean) => setOpenOn(v ? pathname : null);
 
@@ -65,6 +66,8 @@ export function MobileNav() {
           {nav.map((group) => (
             <li key={group.label} className="border-b border-border">
               <Disclosure
+                open={openGroup === group.label}
+                onOpenChange={(o) => setOpenGroup(o ? group.label : null)}
                 buttonClassName="flex h-16 w-full items-center justify-between text-left font-mono text-[0.8125rem] uppercase tracking-[0.06em] transition-opacity active:opacity-60"
                 summary={(open) => (
                   <>
@@ -108,16 +111,25 @@ export function MobileNav() {
             </li>
           ))}
         </ul>
-        <div className="shell flex flex-col gap-6 py-10">
+        <div className="shell flex flex-col gap-2 py-10">
           <ActionLink href={primaryCta.href} tone="primary" size="lg" className="self-stretch sm:self-start">
             {primaryCta.label}
           </ActionLink>
-          <div className="flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem]">
-            <a href={contact.phoneHref} className="num text-ink">
-              {contact.phone}
+          <div className="grid gap-2 sm:grid-cols-2">
+            <a
+              href={contact.phoneHref}
+              aria-label={`Call ${contact.phone}`}
+              className="flex h-14 items-center gap-2.5 border border-border px-3.5 transition-colors active:bg-ice"
+            >
+              <Phone data-keep-icon aria-hidden className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+              <span className="num whitespace-nowrap text-[0.875rem] text-ink">{contact.phone}</span>
             </a>
-            <a href={contact.paymentPortal} className="text-muted-foreground">
-              Payment portal
+            <a
+              href={contact.paymentPortal}
+              className="flex h-14 items-center justify-between gap-2.5 border border-border px-3.5 transition-colors active:bg-ice"
+            >
+              <span className="whitespace-nowrap text-[0.875rem] text-ink">Payment portal</span>
+              <ArrowUpRight data-keep-icon aria-hidden className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
             </a>
           </div>
         </div>
