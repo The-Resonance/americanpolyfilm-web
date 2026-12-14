@@ -7,6 +7,7 @@ import { get, put } from "@vercel/blob";
  */
 
 export type Comment = {
+  hint?: string;
   id: string;
   path: string;
   anchor: string;
@@ -60,6 +61,7 @@ export async function POST(req: NextRequest) {
       id: crypto.randomUUID(),
       path,
       anchor: clean(b.anchor, 600),
+      hint: clean(b.hint, 120),
       ax: Number(b.ax) || 0,
       ay: Number(b.ay) || 0,
       px: Number(b.px) || 0,

@@ -6,8 +6,8 @@ import { Check, List, MessageSquarePlus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Reply = { name: string; text: string; at: string };
-type C = { id: string; anchor: string; ax: number; ay: number; px: number; py: number; name: string; text: string; at: string; resolved?: boolean; replies?: Reply[] };
-type Draft = { anchor: string; ax: number; ay: number; px: number; py: number };
+type C = { id: string; anchor: string; hint?: string; ax: number; ay: number; px: number; py: number; name: string; text: string; at: string; resolved?: boolean; replies?: Reply[] };
+type Draft = { anchor: string; hint?: string; ax: number; ay: number; px: number; py: number };
 
 /* A stable path to an element, so a pin stays on the thing it was dropped on. */
 function selectorFor(el: Element): string {
@@ -27,15 +27,86 @@ function selectorFor(el: Element): string {
   return `body>${parts.join(">")}`;
 }
 
-function place(c: { anchor: string; ax: number; ay: number; px: number; py: number }) {
+type Spec = { anchor: string; hint?: string; ax: number; ay: number; px: number; py: number };
+
+const norm = (t: string | null | undefined) => (t ?? "").replace(/\s+/g, " ").trim();
+
+/* The words on the element a pin was dropped on, so the pin can find it again if the layout changes. */
+export function hintFor(el: Element) {
+  return norm(el.textContent).slice(0, 80);
+}
+
+/*
+ * Find the element a pin belongs to. The CSS path comes first; if it now
+ * points at something with different words (the page changed), look for the
+ * element of the same kind that still carries the words it was dropped on.
+ */
+const found = new Map<string, { el: Element | null; t: number }>();
+function target(c: Spec): Element | null {
+  const key = c.anchor + "|" + (c.hint ?? "");
+  const cached = found.get(key);
+  if (cached && (cached.el ? cached.el.isConnected : performance.now() - cached.t < 1000)) return cached.el;
+  let el: Element | null = null;
   try {
-    const el = c.anchor ? document.querySelector(c.anchor) : null;
-    if (el) {
-      const r = el.getBoundingClientRect();
-      if (r.width || r.height) return { x: r.left + scrollX + c.ax * r.width, y: r.top + scrollY + c.ay * r.height };
-    }
+    el = c.anchor ? document.querySelector(c.anchor) : null;
   } catch {}
-  return { x: c.px, y: c.py };
+  if (c.hint && (!el || !norm(el.textContent).startsWith(c.hint.slice(0, 40)))) {
+    const tag = c.anchor.split(">").pop()?.split(":")[0] || "*";
+    const alt = [...document.querySelectorAll(`main ${tag}, header ${tag}, footer ${tag}`)].find((n) => norm(n.textContent).startsWith(c.hint!.slice(0, 40)));
+    if (alt) el = alt;
+  }
+  found.set(key, { el, t: performance.now() });
+  return el;
+}
+
+/*
+ * Where a pin sits right now, in viewport coordinates, and whether it can be
+ * seen: it is hidden when its element is off screen, hidden, or clipped away
+ * by a carousel or any other box that cuts its content off.
+ */
+function locate(c: Spec): { x: number; y: number; shown: boolean } {
+  const el = target(c);
+  if (el) {
+    const r = el.getBoundingClientRect();
+    if (r.width || r.height) {
+      const x = r.left + c.ax * r.width;
+      const y = r.top + c.ay * r.height;
+      let shown = y > -20 && y < innerHeight + 20 && x > -20 && x < innerWidth + 20;
+      for (let n: Element | null = el; shown && n && n !== document.body; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        if (cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) === 0) shown = false;
+        else if (n !== el && (cs.overflowX !== "visible" || cs.overflowY !== "visible" || cs.clipPath !== "none")) {
+          const b = n.getBoundingClientRect();
+          if (x < b.left - 2 || x > b.right + 2 || y < b.top - 2 || y > b.bottom + 2) shown = false;
+        }
+      }
+      if (shown && covered(el, x, y)) shown = false;
+      return { x, y, shown };
+    }
+    return { x: 0, y: 0, shown: false };
+  }
+  const x = c.px - scrollX;
+  const y = c.py - scrollY;
+  return { x, y, shown: y > -20 && y < innerHeight + 20 };
+}
+
+/* Is something solid (the header, the next stacking card) sitting over this point of the element? */
+function covered(el: Element, x: number, y: number) {
+  for (const top of document.elementsFromPoint(x, y)) {
+    if (top === el || el.contains(top) || top.contains(el)) return false;
+    if (top.closest(".wf-comments")) continue;
+    if (top.tagName === "IMG" || top.tagName === "VIDEO") return true;
+    const m = getComputedStyle(top).backgroundColor.match(/rgba?\(([^)]+)\)/);
+    const a = m ? Number(m[1].split(/[ ,/]+/).filter(Boolean)[3] ?? 1) : 0;
+    if (a >= 0.5) return true;
+  }
+  return false;
+}
+
+/* Page position, for jumping to a pin from the list */
+function place(c: Spec) {
+  const p = locate(c);
+  return { x: p.x + scrollX, y: p.y + scrollY };
 }
 
 const ago = (iso: string) => {
@@ -63,7 +134,6 @@ export function Comments() {
   const [known, setKnown] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-  const [, setTick] = useState(0);
 
   useEffect(() => {
     try {
@@ -88,15 +158,30 @@ export function Comments() {
     return () => clearInterval(id);
   }, [load]);
 
-  /* Pins follow the layout as images load and sections animate */
+  /*
+   * Pins are glued to their element every frame, so they ride along with
+   * scrolling, sticky and pinned sections and carousels, and drop out of
+   * sight when their element does.
+   */
+  const specs = useRef(new Map<string, Spec>());
   useEffect(() => {
-    const id = setInterval(() => setTick((t) => t + 1), 800);
-    const r = () => setTick((t) => t + 1);
-    addEventListener("resize", r);
-    return () => {
-      clearInterval(id);
-      removeEventListener("resize", r);
+    let raf = 0;
+    const frame = () => {
+      raf = requestAnimationFrame(frame);
+      const pins = root.current?.querySelectorAll<HTMLElement>("[data-pin]");
+      if (!pins) return;
+      for (const pin of pins) {
+        const spec = specs.current.get(pin.dataset.pin!);
+        if (!spec) continue;
+        const p = locate(spec);
+        const keep = pin.dataset.active === "true";
+        pin.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0)`;
+        pin.style.visibility = p.shown || keep ? "visible" : "hidden";
+        pin.dataset.right = String(p.x > innerWidth - 300);
+      }
     };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
@@ -136,7 +221,7 @@ export function Comments() {
     const py = e.clientY + scrollY;
     if (hit) {
       const r = hit.getBoundingClientRect();
-      setDraft({ anchor: selectorFor(hit), ax: r.width ? (e.clientX - r.left) / r.width : 0, ay: r.height ? (e.clientY - r.top) / r.height : 0, px, py });
+      setDraft({ anchor: selectorFor(hit), hint: hintFor(hit), ax: r.width ? (e.clientX - r.left) / r.width : 0, ay: r.height ? (e.clientY - r.top) / r.height : 0, px, py });
     } else setDraft({ anchor: "", ax: 0, ay: 0, px, py });
     setText("");
     setOpen(null);
@@ -152,17 +237,16 @@ export function Comments() {
   };
 
   const active = list.filter((c) => !c.resolved);
-  const docW = typeof document !== "undefined" ? document.documentElement.scrollWidth : 0;
 
   return (
     <div ref={root} className="wf-comments">
       {mode ? <div className="fixed inset-0 z-[70] cursor-crosshair bg-ink/5" onClick={drop} aria-hidden /> : null}
 
-      {/* Pins, in page coordinates */}
-      <div className="pointer-events-none absolute left-0 top-0 z-[75] h-0 w-full">
+      {/* Pins, in viewport coordinates, moved every frame */}
+      <div className="pointer-events-none fixed left-0 top-0 z-[75] h-0 w-0">
         {list.map((c, i) =>
           c.resolved && open !== c.id ? null : (
-            <Pin key={c.id} n={i + 1} pos={place(c)} active={open === c.id} resolved={c.resolved} docW={docW} onClick={() => setOpen(open === c.id ? null : c.id)}>
+            <Pin key={c.id} id={c.id} spec={c} specs={specs.current} n={i + 1} active={open === c.id} resolved={c.resolved} onClick={() => setOpen(open === c.id ? null : c.id)}>
               {open === c.id ? (
                 <Thread
                   c={c}
@@ -186,7 +270,7 @@ export function Comments() {
           ),
         )}
         {draft ? (
-          <Pin n={list.length + 1} pos={{ x: draft.px, y: draft.py }} active docW={docW}>
+          <Pin id="draft" spec={draft} specs={specs.current} n={list.length + 1} active>
             <div className="w-[min(18rem,calc(100vw-2rem))] border border-border bg-background p-3 text-left shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
               {!known ? <input value={name} onChange={(e) => saveName(e.target.value)} placeholder="Your name" className="mb-2 h-9 w-full border border-border bg-background px-2 text-[0.875rem] focus:border-ink focus:outline-none" /> : null}
               <textarea
@@ -281,10 +365,11 @@ export function Comments() {
   );
 }
 
-function Pin({ n, pos, active, resolved, docW, onClick, children }: { n: number; pos: { x: number; y: number }; active?: boolean; resolved?: boolean; docW: number; onClick?: () => void; children?: React.ReactNode }) {
-  const right = pos.x > docW - 300;
+function Pin({ id, spec, specs, n, active, resolved, onClick, children }: { id: string; spec: Spec; specs: Map<string, Spec>; n: number; active?: boolean; resolved?: boolean; onClick?: () => void; children?: React.ReactNode }) {
+  specs.set(id, spec);
+  useEffect(() => () => void specs.delete(id), [id, specs]);
   return (
-    <div className="pointer-events-auto absolute" style={{ left: pos.x, top: pos.y }}>
+    <div data-pin={id} data-active={active ? "true" : "false"} className="group/pin pointer-events-auto absolute left-0 top-0 will-change-transform" style={{ visibility: "hidden" }}>
       <button
         type="button"
         onClick={onClick}
@@ -296,7 +381,7 @@ function Pin({ n, pos, active, resolved, docW, onClick, children }: { n: number;
       >
         {n}
       </button>
-      {children ? <div className={cn("absolute top-5", right ? "right-0" : "left-0")}>{children}</div> : null}
+      {children ? <div className="absolute left-0 top-5 group-data-[right=true]/pin:left-auto group-data-[right=true]/pin:right-0">{children}</div> : null}
     </div>
   );
 }
