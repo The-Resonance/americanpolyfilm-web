@@ -44,22 +44,20 @@ export default function HomePage() {
       <GradeCards />
       <SampleCard />
 
-      {/* Honest fit, from the copy doc */}
+      {/* Honest fit, from the copy doc: the statement across the top, the two lists under it (after Primary Studio) */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
-              Let&apos;s be honest about fit. <span className="text-muted-foreground/70">We&apos;d rather tell you now than waste your week.</span>
-            </h2>
-          </Reveal>
-          <div className="lg:col-span-7">
-            <FitCheck
-              good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
-              notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
-            />
-            <p className="mt-8 text-[length:var(--fs-lead)] leading-[1.5]">Either way, you&apos;ll know within a few minutes.</p>
-          </div>
+        <Reveal>
+          <h2 className="display max-w-[22ch] text-balance text-[length:var(--fs-h2)] leading-[1.04]">
+            Let&apos;s be honest about fit. <span className="text-muted-foreground/70">We&apos;d rather tell you now than waste your week.</span>
+          </h2>
+        </Reveal>
+        <div className="mt-12 md:mt-16">
+          <FitCheck
+            good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
+            notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
+          />
         </div>
+        <p className="mt-10 text-[length:var(--fs-lead)] leading-[1.5]">Either way, you&apos;ll know within a few minutes.</p>
       </Section>
 
       {/* Proof, as a row of the brand grid: the plant photo and an ice cell */}
