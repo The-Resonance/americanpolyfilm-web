@@ -1,4 +1,5 @@
 import { StatementScroll } from "@/components/blocks/statement-scroll";
+import { Confirm } from "@/components/wireframe/confirm";
 import Image from "next/image";
 import Link from "next/link";
 import { pages } from "@/lib/site";
@@ -8,8 +9,8 @@ import { HeroVideo } from "@/components/blocks/hero-video";
 
 // The three proof points, word for word from John's copy doc (v1).
 const proof = [
-  { title: "Samples in days, not months.", body: "In stock film ships within two business days, or overnight if you send a FedEx account number. You get about two square yards to work with, not a postage stamp swatch." },
-  { title: "Production runs that make sense.", body: "Standard runs start around 1,500 to 2,000 lb." },
+  { title: "Samples in days, not months.", body: <>In stock film ships within two business days, or overnight if you send a FedEx account number. You get about two square yards to work with, not a postage stamp swatch.<Confirm q={1} /></> },
+  { title: "Production runs that make sense.", body: <>Standard runs start around 1,500 to 2,000&nbsp;lb.<Confirm q={1} /></> },
   { title: "Two ways to make film.", body: "Blown film up to about 100\" wide. Flat die film up to 36\", with a matte finish." },
 ];
 

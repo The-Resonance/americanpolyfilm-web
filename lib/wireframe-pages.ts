@@ -79,5 +79,9 @@ export const TEMPLATES: { name: Template; what: string }[] = [
   { name: "Conversion", what: "The form or contact page every other page points to." },
 ];
 
+// The 16 pages in the sitemap John's copy doc covers. Every other page was added to answer
+// questions from the workshop and the brief; the Site IA flags them for the client to confirm.
+export const DOC_PAGES = new Set(["/", "/industries", "/industries/medical", "/industries/industrial", "/industries/performance-textiles", "/industries/athletic-and-outdoor", "/industries/inflatables-and-structures", "/industries/military-and-defense", "/films", "/films/matte-film", "/quality", "/compare", "/compare/big-converter-or-made-to-order", "/compare/argotec-alternatives", "/company", "/customers"]);
+
 export const byNav = (nav: string) => PAGES.filter((p) => p.nav === nav);
 export const findPage = (path: string) => PAGES.find((p) => p.path === path) as Page;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section } from "@/components/blocks/section";
@@ -34,10 +35,13 @@ export default function QualityPage() {
           </div>
           <dl className="lg:col-span-8">
             {[
-              { icon: ShieldCheck, term: "Quality system", detail: "ISO 9001:2015, and ISO certified since 2007. We aren't ISO 13485 certified. Tell us what your quality team requires and we'll show you how we support it." },
-              { icon: FileText, term: "Documentation", detail: "A technical data sheet comes with every sample. A TDS, an SDS and compliance letters are available for every grade." },
+              { icon: ShieldCheck, term: "Quality system", detail: <>ISO 9001:2015, and ISO certified since 2007. We aren&apos;t ISO 13485 certified. Tell us what your quality team requires and we&apos;ll show you how we support it.<Confirm q={3} /></> },
+              { icon: FileText, term: "Documentation", detail: <>A technical data sheet comes with every sample. A TDS, an SDS and compliance letters are available for every grade.<Confirm q={3} note="Certificate of analysis with each lot?" /></> },
+              { icon: FileText, term: "Traceability", detail: <Confirm q={3} note="Lot traceability" /> },
               { icon: FlaskConical, term: "Raw materials", detail: "Resin from established resin makers. We don't publish specific suppliers." },
-              { icon: MapPin, term: "Where it's made", detail: "In our U.S. facility in Branford, Connecticut." },
+              { icon: FlaskConical, term: "Biocompatibility", detail: <Confirm q={3} note="What data exists" /> },
+              { icon: MapPin, term: "Where it's made", detail: <>In our U.S. facility in Branford, Connecticut.<Confirm q={10} /></> },
+              { icon: MapPin, term: "Domestic content", detail: <Confirm q={4} note="Berry Amendment" /> },
             ].map((r) => (
               <div key={r.term} className="grid gap-3 border-b border-border py-7 first:pt-0 md:grid-cols-[2.5rem_14rem_1fr] md:gap-6">
                 <r.icon aria-hidden className="size-6 text-brand" strokeWidth={1.25} />

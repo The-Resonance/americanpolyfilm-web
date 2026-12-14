@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section } from "@/components/blocks/section";
@@ -42,7 +43,7 @@ export default function CustomersPage() {
         crumbs={crumbs("company")}
         question={pages.customers.question}
         title="Products that work because the film does."
-        lede="Here are a few projects we're proud of. Names stay out unless the customer has said yes."
+        lede={<>Here are a few projects we&apos;re proud of. Names stay out unless the customer has said yes.<Confirm q={9} /></>}
       />
 
       <Section className="pt-0 md:pt-0">

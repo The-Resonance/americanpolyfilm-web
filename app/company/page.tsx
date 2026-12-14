@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import Image from "next/image";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
@@ -32,7 +33,7 @@ export default function CompanyPage() {
         crumbs={crumbs()}
         question={pages.company.question}
         title="A family owned film maker that still answers the phone."
-        lede="We've been making TPU film for about 30 years. American Polyfilm was started by someone in the industry who needed a supplier that would actually help. That's still the whole idea."
+        lede={<>We&apos;ve been making TPU film for about 30 years.<Confirm q={10} /> American Polyfilm was started by someone in the industry who needed a supplier that would actually help. That&apos;s still the whole idea.</>}
         media={{ src: "/media/winder-2.webp", alt: "Winders taking up finished film on the Branford plant floor", priority: true }}
       />
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
@@ -15,7 +16,7 @@ const additives = [
   { name: "UV protection", body: "Yes, you can add a UV additive to almost any film. But if you need it to stay clear permanently, aliphatic film is UV stable on its own, with no additive needed." },
   { name: "Antimicrobial", body: "" },
   { name: "Color and color matching", body: "Send us a target and we'll match it." },
-  { name: "Anti static", body: "" },
+  { name: "Anti static", body: "", confirm: 6 },
 ];
 
 export default function IndustrialPage() {
@@ -36,6 +37,7 @@ export default function IndustrialPage() {
             <Reveal as="li" key={a.name} delay={i * 0.04} className="flex flex-col bg-background py-8 md:p-10">
               <h3 className="display text-[length:var(--step-3)] leading-[1.15]">{a.name}</h3>
               {a.body ? <p className="mt-3 leading-[1.6] text-muted-foreground">{a.body}</p> : null}
+              {"confirm" in a ? <p className="mt-3"><Confirm q={a.confirm as number} /></p> : null}
             </Reveal>
           ))}
           <li className="on-ink hidden flex-col justify-end bg-ink p-8 text-ink-foreground md:p-10 xl:flex">

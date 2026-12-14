@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
@@ -16,7 +17,7 @@ export default function DefensePage() {
         crumbs={crumbs("industries")}
         question={pages.defense.question}
         title="U.S. made TPU film for defense programs."
-        lede="Every roll is extruded in our U.S. facility. If your program needs domestic supply and a supplier that answers the phone, that's a good place to start."
+        lede={<>Every roll is extruded in our U.S. facility. If your program needs domestic supply and a supplier that answers the phone, that&apos;s a good place to start.<Confirm q={7} /></>}
         media={{ src: "/media/rolls-crop.webp", alt: "Finished rolls of heavy gauge TPU film", priority: true }}
       />
 

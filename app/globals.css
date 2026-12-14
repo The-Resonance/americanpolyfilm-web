@@ -354,3 +354,5 @@ body.wireframe [data-wf-graphic]::after { content: attr(data-wf-graphic); positi
 /* No orphans: headings balance their lines, running text never leaves one word alone on the last line. */
 main h1, main h2, main h3, main h4 { text-wrap: balance; }
 main p, main li, main dd, main summary, footer p { text-wrap: pretty; }
+
+.wfx .node .not-doc { color: #1c1c1c; font-weight: 500; }
