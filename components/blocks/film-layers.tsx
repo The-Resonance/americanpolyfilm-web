@@ -21,15 +21,7 @@ export function FilmLayers() {
           </h2>
         </Reveal>
         <div className="lg:col-span-7 lg:col-start-6">
-          <Reveal>
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">Cross section</p>
-            <div aria-hidden className="mt-5 flex flex-col gap-[3px]">
-              {layers.map((l) => (
-                <div key={l.n} className={l.strip} />
-              ))}
-            </div>
-          </Reveal>
-          <ol className="mt-10 border-t border-ink">
+          <ol className="border-t border-ink">
             {layers.map((l, i) => (
               <Reveal as="li" key={l.n} delay={i * 0.05} className="grid gap-2 border-b border-border py-5 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.1fr)] md:items-baseline md:gap-6">
                 <span className={`num font-mono text-[0.6875rem] tracking-[0.06em] ${l.film ? "text-brand" : "text-muted-foreground"}`}>{l.n}</span>
