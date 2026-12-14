@@ -63,7 +63,7 @@ export const PAGES: Page[] = [
   { nav: "Company", label: "Customer results", path: "/customers", template: "Trust", question: "Has a manufacturer like mine done this and been glad they did?" },
   { nav: "Company", label: "Contact", path: "/contact", template: "Conversion", question: "How do I reach American Polyfilm?" },
 
-  { nav: "Start your project", label: "Send your spec", path: "/send-your-spec", template: "Conversion", example: true, question: "How do I get a quote for made to order TPU film?" },
+  { nav: "Start your project", label: "Start your project", path: "/send-your-spec", template: "Conversion", example: true, question: "How do I get a quote for made to order TPU film?" },
 ];
 
 export const MENUS = ["Industries", "Films", "Compare", "Ordering", "Resources", "Company"];

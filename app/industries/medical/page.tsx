@@ -20,7 +20,7 @@ export default function MedicalPage() {
         crumbs={crumbs("industries")}
         question={pages.medical.question}
         title="Medical TPU film, made in the U.S. to your spec."
-        lede="Most of what we make goes into products that are used once and thrown away. You can't reuse a bandage. We know the specs, the testing timelines and how long these projects really take."
+        lede="Medical products require the greatest level of care. Our TPU film is made to order for exactly what you need, so the doctors who use it and the patients who need it always get the best."
         media={{ src: "/media/bubble-frost.webp", alt: "Clear TPU film rising through the frost line of the blown film tower", priority: true }}
       >
         <ActionLink href={pages.spec.href} size="lg">

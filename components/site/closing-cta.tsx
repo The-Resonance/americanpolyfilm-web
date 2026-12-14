@@ -30,10 +30,10 @@ export function ClosingCta() {
               {primaryCta.label}
             </Link>
             <Link
-              href={pages.spec.href}
+              href={pages.checklist.href}
               className="inline-flex h-14 items-center justify-center px-7 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)] transition-colors hover:bg-white/10"
             >
-              Request samples
+              Download the spec checklist
             </Link>
           </div>
         </div>

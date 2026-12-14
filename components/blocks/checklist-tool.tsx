@@ -17,7 +17,7 @@ export function ChecklistTool({ items }: { items: ChecklistItem[] }) {
 
   return (
     <div>
-      <div className="sticky top-[72px] z-10 md:top-[108px] -mx-5 border-b border-border bg-background/95 px-5 py-4 backdrop-blur md:mx-0 md:px-0">
+      <div className="sticky top-16 z-10 md:top-[108px] -mx-5 border-b border-border bg-background/95 px-5 py-4 backdrop-blur md:mx-0 md:px-0">
         <div className="flex items-center justify-between gap-6">
           <p className="text-[0.875rem]">
             <span className="num">{count}</span> of {items.length} known

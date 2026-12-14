@@ -35,7 +35,7 @@ export default function FilmsPage() {
         lede="You tell us what the film needs to do. We'll match a film and send samples, usually within two days."
       >
         <ActionLink href={primaryCta.href} size="lg">
-          Request samples
+          {primaryCta.label}
         </ActionLink>
         <TextLink href={pages.checklist.href}>Download the spec checklist</TextLink>
       </PageIntro>
@@ -45,7 +45,7 @@ export default function FilmsPage() {
       </div>
 
       <Section>
-        <SectionHeading title="Three film families." intro="The plain English version, and where each one usually ends up." />
+        <SectionHeading title="Three film families." intro={"The plain English version, and how each one brings an idea to\u00a0life."} />
         <TabTable
           className="mt-10 md:hidden"
           label="Film family"
@@ -85,6 +85,9 @@ export default function FilmsPage() {
               Think of it like blowing a bubble. The film is pushed up into a tall tube, which lets it run wide and gives it a slight sheen. Up to about 100
               inches.
             </p>
+            <TextLink href="#sizes" className="mt-6">
+              More on blown film
+            </TextLink>
           </Reveal>
           <Reveal delay={0.06} className="bg-background pt-12 lg:pl-12 lg:pt-0">
             <LoopVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" label="Flat film running over a roller" className="aspect-[4/3]" />
@@ -104,7 +107,7 @@ export default function FilmsPage() {
           <SectionHeading
             className="lg:col-span-4"
             title="Hardness, in plain terms."
-            intro="Durometer measures how hard or soft a material is. We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not your supplier, and we'd rather tell you now."
+            intro="Durometer measures how hard or soft a material is. We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not the supplier you're looking for."
           />
           <div className="lg:col-span-7 lg:col-start-6">
             <DurometerScene />
@@ -126,9 +129,9 @@ export default function FilmsPage() {
         </div>
       </Section>
 
-      <Section>
+      <Section id="sizes">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. Narrower than 6 inches, a slitting partner cuts it down for you." />
+          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. If you need it narrower than 6 inches, a slitting partner cuts it down for you." />
           <RollScene className="lg:col-span-7 lg:col-start-6" />
         </div>
         <SpecReadout
@@ -148,13 +151,13 @@ export default function FilmsPage() {
           <Reveal>
             <h2 className="display text-[length:var(--step-3)]">UV protection two ways</h2>
             <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-              You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable for good and needs no additive.
+              You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable and needs no additive.
             </p>
           </Reveal>
           <Reveal delay={0.06}>
             <h2 className="display text-[length:var(--step-3)]">What we don&apos;t do.</h2>
             <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-              No adhesives, no liner sheets, no post processing. We&apos;ll happily point you to partners who handle those.
+              We don&apos;t add adhesive or liner sheets. We&apos;ll happily point you to partners who handle those.
             </p>
           </Reveal>
         </div>
@@ -166,7 +169,7 @@ export default function FilmsPage() {
         </div>
       </Section>
 
-      <CtaBand title="Tell us what the film has to do." body="We'll match a film and send samples, usually within two days." action="Request samples" secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
+      <CtaBand title="Tell us what you need film to do." body="We'll match a film and send samples, usually within two days." action={primaryCta.label} secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
       <Related keys={["matte", "processing", "checklist"]} />
     </>
   );

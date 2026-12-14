@@ -7,13 +7,11 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const lead = "You've got a product, a spec (or half of one) and a short list of suppliers. The real question is which one will make your film, in your quantity, and still pick up the phone.";
-const close = "We will.";
+const lead = "You've got a product, a spec (or half of one) and a short list of suppliers. Which one will make your film, in your quantity, and still pick up the phone?";
 
 /**
- * The statement card, after ON.energy: the hero above it holds still while
- * this electric blue card, edge to edge so it reads as part of the page, slides up over
- * it, and the sentence lights up word by word as the card rises. Same on
+ * The statement card: electric blue, edge to edge, and the sentence lights
+ * up word by word as it scrolls in. Same on
  * phones and desktop. With reduced motion everything is simply shown.
  */
 export function StatementScroll() {
@@ -39,9 +37,9 @@ export function StatementScroll() {
     { scope: root },
   );
 
-  const toWords = (s: string, dim = false) =>
+  const toWords = (s: string) =>
     s.split(" ").map((w, i) => (
-      <span key={`${w}-${i}`} data-word className={dim ? "text-white/55" : undefined}>
+      <span key={`${w}-${i}`} data-word>
         {w}{" "}
       </span>
     ));
@@ -52,7 +50,6 @@ export function StatementScroll() {
         <div className="shell flex min-h-[100svh] items-center py-24">
           <p className="display max-w-[22ch] text-[clamp(2.125rem,1.1rem+3.6vw,5rem)] leading-[1.06] tracking-[-0.025em]">
             {toWords(lead)}
-            {toWords(close, true)}
           </p>
         </div>
       </div>

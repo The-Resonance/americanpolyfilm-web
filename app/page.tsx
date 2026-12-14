@@ -19,6 +19,7 @@ import { Reveal } from "@/components/site/reveal";
 
 const faqs = [
   { q: "What's the minimum order?", a: "A standard production run starts around 1,500 to 2,000 lb. Your quote states the exact minimum for your spec.", href: pages.minimum.href },
+  { q: "What's the smallest order you'll take?", a: <>We&apos;re confirming the smallest order size with the team. Send what you need and we&apos;ll tell you straight away.<Confirm q={1} /></>, href: pages.minimum.href },
   { q: "How fast do samples ship?", a: "In stock film ships within two business days. You get about two square yards, enough to run through your own process.", href: pages.firstOrder.href },
   { q: "What hardness do you make?", a: "We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not your supplier.", href: pages.films.href },
   { q: "How wide can the film be?", a: "Blown film runs up to about 100 inches wide on our lines. Under 6 inches, a slitting partner cuts it for you.", href: pages.films.href },
@@ -67,7 +68,7 @@ export default function HomePage() {
           <div aria-hidden className="photo-tint" />
         </div>
         <div className="flex flex-col justify-between bg-ice p-6 text-ink md:p-10">
-          <p className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in&nbsp;quality.</p>
+          <p className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.04]">Our whole team is committed to your&nbsp;success.</p>
           <div className="mt-12">
             <div className="border-t border-ink/15 pt-8">
               <p className="text-[0.9375rem] leading-[1.5] text-ink/70">ISO 9001:2015 certified since 2007.<Confirm q={3} /></p>
@@ -83,7 +84,7 @@ export default function HomePage() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <SectionHeading size="lg" title="Start your project. Get a quote and a sample." intro="Don't have a full spec yet? That's normal. Tell us what the film has to do, what it touches and what it has to survive. We'll recommend a film, a thickness and a hardness, then send samples you can test yourself." />
+              <SectionHeading size="lg" title="Start your project with a quote and a sample. In days." intro="Don't have a full spec yet? That's normal. Tell us what the film has to do, what it touches and what it has to survive. We'll recommend a film, a thickness and a hardness, then send samples you can test yourself." />
               <ol className="mt-12 grid gap-8 border-t border-border pt-8">
                 {steps.map((s, i) => (
                   <Reveal as="li" key={s.title} delay={i * 0.06} className="grid grid-cols-[3rem_1fr] gap-4">

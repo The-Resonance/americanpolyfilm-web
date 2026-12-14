@@ -15,8 +15,8 @@ export const industryData: Record<Key, { icon: typeof Factory; title: string; le
     title: "Medical TPU film, made in the U.S. to your spec.",
     lede: "Most of what we make goes into products that are used once and thrown away. You can't reuse a bandage.",
     uses: [
-      "Surgical drapes and sterile equipment covers, including covers for robotic surgical systems",
-      "Advanced wound care, including dressings that use gentle suction",
+      "Surgical drapes and sterile equipment covers",
+      "Advanced wound care to make healing safer",
       "External catheters",
       "Products that sit against skin",
       "Vacuum formed medical packaging, made on our flat die line without processing aids",

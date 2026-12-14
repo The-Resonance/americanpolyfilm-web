@@ -16,7 +16,7 @@ export default function IndustriesPage() {
         crumbs={crumbs()}
         question={pages.industries.question}
         title="TPU film for products where other materials didn't work."
-        lede="Almost nobody starts with TPU. Most people get here after something else failed: it didn't stretch, didn't seal or didn't hold up. If that sounds familiar, you're in good company."
+        lede="When your other options fail, TPU film can stretch, seal, and hold up to whatever your design needs."
       />
       <Section className="pt-0 md:pt-0">
         <IndustryPicker />

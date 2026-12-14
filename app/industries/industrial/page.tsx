@@ -25,7 +25,7 @@ export default function IndustrialPage() {
       <PageIntro
         crumbs={crumbs("industries")}
         question={pages.industrial.question}
-        title="Tough TPU film, with the additives built in."
+        title="Tough TPU films ready for whatever you throw at them."
         lede="Flame retardant, UV protection, antimicrobial and custom color are mixed into the film as it's made. Nothing is coated on afterward."
         media={{ src: "/media/roller-steel.webp", alt: "Steel roller and bearing on the take off deck", priority: true }}
       />
