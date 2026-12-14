@@ -63,6 +63,8 @@ export function SpecForm({ compact }: { compact?: boolean }) {
       { label: "Thickness", value: withUnit(field("thickness"), "mil") },
       { label: "Width", value: withUnit(field("width"), "in") },
       { label: "First order", value: withUnit(field("firstOrder"), "lb") },
+      { label: "Color", value: field("color") || "Open" },
+      { label: "Hardness", value: withUnit(field("durometer"), "Shore A") },
       { label: "Sample", value: sample ? "Yes, please" : "Not this time" },
     ]);
     setStatus("sending");
@@ -144,6 +146,11 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             <NumberField id={`${id}-thk`} name="thickness" label="Thickness" unit="mil" hint="1 to 40 mil" />
             <NumberField id={`${id}-wid`} name="width" label="Width" unit="in" hint="Up to about 100 in" />
             <NumberField id={`${id}-qty`} name="firstOrder" label="First order" unit="lb" hint="About 1,500 to 2,000 lb" />
+          </div>
+          {/* Color and durometer, from the Dec 6 creative brief: for buyers who already know them. Optional. */}
+          <div className="grid gap-6 sm:grid-cols-2">
+            <TextField id={`${id}-color`} name="color" label="Color" />
+            <NumberField id={`${id}-dur`} name="durometer" label="Hardness (durometer)" unit="Shore A" />
           </div>
         </div>
       </fieldset>
