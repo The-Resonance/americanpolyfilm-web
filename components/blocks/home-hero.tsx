@@ -25,51 +25,48 @@ const proof = [
 ];
 
 /**
- * Home hero: the headline with the industry word cycling, John's subhead and
- * one ask on a plain white ground; the line footage in its own frame on the
- * right; a blue band of spec numbers under both. Nothing is set over an image.
+ * Home hero, option 2 from the hero lab: the headline with the industry word
+ * cycling across the full width, John's subhead and one ask on a ruled line,
+ * the footage as a wide strip, the spec numbers under it. Nothing over an image.
  */
 export function HomeHero() {
   return (
     <>
-      {/* After QScale and the manufacturer reference: the words on a plain white ground, the footage in its own frame, then the spec numbers on a blue band. No text sits over an image. */}
+      {/* Option 2 from the hero lab, after Glide: the type owns the top at full width, the footage runs as a wide short strip under it, the numbers close it. No text sits over an image. */}
       <section className="bg-white text-ink">
-        <div className="shell grid gap-10 pb-12 pt-10 md:pt-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-14 lg:pt-16">
-          <Reveal className="lg:col-span-7">
-            <h1 className="display text-[clamp(2.125rem,1.1rem+4.2vw,5rem)] leading-[1.02] tracking-[-0.03em]">
-              TPU film for{" "}
-              <RotatingWord words={heroIndustries} className="text-primary" />
-              <span className="block">made to order in the size you&nbsp;need.</span>
+        <div className="shell pt-12 md:pt-16">
+          <Reveal>
+            <h1 className="display max-w-[18ch] text-[clamp(2.5rem,1.2rem+5.6vw,7rem)] leading-[0.98] tracking-[-0.035em]">
+              TPU film for <RotatingWord words={heroIndustries} className="text-primary" /> made to order in the size you&nbsp;need.
             </h1>
-            <p className="mt-6 max-w-[46ch] text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">
-              Family run in Branford, Connecticut since 1998. Extruded to order from 1 to 40&nbsp;mil and up to 100 inches wide, with a sample in days before you&nbsp;commit.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <ActionLink href={pages.spec.href} tone="primary">
-                {primaryCta.label}
-              </ActionLink>
-              <TextLink href={pages.checklist.href}>Download the spec checklist</TextLink>
-            </div>
           </Reveal>
-
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-              <HeroVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" />
-            </div>
-          </Reveal>
-        </div>
-
-        {/* The spec band: the numbers a buyer checks first, in mono on electric blue */}
-        <div className="on-brand bg-brand text-white">
-          <dl className="shell grid grid-cols-2 gap-y-6 py-7 md:grid-cols-4 md:py-8">
-            {heroSpecs.map((s, i) => (
-              <div key={s.k} className={i % 2 ? "border-l border-white/25 pl-5 md:pl-6" : i ? "md:border-l md:border-white/25 md:pl-6" : ""}>
-                <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-white/75">{s.k}</dt>
-                <dd className="num mt-2 text-[clamp(1.375rem,1rem+1.2vw,2rem)] leading-none tracking-[-0.02em]">{s.v}</dd>
+          <Reveal delay={0.08}>
+            <div className="mt-10 grid gap-8 border-t border-border pt-8 lg:grid-cols-12 lg:items-center">
+              <p className="max-w-[46ch] text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground lg:col-span-6">
+                Family run in Branford, Connecticut since 1998. Extruded to order from 1 to 40&nbsp;mil and up to 100 inches wide, with a sample in days before you&nbsp;commit.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-7 gap-y-4 lg:col-span-6 lg:justify-end">
+                <ActionLink href={pages.spec.href} tone="primary">
+                  {primaryCta.label}
+                </ActionLink>
+                <TextLink href={pages.checklist.href}>Download the spec checklist</TextLink>
               </div>
-            ))}
-          </dl>
+            </div>
+          </Reveal>
         </div>
+        <Reveal delay={0.12} className="shell mt-10 md:mt-12">
+          <div className="relative aspect-[16/9] overflow-hidden bg-ink md:aspect-[21/7]">
+            <HeroVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" />
+          </div>
+        </Reveal>
+        <dl className="shell grid grid-cols-2 gap-y-6 py-10 md:grid-cols-4">
+          {heroSpecs.map((s, i) => (
+            <div key={s.k} className={i % 2 ? "border-l border-border pl-5 md:pl-6" : i ? "md:border-l md:border-border md:pl-6" : ""}>
+              <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted-foreground">{s.k}</dt>
+              <dd className="num mt-2 text-[clamp(1.375rem,1rem+1.2vw,2rem)] leading-none tracking-[-0.02em]">{s.v}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <StatementScroll />
