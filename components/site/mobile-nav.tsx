@@ -35,8 +35,8 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto border-l-0 bg-white p-0 text-ink sm:max-w-none [&>button]:hidden">
         <SheetTitle className="sr-only">Menu</SheetTitle>
-        <div className="sticky top-0 z-10 flex h-16 items-center justify-between bg-white px-3 md:h-[72px] md:px-5">
-          <Link href="/" onClick={() => setOpen(false)} className="flex h-12 items-center bg-ink px-4 text-white md:px-5" aria-label="American Polyfilm home">
+        <div className="shell sticky top-0 z-10 flex h-16 items-center justify-between bg-white md:h-[72px]">
+          <Link href="/" onClick={() => setOpen(false)} className="flex h-12 items-center text-ink" aria-label="American Polyfilm home">
             <ApiLockup className="w-[118px] md:w-[138px]" />
           </Link>
           <button
