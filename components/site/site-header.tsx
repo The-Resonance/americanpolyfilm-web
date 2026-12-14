@@ -25,7 +25,7 @@ export function SiteHeader() {
           <ApiLockup className="w-[118px] md:w-[138px]" />
         </Link>
         <DesktopNav />
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="pointer-events-auto flex items-center gap-2 lg:max-xl:hidden">
           <a
             href={contact.phoneHref}
             className="num hidden text-[0.8125rem] text-muted-foreground transition-colors hover:text-ink group-data-[over=true]/h:text-white/75 2xl:inline"

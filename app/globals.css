@@ -350,3 +350,7 @@ body.wireframe [data-wf-graphic]::after { content: attr(data-wf-graphic); positi
 .wfx .ix-state { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .wfx .ix-state small { color: #6b6b6b; font: 400 12px ui-monospace, Menlo, monospace; }
 .wfx .st { font: normal 500 11px ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; background: #f0f0f0; color: #555555; }
+
+/* No orphans: headings balance their lines, running text never leaves one word alone on the last line. */
+main h1, main h2, main h3, main h4 { text-wrap: balance; }
+main p, main li, main dd, main summary, footer p { text-wrap: pretty; }

@@ -47,12 +47,12 @@ export default function HomePage() {
       {/* Honest fit, from the copy doc */}
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
+          <Reveal className="lg:col-span-5">
             <h2 className="display text-balance text-[length:var(--fs-h2)] leading-[1.04]">
               We&apos;d rather tell you now than waste your week. <span className="text-muted-foreground/70">Either way, you&apos;ll know in a few minutes.</span>
             </h2>
           </Reveal>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7">
             <FitCheck
               good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
               notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
@@ -68,7 +68,7 @@ export default function HomePage() {
           <div aria-hidden className="photo-tint" />
         </div>
         <div className="flex flex-col justify-between bg-ice p-6 text-ink md:p-10">
-          <p className="display max-w-[14ch] text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
+          <p className="display max-w-[20ch] text-[length:var(--fs-h2)] leading-[1.04]">Everybody who works here is in quality.</p>
           <div className="mt-12">
             <div className="flex items-center gap-5 border-t border-ink/15 pt-8">
               <ApiMark className="w-24 shrink-0 text-brand" />

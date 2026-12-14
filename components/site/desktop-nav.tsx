@@ -32,7 +32,7 @@ export function DesktopNav() {
 
   return (
     <nav aria-label="Main" className="hidden flex-1 lg:block" onMouseLeave={release} onMouseEnter={hold}>
-      <ul className="pointer-events-auto ml-auto mr-1 flex h-12 w-fit items-center gap-1 bg-white px-2 shadow-[inset_0_0_0_1px_var(--border)]">
+      <ul className="pointer-events-auto ml-auto flex h-12 w-fit items-center gap-1 bg-white px-2 shadow-[inset_0_0_0_1px_var(--border)]">
         {nav.map((group) => {
           const current = group.items.some((k) => pathname?.startsWith(pages[k].href)) || pathname?.startsWith(group.href);
           return (
