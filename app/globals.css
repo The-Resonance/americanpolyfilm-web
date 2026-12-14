@@ -419,3 +419,6 @@ body.wireframe main .brand-preview img, body.wireframe main .brand-preview video
 body.wireframe main .brand-preview svg.lucide { visibility: visible !important; }
 /* A glyph on an electric blue tile: white lines, blue faces */
 .glyph-tile .iso { --iso-bg: var(--primary); --ink-foreground: #ffffff; --iso-accent: #ffffff; }
+@keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { [class*="animate-[blink"] { animation: none; } }
