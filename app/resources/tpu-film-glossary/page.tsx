@@ -26,7 +26,7 @@ const terms: { term: string; def: string }[] = [
   { term: "Polyether TPU", def: "A TPU grade that resists hydrolysis and stays flexible at low temperatures. It welds easily." },
   { term: "RF welding", def: "Joining film with radio frequency energy, which heats the film from inside. Common for bags, bladders and inflatables." },
   { term: "SDS", def: "Safety data sheet. It covers handling, storage and safety for a material." },
-  { term: "Shore A", def: "The durometer scale for flexible materials. We make film from 70 to 95 Shore A." },
+  { term: "Shore A", def: "The durometer scale for flexible materials. We make film on the Shore A scale." },
   { term: "Shore D", def: "The durometer scale for harder materials, past the top of Shore A. We don't make Shore D film." },
   { term: "Slitting", def: "Cutting a wide roll into narrower rolls. Widths under 6 inches are slit for us by a partner." },
   { term: "TDS", def: "Technical data sheet. It lists a grade's measured properties, such as hardness, tensile strength and density." },

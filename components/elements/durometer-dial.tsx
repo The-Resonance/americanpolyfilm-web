@@ -44,7 +44,7 @@ export function DurometerDial({ tone = "paper", className }: { tone?: "paper" | 
 
   return (
     <div ref={ref} className={cn("grid gap-8 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:items-end", className)}>
-      <svg viewBox="-24 0 368 196" className="block h-auto w-full max-w-[420px]" role="img" aria-label="Shore A dial. We run 70 to 95 Shore A.">
+      <svg viewBox="-24 0 368 196" className="block h-auto w-full max-w-[420px]" role="img" aria-label="Shore A dial. We work on the Shore A scale.">
         <path d={`M${CX - R} ${CY}A${R} ${R} 0 0 1 ${CX + R} ${CY}`} fill="none" strokeWidth="2" className={onInk ? "stroke-ink-line" : "stroke-border"} />
         <path d={`M${b0x} ${b0y}A${R} ${R} 0 0 1 ${b1x} ${b1y}`} fill="none" strokeWidth="10" className="stroke-brand" />
         <path d={ticks()} strokeWidth="1.25" className={onInk ? "stroke-ink-muted" : "stroke-foreground/55"} />

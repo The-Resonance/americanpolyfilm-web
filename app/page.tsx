@@ -20,7 +20,7 @@ import { Reveal } from "@/components/site/reveal";
 const faqs = [
   { q: "What's the minimum order?", a: "A standard production run starts around 1,500 to 2,000 lb. Your quote states the exact minimum for your spec.", href: pages.minimum.href },
   { q: "How fast do samples ship?", a: "In stock film ships within two business days. You get about two square yards, enough to run through your own process.", href: pages.firstOrder.href },
-  { q: "What hardness do you make?", a: "70 to 95 on the Shore A scale. Past that the scale switches to Shore D, and we don't make Shore D film.", href: pages.films.href },
+  { q: "What hardness do you make?", a: "We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not your supplier.", href: pages.films.href },
   { q: "How wide can the film be?", a: "Blown film runs up to about 100 inches wide on our lines. Under 6 inches, a slitting partner cuts it for you.", href: pages.films.href },
 ];
 
