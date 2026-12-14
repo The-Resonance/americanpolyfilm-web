@@ -6,9 +6,10 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 export type ProcessRow = { process: string; grades: { grade: string; note: string | null }[] };
 
 /**
- * The grade by process table, made for phones: pick a process from the chips
- * and its three grades show underneath, so nobody reads a four column table
- * sideways. A null note reads "Ask us". Desktop keeps the full table.
+ * The grade by process table, made for phones. One line of tabs in the site's
+ * mono label style that scrolls sideways if it has to, with an ink underline
+ * that slides to the chosen process. Under it, the three grades: the grade as
+ * a small label, what it does in plain text. A null note reads "Ask us".
  */
 export function ProcessPicker({ rows }: { rows: ProcessRow[] }) {
   const [active, setActive] = useState(0);
@@ -16,19 +17,34 @@ export function ProcessPicker({ rows }: { rows: ProcessRow[] }) {
   const row = rows[active];
   return (
     <div className="mt-10">
-      <div role="tablist" aria-label="Process" className="flex flex-wrap gap-2">
+      <div
+        role="tablist"
+        aria-label="Process"
+        className="-mx-[var(--gutter)] flex gap-6 overflow-x-auto border-b border-border px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         {rows.map((r, i) => (
           <button
             key={r.process}
             type="button"
             role="tab"
             aria-selected={i === active}
-            onClick={() => setActive(i)}
-            className={`h-10 border px-4 text-[0.875rem] transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.97] ${
-              i === active ? "border-ink bg-ink text-white" : "border-border text-ink"
+            onClick={(e) => {
+              setActive(i);
+              e.currentTarget.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
+            }}
+            className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.06em] transition-colors duration-200 ${
+              i === active ? "text-ink" : "text-muted-foreground"
             }`}
           >
             {r.process}
+            {i === active ? (
+              <motion.span
+                layoutId="process-underline"
+                aria-hidden
+                className="absolute inset-x-0 -bottom-px h-[2px] bg-ink"
+                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }}
+              />
+            ) : null}
           </button>
         ))}
       </div>
@@ -38,14 +54,13 @@ export function ProcessPicker({ rows }: { rows: ProcessRow[] }) {
           role="tabpanel"
           initial={reduce ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -4 }}
+          exit={reduce ? undefined : { opacity: 0 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 border-t border-ink"
         >
           {row.grades.map((g) => (
-            <div key={g.grade} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-border py-4">
-              <dt className="text-[0.9375rem]">{g.grade}</dt>
-              <dd className={g.note ? "text-[0.9375rem] leading-[1.5] text-muted-foreground" : "font-mono text-[0.8125rem] text-muted-foreground"}>{g.note ?? "Ask us"}</dd>
+            <div key={g.grade} className="border-b border-border py-5">
+              <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">{g.grade}</dt>
+              <dd className={`mt-2 text-[1.0625rem] leading-[1.45] ${g.note ? "text-ink" : "text-muted-foreground"}`}>{g.note ?? "Ask us"}</dd>
             </div>
           ))}
         </motion.dl>
