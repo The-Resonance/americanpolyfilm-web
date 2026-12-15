@@ -3,6 +3,7 @@ import { ActionLink, TextLink } from "@/components/site/action-link";
 import { pages, primaryCta } from "@/lib/site";
 import { SwapRoll } from "./word-swaps";
 import { sub, words } from "./data";
+import { SpinBadge } from "@/components/blocks/spin-badge";
 
 
 /*
@@ -23,11 +24,15 @@ export function H11Terminal() {
           <span className="-mt-[0.08em] mb-[0.05em] block"><SwapRoll words={words} className="font-mono text-[0.9em] tracking-[-0.045em]" /></span>
           made to order in the size you&nbsp;need.
         </h1>
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:gap-8 lg:self-stretch">
+          {/* Pete's badge from the design study, in the empty top of this column (desktop) */}
+          <SpinBadge className="hidden lg:grid lg:self-end" />
+          <div>
           <p className="max-w-[46ch] text-[1.0625rem] leading-[1.55] text-muted-foreground">{sub}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
             <ActionLink href={pages.spec.href} tone="ink">{primaryCta.label}</ActionLink>
             <TextLink href={pages.checklist.href}>Download the spec checklist</TextLink>
+          </div>
           </div>
         </div>
       </div>

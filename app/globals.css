@@ -156,7 +156,7 @@
   .display {
     font-family: var(--font-telegraf), "Helvetica Neue", Arial, sans-serif;
     font-weight: 400;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em; /* the design study's tracking for PP Telegraf (-3.3px at 110px) */
     line-height: 1.02;
     text-wrap: balance;
   }
@@ -450,3 +450,8 @@ body.wireframe main img[data-keep-img], body.wireframe main video[data-keep-img]
 /* Comment mode: a crosshair everywhere, the comment buttons excepted */
 html.wf-commenting, html.wf-commenting * { cursor: crosshair !important; }
 html.wf-commenting .wf-comments button { cursor: pointer !important; }
+
+/* Brand type: PP Telegraf comes in Regular here, IBM Plex Mono in Regular and Medium. Never fake a bold,
+   and table headers stay Regular instead of jumping to the Ultrabold file. */
+body { font-synthesis-weight: none; }
+main th { font-weight: 400; }

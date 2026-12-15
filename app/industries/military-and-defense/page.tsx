@@ -15,6 +15,7 @@ export default function DefensePage() {
   return (
     <>
       <PageIntro
+        variant="split"
         crumbs={crumbs("industries")}
         question={pages.defense.question}
         title="U.S. made TPU film for defense programs."

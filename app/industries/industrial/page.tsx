@@ -23,6 +23,7 @@ export default function IndustrialPage() {
   return (
     <>
       <PageIntro
+        variant="split"
         crumbs={crumbs("industries")}
         question={pages.industrial.question}
         title="Tough TPU films ready for whatever you throw at them."

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu as MenuIcon, Phone, X } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { contact, industryImages, nav, pages, primaryCta } from "@/lib/site";
+import { contact, industryImages, menuLine, nav, pages, primaryCta } from "@/lib/site";
 import { ApiLockup } from "./logo";
 import { ActionLink } from "./action-link";
 import { Disclosure } from "./disclosure";
@@ -83,7 +83,7 @@ export function MobileNav() {
                         <Link
                           href={pages[k].href}
                           aria-current={pathname === pages[k].href ? "page" : undefined}
-                          className="group/l flex items-start gap-4 py-2.5 transition-[opacity,transform] duration-150 active:scale-[0.985] active:opacity-70"
+                          className={`group/l flex ${group.titlesOnly ? "items-center" : "items-start"} gap-4 py-2.5 transition-[opacity,transform] duration-150 active:scale-[0.985] active:opacity-70`}
                         >
                           {img ? (
                             <span className="relative block size-12 shrink-0 overflow-hidden bg-ice">
@@ -94,7 +94,7 @@ export function MobileNav() {
                           ) : null}
                           <span className="flex flex-col gap-0.5">
                             <span className="text-[1.0625rem] group-aria-[current=page]/l:text-primary">{pages[k].title}</span>
-                            <span className="text-[0.875rem] leading-snug text-muted-foreground">{pages[k].question}</span>
+                            {group.titlesOnly ? null : <span className="text-[0.875rem] leading-snug text-muted-foreground">{menuLine[k] ?? pages[k].question}</span>}
                           </span>
                         </Link>
                       </motion.li>

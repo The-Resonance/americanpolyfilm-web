@@ -10,10 +10,10 @@ import type { PageKey } from "@/lib/site";
  */
 export const answers: Partial<Record<PageKey, string>> = {
   films: "You tell us what the film needs to do. We'll match a film and send samples, usually within two days.",
-  matte: "The finish isn't the only difference. Flat die film can be made without processing aids, and that makes it possible to use film where blown film can't go.",
+  matte: "The finish isn't the only difference. Flat die film can be made without processing aids, and that could make it the right fit for your project.",
   quality: "At some point, someone on your team is going to ask, “Who are these guys?” Here's what to tell them.",
   spec: "Only your name and work email are required, so leave blank anything you don't know yet. We'll tell you the price, the ship date, and the minimum.",
-  processing: "Polyester is RF and ultrasonic weldable and acts as an adhesive when heated. Polyether welds easily and is easy to laminate. Then test a sample on your own equipment.",
+  processing: "Polyester is RF and ultrasonic weldable and acts as an adhesive when heated. Polyether welds easily and is easy to laminate. You can test samples on your own equipment.",
   minimum: "Every order is extruded to order for your program, and each run has setup costs whatever its size, so the minimum keeps a run worth making. If you need less, start with a sample and ask.",
   checklist: "Ten lines. You won't know all of them on a new project. Mark the rest as not yet, so nobody mistakes a guess for a requirement.",
   firstOrder: "You send a PO, which fixes the spec. We extrude your film to order, and it ships on the date your quote states. It arrives on that date plus your carrier's transit time.",

@@ -59,6 +59,21 @@ export const pages = {
 
 export type PageKey = keyof typeof pages;
 
+/**
+ * The line under each industry in the menus: that industry page's own headline
+ * (John: the menu should match the copy on each industry page, not filler).
+ * Other pages show their sitemap question. Change it here when a headline changes.
+ */
+export const menuLine: Partial<Record<PageKey, string>> = {
+  medical: "Medical TPU film, made in the U.S. to your spec.",
+  industrial: "Tough TPU films ready for whatever you throw at them.",
+  textiles: "TPU film for laminating and bonding fabric.",
+  outdoor: "TPU film for gear that gets worn hard.",
+  inflatables: "TPU film for inflatables. Start with what's inside.",
+  defense: "U.S. made TPU film for defense programs.",
+  filmFinder: "Which TPU film is best for me?",
+};
+
 export const industryKeys = ["medical", "industrial", "textiles", "outdoor", "inflatables", "defense"] as const satisfies readonly PageKey[];
 
 export const industryImages: Record<(typeof industryKeys)[number], { src: string; alt: string }> = {
@@ -75,15 +90,18 @@ export type NavGroup = {
   href: string;
   blurb: string;
   items: PageKey[];
+  /** Show only the page titles, no line under each (John: Company menu). */
+  titlesOnly?: boolean;
 };
 
 export const nav: NavGroup[] = [
   { label: "Industries", href: "/industries", blurb: "Film for products where other materials didn't work.", items: ["medical", "industrial", "textiles", "outdoor", "inflatables", "defense"] },
   { label: "Films", href: "/films", blurb: "Made to your thickness, width, hardness and color.", items: ["films", "matte", "processing"] },
   { label: "Compare", href: "/compare", blurb: "The questions to ask any TPU film supplier.", items: ["compare", "bigVsMto", "argotec"] },
-  { label: "Ordering", href: "/pricing", blurb: "Minimums, lead times and what happens after yes.", items: ["pricing", "minimum", "leadTime", "sizeFirst", "firstOrder"] },
-  { label: "Resources", href: "/resources", blurb: "Free tools and guides to finish your spec.", items: ["filmFinder", "supplierPacket", "checklist", "pilotRun", "tpuVsOther", "secondSource", "glossary", "faq"] },
-  { label: "Company", href: "/company", blurb: "Family owned, and still answering the phone.", items: ["company", "quality", "customers", "contact"] },
+  { label: "Ordering", href: "/pricing", blurb: "Minimums, lead times and what happens after yes.", items: ["pricing", "minimum", "leadTime", "sizeFirst", "firstOrder", "faq"] },
+  // John: narrow Resources to the film finder, the supplier packet and the glossary; FAQs live under Ordering.
+  { label: "Resources", href: "/resources", blurb: "Free tools and guides to help you bring your project to life", items: ["filmFinder", "supplierPacket", "glossary"] },
+  { label: "Company", href: "/company", blurb: "Family owned, and still answering the phone.", items: ["company", "quality", "customers", "contact"], titlesOnly: true },
 ];
 
 export const facts = {
