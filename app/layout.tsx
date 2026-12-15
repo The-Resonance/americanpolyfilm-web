@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Placeholders } from "@/components/wireframe/placeholders";
@@ -54,7 +55,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ReviewBar />
         <SiteHeader />
         <main id="main" className="min-h-[60dvh]">
-          {children}
+          {/* A plain crossfade between pages (the browser's View Transitions, no extra DOM). */}
+          <ViewTransition>{children}</ViewTransition>
         </main>
         <ClosingCta />
         <SiteFooter />

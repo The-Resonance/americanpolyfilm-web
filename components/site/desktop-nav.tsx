@@ -3,14 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { industryImages, nav, pages, type NavGroup, type PageKey } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const noop = () => () => {};
+
 export function DesktopNav() {
   const pathname = usePathname();
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
   const [state, setState] = useState<{ label: string; path: string | null } | null>(null);
   const open = state && state.path === pathname ? state.label : null;
   const setOpen = (label: string | null) => setState(label ? { label, path: pathname } : null);
@@ -57,6 +61,26 @@ export function DesktopNav() {
         })}
       </ul>
 
+      {/* The page dims behind the open menu so the panel reads as its own layer.
+          Rendered on <body>: the header's wireframe filter would trap a fixed layer inside it. */}
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {active ? (
+                <motion.span
+                  key="scrim"
+                  aria-hidden
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                  transition={{ duration: 0.2 }}
+                  className="pointer-events-none fixed inset-0 z-30 bg-ink/30"
+                />
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
       <AnimatePresence>
         {active ? (
           <motion.div
@@ -68,11 +92,12 @@ export function DesktopNav() {
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             /* The menu fills the bar's full height and the panel hangs right off its bottom
                edge, so the pointer never leaves the menu on its way down. */
-            className="absolute top-full"
-            style={{ left: "max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)))", right: "max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)))" }}
+            className="absolute inset-x-0 top-full"
           >
-            <div className="border border-t-0 border-border bg-white text-ink shadow-[0_30px_50px_-30px_rgba(2,14,29,0.35)]">
-              <Panel group={active} pathname={pathname ?? ""} />
+            <div className="border-b border-border bg-white text-ink shadow-[0_24px_40px_-24px_rgba(2,14,29,0.35)]">
+              <div className="shell">
+                <Panel group={active} pathname={pathname ?? ""} />
+              </div>
             </div>
           </motion.div>
         ) : null}
@@ -84,7 +109,7 @@ export function DesktopNav() {
 function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
   const isIndustries = group.label === "Industries";
   return (
-    <div className="grid grid-cols-12 gap-10 p-8">
+    <div className="grid grid-cols-12 gap-10 py-10">
       <div className="col-span-3 flex flex-col justify-between">
         <div>
           <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">{group.label}</p>
@@ -115,7 +140,7 @@ function PanelItem({ k, withImage, current }: { k: PageKey; withImage: boolean; 
           </span>
         ) : null}
         <span className="flex flex-col gap-0.5">
-          <span className="text-[0.9375rem] transition-colors group-hover:text-primary">{page.title}</span>
+          <span className="text-[0.9375rem] underline decoration-transparent decoration-1 underline-offset-4 transition-[color,text-decoration-color] group-hover:text-primary group-hover:decoration-current">{page.title}</span>
           <span className="text-[0.8125rem] leading-snug text-muted-foreground">{page.question}</span>
         </span>
       </Link>

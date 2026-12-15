@@ -42,19 +42,19 @@ export function ActionLink({
     </>
   );
   const cls = cn(
-    "group inline-flex items-stretch gap-[2px] whitespace-nowrap tracking-[-0.01em] active:translate-y-px",
+    "action-link group inline-flex items-stretch gap-[2px] whitespace-nowrap tracking-[-0.01em] active:translate-y-px",
     size === "sm" ? "h-10 text-[0.875rem]" : size === "md" ? "h-12 text-[0.875rem]" : "h-14 text-base",
     className,
   );
   if (external) {
     return (
-      <a href={href} className={cls} target="_blank" rel="noreferrer">
+      <a href={href} data-tone={tone} className={cls} target="_blank" rel="noreferrer">
         {body}
       </a>
     );
   }
   return (
-    <Link href={href} className={cls}>
+    <Link href={href} data-tone={tone} className={cls}>
       {body}
     </Link>
   );

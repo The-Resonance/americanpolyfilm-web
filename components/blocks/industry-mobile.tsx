@@ -46,7 +46,7 @@ export function MobilePicker() {
               aria-selected={on}
               aria-controls="industry-mobile-panel"
               onClick={() => setActive(k)}
-              className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.06em] transition-colors duration-200 ${on ? "text-ink" : "text-muted-foreground"}`}
+              className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.06em] transition-colors duration-200 ${on ? "text-ink" : "text-muted-foreground hover:text-ink"}`}
             >
               {pages[k].title}
               {on ? (

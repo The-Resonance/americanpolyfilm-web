@@ -33,7 +33,7 @@ export function TabTable({ rows, label, defaultIndex = 0, className = "mt-10" }:
               e.currentTarget.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
             }}
             className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.06em] transition-colors duration-200 ${
-              i === active ? "text-ink" : "text-muted-foreground"
+              i === active ? "text-ink" : "text-muted-foreground hover:text-ink"
             }`}
           >
             {r.tab}

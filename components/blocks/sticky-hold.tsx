@@ -19,9 +19,12 @@ export function StickyHold({ children, className }: { children: React.ReactNode;
       // which would move a held section, so the hold only runs on desktop.
       if (!desk.matches) {
         el.style.top = "";
+        el.style.removeProperty("--hold-h");
         return;
       }
       const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+      // The space under the header, so the section inside can size itself to the screen.
+      el.style.setProperty("--hold-h", `${Math.round(window.innerHeight - header)}px`);
       const top = Math.min(header, window.innerHeight - el.offsetHeight);
       el.style.top = `${Math.round(top)}px`;
     };

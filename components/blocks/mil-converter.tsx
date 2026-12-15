@@ -108,7 +108,7 @@ export function MilConverter() {
               aria-pressed={target === p}
               className={cn(
                 "num h-9 min-w-11 border px-2 font-mono text-[0.75rem] transition-colors duration-300",
-                target === p ? "border-[var(--iso-text)] bg-[var(--iso-text)] text-[var(--iso-bg)]" : "border-[var(--iso-faint)] text-[var(--iso-muted)] hover:border-[var(--iso-text)]",
+                target === p ? "border-[var(--iso-text)] bg-[var(--iso-text)] text-[var(--iso-bg)]" : "border-[var(--iso-faint)] text-[var(--iso-muted)] hover:border-[var(--iso-text)] hover:text-[var(--iso-text)]",
               )}
             >
               {p}
