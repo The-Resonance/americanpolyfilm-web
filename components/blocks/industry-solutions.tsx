@@ -25,7 +25,7 @@ export const industryData: Record<Key, { icon: typeof Factory; title: string; le
   industrial: {
     icon: Factory,
     title: "Tough TPU film, with the additives built in.",
-    lede: "Flame retardant, UV protection, antimicrobial and custom color are mixed into the film as it's made. Nothing is coated on afterward.",
+    lede: "Flame retardant, UV protection, antimicrobial and custom colors. Made for whatever you need.",
     uses: ["Flame retardant", "UV protection", "Antimicrobial", "Color and color matching", "Permanent static dissipative film, formulated into the compound."],
   },
   textiles: {

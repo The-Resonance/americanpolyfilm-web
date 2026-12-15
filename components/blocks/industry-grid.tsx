@@ -1,72 +1,49 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { industryImages, industryKeys, pages } from "@/lib/site";
-import { ApiLockup } from "@/components/site/logo";
-import { cn } from "@/lib/utils";
-
-const lines: Record<(typeof industryKeys)[number], string> = {
-  medical: "Drapes, covers, wound care and other products used once and thrown away.",
-  industrial: "Flame retardant, UV stable and color matched film for tough jobs.",
-  textiles: "Film for laminating and bonding fabric.",
-  outdoor: "Seams, bonded layers and protective garments.",
-  inflatables: "Film chosen for what it has to hold.",
-  defense: "Made in the U.S. for programs that need domestic supply.",
-};
-
-type Key = (typeof industryKeys)[number];
+import { industryData } from "@/components/blocks/industry-solutions";
+import { Reveal } from "@/components/site/reveal";
 
 /**
- * The brand grid from the Melt Strength boards, used for the industries:
- * square cells with no gaps and no borders. An ice cell carries the heading,
- * the six industries are photo cells, and two brand cells (the lockup on
- * electric blue, a film macro on navy) set the rhythm on large screens.
+ * Every industry at once, as a listing grid (Alex's feedback, agreed by John:
+ * no tabs to click through). Each card is the industry's photo, its name, its
+ * headline and lede, and a link to its page. Three across on desktop, two on
+ * tablet, one on phones. Cards in a row share one height so their bottom lines
+ * align.
  */
 export function IndustryGrid() {
-  const cell = "relative aspect-[4/3] overflow-hidden md:aspect-square";
-  const order: (Key | "lockup" | "film")[] = ["medical", "industrial", "textiles", "lockup", "outdoor", "inflatables", "film", "defense"];
-
   return (
-    <section aria-labelledby="industries-heading" className="grid md:grid-cols-2 lg:grid-cols-3">
-      <div className={cn(cell, "flex flex-col justify-between bg-ice p-6 text-ink md:col-span-2 md:aspect-auto md:min-h-[22rem] lg:col-span-1 lg:aspect-square md:p-10")}>
-        <h2 id="industries-heading" className="display max-w-[11ch] text-[length:var(--fs-h2)] leading-[1.04]">
-          Where our film ends up.
-        </h2>
-        <div className="mt-8">
-          <p className="max-w-[36ch] leading-[1.55] text-ink/70">Most of it goes into single use medical products. The rest ends up in jackets, inflatables and industrial parts.</p>
-          <Link href={pages.industries.href} className="mt-6 inline-block text-primary underline decoration-1 underline-offset-[5px]">
-            All industries
-          </Link>
-        </div>
-      </div>
-
-      {order.map((k) => {
-        if (k === "lockup") {
-          return (
-            <div key={k} aria-hidden className={cn(cell, "hidden place-items-center bg-brand text-white lg:grid")}>
-              <ApiLockup className="w-[56%]" />
-            </div>
-          );
-        }
-        if (k === "film") {
-          return (
-            <div key={k} aria-hidden className={cn(cell, "hidden bg-ink lg:block")}>
-              <Image src="/media/film-deep.webp" alt="" fill sizes="33vw" className="object-cover" />
-            </div>
-          );
-        }
-        const img = industryImages[k];
+    <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
+      {industryKeys.map((k, i) => {
+        const d = industryData[k];
         return (
-          <Link key={k} href={pages[k].href} className={cn(cell, "group block bg-ink text-white")}>
-            <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="photo-grade object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
-            <div aria-hidden className="photo-tint" />
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,14,29,0)_45%,rgba(2,14,29,0.78)_100%)]" />
-            <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-              <p className="display text-[length:var(--fs-h3)] leading-[1.15] decoration-1 underline-offset-[0.18em] group-hover:underline group-focus-visible:underline">{pages[k].title}</p>
-              <p className="mt-2 max-w-[34ch] text-[0.9375rem] leading-[1.5] text-white/80">{lines[k]}</p>
-            </div>
-          </Link>
+          <Reveal as="li" key={k} delay={(i % 3) * 0.05} className="flex">
+            <Link href={pages[k].href} className="group flex w-full flex-col">
+              <span className="relative block aspect-[4/3] overflow-hidden bg-muted">
+                <Image
+                  src={industryImages[k].src}
+                  alt={industryImages[k].alt}
+                  fill
+                  sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </span>
+              <span className="mt-6 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted-foreground">{pages[k].title}</span>
+              <span className="display mt-3 block text-pretty text-[1.5rem] leading-[1.15] md:text-[1.625rem]">{d.title}</span>
+              <span className="mt-3 block max-w-[46ch] flex-1 text-[0.9375rem] leading-[1.55] text-muted-foreground">{d.lede}</span>
+              <span className="mt-6 flex items-center justify-between border-t border-border pt-4 text-[0.9375rem]">
+                <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">Learn more</span>
+                <span data-keep-icon className="grid size-9 place-items-center border border-border transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+                  <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.5} />
+                </span>
+              </span>
+            </Link>
+          </Reveal>
         );
       })}
-    </section>
+    </ul>
   );
 }

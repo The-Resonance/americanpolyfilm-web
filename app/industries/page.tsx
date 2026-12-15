@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
-import { MobilePicker as IndustryPicker } from "@/components/blocks/industry-mobile";
+import { IndustryGrid } from "@/components/blocks/industry-grid";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 
@@ -18,7 +18,7 @@ export default function IndustriesPage() {
         lede="When your other options fail, TPU film can stretch, seal, and hold up to whatever your design needs."
       />
       <Section className="pt-0 md:pt-0">
-        <IndustryPicker />
+        <IndustryGrid />
       </Section>
       <Section tone="ink">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
@@ -39,7 +39,7 @@ export default function IndustriesPage() {
           </ol>
         </div>
       </Section>
-      <CtaBand title="Describe your application." body="Only your name and work email are required. A person replies within one business day." action="Describe your application" />
+      <CtaBand title="Describe your application." body="A person replies within one business day." action="Describe your application" />
       <Related keys={["films", "checklist", "compare"]} />
     </>
   );
