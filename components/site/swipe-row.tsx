@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
  * A row you swipe on phones, with two square arrows under it on the left that
  * grey out at either end. From tablet up the list takes the layout its
  * listClassName gives it (usually a grid) and the arrows are gone.
+ *
+ * The row only ever moves sideways: overflow-y is hidden so a diagonal drag
+ * (or cards still fading in) can't scroll it up and leave it out of place.
  */
 export function SwipeRow({
   children,
@@ -57,7 +60,7 @@ export function SwipeRow({
 
   return (
     <div>
-      <ul ref={track} aria-label={label} className={cn("flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", listClassName)}>
+      <ul ref={track} aria-label={label} className={cn("flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", listClassName)}>
         {children}
       </ul>
       <div className={cn("mt-6 flex gap-2 md:hidden", controlsClassName)}>

@@ -6,21 +6,25 @@ import { ArrowRight } from "lucide-react";
 import { industryImages, industryKeys, pages } from "@/lib/site";
 import { industryData } from "@/components/blocks/industry-solutions";
 import { Reveal } from "@/components/site/reveal";
+import { SwipeRow } from "@/components/site/swipe-row";
 
 /**
  * Every industry at once, as a listing grid (Alex's feedback, agreed by John:
  * no tabs to click through). Each card is the industry's photo, its name, its
  * headline and lede, and a link to its page. Three across on desktop, two on
- * tablet, one on phones. Cards in a row share one height so their bottom lines
+ * tablet; on phones a swipe row with arrows, like the site's other carousels. Cards in a row share one height so their bottom lines
  * align.
  */
 export function IndustryGrid() {
   return (
-    <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
+    <SwipeRow
+      label="Industries"
+      listClassName="-mx-[var(--gutter)] scroll-px-[var(--gutter)] gap-4 px-[var(--gutter)] md:mx-0 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-12 md:overflow-visible md:px-0 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16"
+    >
       {industryKeys.map((k, i) => {
         const d = industryData[k];
         return (
-          <Reveal as="li" key={k} delay={(i % 3) * 0.05} className="flex">
+          <Reveal as="li" key={k} delay={(i % 3) * 0.05} className="flex w-[84%] shrink-0 snap-start md:w-auto">
             <Link href={pages[k].href} className="group flex w-full flex-col">
               <span className="relative block aspect-[4/3] overflow-hidden bg-muted">
                 <Image
@@ -44,6 +48,6 @@ export function IndustryGrid() {
           </Reveal>
         );
       })}
-    </ul>
+    </SwipeRow>
   );
 }

@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Matte TPU film", description: pages.
 const diffs = [
   { k: "A matte finish", v: "Blown film has a slight sheen. Flat die film doesn't." },
   { k: "No processing aids", v: "Some medical uses, such as vacuum formed packaging, require that." },
-  { k: "Up to 36 inches wide", v: "Wider than that, and blown film is your answer." },
+  { k: "Up to 36 inches wide", v: "Wider than that, and blown film is your\u00a0answer." },
 ];
 
 export default function MattePage() {
