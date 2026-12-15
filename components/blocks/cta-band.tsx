@@ -18,7 +18,8 @@ export function CtaBand({
 }: {
   title: React.ReactNode;
   body?: React.ReactNode;
-  action?: string;
+  /** null leaves the button out: the same band, for a note that asks nothing yet */
+  action?: string | null;
   secondary?: { label: string; href: string };
   tone?: "paper" | "blue";
 }) {
@@ -27,17 +28,21 @@ export function CtaBand({
   return (
     <section className={cn(blue ? "on-brand bg-primary text-primary-foreground" : "")}>
       <div className="shell">
-        <Reveal className={cn("grid gap-8 py-16 md:grid-cols-12 md:items-end md:py-20", !blue && "border-t border-foreground")}>
-          <div className="md:col-span-7">
+        <Reveal className={cn("grid gap-8 py-16 md:grid-cols-12 md:items-end md:py-20", !blue && "cta-rule border-t border-border")}>
+          <div className={action === null && !secondary ? "md:col-span-10" : "md:col-span-7"}>
             <h2 className="display text-[length:var(--step-4)]">{title}</h2>
             {body ? <p className={cn("measure mt-4 text-[1.0625rem] leading-[1.6]", blue ? "text-brand-foreground/90" : "text-muted-foreground")}>{body}</p> : null}
           </div>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-5 md:justify-end">
-            <ActionLink href={primaryCta.href} tone={blue ? "ink" : "primary"} size="lg">
-              {action}
-            </ActionLink>
-            {secondary ? <TextLink href={secondary.href} className={blue ? "text-brand-foreground" : ""}>{secondary.label}</TextLink> : null}
-          </div>
+          {action === null && !secondary ? null : (
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-5 md:justify-end">
+              {action === null ? null : (
+                <ActionLink href={primaryCta.href} tone={blue ? "ink" : "primary"} size="lg">
+                  {action}
+                </ActionLink>
+              )}
+              {secondary ? <TextLink href={secondary.href} className={blue ? "text-brand-foreground" : ""}>{secondary.label}</TextLink> : null}
+            </div>
+          )}
         </Reveal>
       </div>
     </section>

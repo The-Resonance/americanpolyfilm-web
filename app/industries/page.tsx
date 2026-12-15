@@ -20,18 +20,18 @@ export default function IndustriesPage() {
       <Section className="pt-0 md:pt-0">
         <IndustryGrid />
       </Section>
-      <Section tone="ink">
+      <Section tone="card">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <SectionHeading
             className="lg:col-span-7"
             size="lg"
-            muted="text-ink-muted"
+           
             title="Don't see your industry?"
             intro="Tell us three things: what the film does, what it touches and what it has to survive. That's usually enough to know within a few minutes whether we can help. If we can't, we'll tell you."
           />
           <ol className="lg:col-span-4 lg:col-start-9">
             {["What it does", "What it touches", "What it has to survive"].map((t, i) => (
-              <li key={t} className="flex items-baseline gap-5 border-t border-ink-line py-4">
+              <li key={t} className="flex items-baseline gap-5 border-t border-border py-4">
                 <span className="num font-mono text-primary">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[length:var(--fs-lead)] font-medium">{t}</span>
               </li>

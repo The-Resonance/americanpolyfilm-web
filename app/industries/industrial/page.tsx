@@ -41,8 +41,8 @@ export default function IndustrialPage() {
               {"confirm" in a ? <p className="mt-3"><Confirm q={a.confirm as number} /></p> : null}
             </Reveal>
           ))}
-          <li className="on-ink hidden flex-col justify-end bg-ink p-8 text-ink-foreground md:p-10 xl:flex">
-            <p className="text-[1.0625rem] leading-[1.55] text-ink-muted">Need a property that isn&apos;t here? Tell us the test it has to pass.</p>
+          <li className="hidden flex-col justify-end bg-card p-8 md:p-10 xl:flex">
+            <p className="text-[1.0625rem] leading-[1.55] text-muted-foreground">Need a property that isn&apos;t here? Tell us the test it has to pass.</p>
           </li>
         </ul>
       </Section>

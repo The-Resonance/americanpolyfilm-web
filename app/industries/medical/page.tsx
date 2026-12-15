@@ -68,10 +68,9 @@ export default function MedicalPage() {
         </div>
       </Section>
 
-      <Section tone="ink">
-        <SectionHeading muted="text-ink-muted" title="How medical projects usually go." intro="Biocompatibility testing takes as long as it takes. We'll be ready when you are." />
+      <Section tone="card">
+        <SectionHeading title="How medical projects usually go." intro="Biocompatibility testing takes as long as it takes. We'll be ready when you are." />
         <Steps
-          tone="ink"
           className="mt-14"
           steps={[
             { title: "Your R&D team tells us what the film needs to do." },

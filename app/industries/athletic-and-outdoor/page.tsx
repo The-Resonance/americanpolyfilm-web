@@ -34,14 +34,14 @@ export default function OutdoorPage() {
         </ul>
       </Section>
 
-      <section className="on-ink bg-ink text-ink-foreground">
+      <section className="bg-card">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[360px]">
             <Image src="/media/roller-blue.webp" alt="TPU film running over a blue roller" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="bleed-r py-20 md:py-28 lg:pl-16">
             <h2 className="display max-w-[20ch] text-[length:var(--fs-h2)]">One of our favorite projects started with a phone call.</h2>
-            <p className="mt-8 max-w-xl text-[1.0625rem] leading-[1.6] text-ink-muted">
+            <p className="mt-8 max-w-xl text-[1.0625rem] leading-[1.6] text-muted-foreground">
               An apparel brand was moving production from overseas to the U.S. Instead of a spec sheet, they sent us the product they were already making. We worked out a matching film, samples went back and forth, and today that product is on shelves at major national retailers.
             </p>
           </div>

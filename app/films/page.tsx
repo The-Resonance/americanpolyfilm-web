@@ -6,8 +6,6 @@ import { DataTable } from "@/components/blocks/data-table";
 import { TabTable } from "@/components/blocks/tab-table";
 import { SpecGrid } from "@/components/blocks/spec-grid";
 import { LoopVideo } from "@/components/blocks/loop-video";
-import { DurometerScene } from "@/components/illustrations/durometer-scene";
-import { RollScene } from "@/components/illustrations/roll-scene";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { ActionLink, TextLink } from "@/components/site/action-link";
@@ -118,25 +116,27 @@ export default function FilmsPage() {
               </div>
             </dl>
           </div>
-          <DurometerScene className="lg:col-span-7 lg:col-start-6" />
+          <div data-wf-graphic="Illustration: durometer" role="img" aria-label="Illustration placeholder: durometer" className="aspect-[16/10] w-full bg-muted lg:col-span-7 lg:col-start-6" />
         </div>
       </Section>
 
       <Section id="sizes">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-12 lg:grid-cols-12">
           <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. If you need it narrower than 6 inches, we have a trusted partner who cuts it down for you." />
-          <RollScene className="lg:col-span-7 lg:col-start-6" />
+          <div data-wf-graphic="Illustration: roll of film, width and gauge" role="img" aria-label="Illustration placeholder: roll of film, width and gauge" className="aspect-[16/10] w-full bg-muted lg:col-span-7 lg:col-start-6" />
         </div>
       </Section>
 
-      <Section className="pt-0 md:pt-0">
-        {/* John: "What we don't do" is cut; UV protection stays as its own row. */}
-        <Reveal className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-          <h2 className="display text-[length:var(--step-3)] lg:col-span-4">UV protection two ways</h2>
-          <p className="max-w-[58ch] text-[1.0625rem] leading-[1.65] text-muted-foreground lg:col-span-8">
-            You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable and needs no additive.
-          </p>
-        </Reveal>
+      <Section tone="card">
+        {/* John: "What we don't do" is cut; UV protection stays, as the third card after hardness and sizes. Illustrations are placeholders for now. */}
+        <div className="grid gap-12 lg:grid-cols-12">
+          <SectionHeading
+            className="lg:col-span-4"
+            title="UV protection two ways"
+            intro="You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable and needs no additive."
+          />
+          <div data-wf-graphic="Illustration: UV additive and aliphatic film" role="img" aria-label="Illustration placeholder: UV additive and aliphatic film" className="aspect-[16/10] w-full bg-muted lg:col-span-7 lg:col-start-6" />
+        </div>
       </Section>
 
       <CtaBand title="Tell us what you need film to do." body="We'll match a film and send samples, usually within two days." action={primaryCta.label} secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />

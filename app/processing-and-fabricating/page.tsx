@@ -83,10 +83,9 @@ export default function ProcessingPage() {
         </div>
       </Section>
 
-      <Section tone="ink">
-        <SectionHeading muted="text-ink-muted" title="Before you run production." intro="There is no substitute for real world testing." />
+      <Section tone="card">
+        <SectionHeading title="Before you run production." intro="There is no substitute for real world testing." />
         <Steps
-          tone="ink"
           className="mt-14"
           steps={[
             { title: "Get a sample", body: "In stock film ships within two business days. About two square yards." },
