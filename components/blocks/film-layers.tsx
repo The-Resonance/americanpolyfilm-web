@@ -26,7 +26,7 @@ export function FilmLayers() {
           <SwipeRow label="The three layers" listClassName="-mx-[var(--gutter)] scroll-px-[var(--gutter)] gap-4 px-[var(--gutter)] pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
           {layers.map((l, i) => (
             <Reveal as="li" key={l.n} delay={i * 0.06} className="flex w-[82%] shrink-0 snap-start flex-col md:w-auto">
-              <LayerArt name={l.art} alt={l.alt} still />
+              <LayerArt name={l.art} alt={l.alt} />
               <div className="grid flex-1 content-start gap-2 border-b border-border py-5">
                 <span className={`num font-mono text-[0.6875rem] tracking-[0.06em] ${l.film ? "text-brand" : "text-muted-foreground"}`}>{l.n}</span>
                 <span className={`display text-[1.25rem] leading-[1.2] ${l.film ? "text-brand" : ""}`}>{l.label}</span>
