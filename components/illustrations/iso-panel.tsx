@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   id: string;
-  title: string;
+  title?: string;
   sub?: string;
   label: string;
   viewBox: string;

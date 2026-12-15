@@ -6,7 +6,6 @@ import { FactRows } from "@/components/blocks/fact-rows";
 import { Steps } from "@/components/blocks/steps";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
-import { Statement } from "@/components/blocks/statement";
 
 export const metadata: Metadata = { title: "Made to order lead time", description: pages.leadTime.question };
 
@@ -22,11 +21,11 @@ export default function LeadTimePage() {
         media={{ src: "/media/rolls-tall.webp", alt: "Rolls of finished film stacked and ready to ship", priority: true }}
       />
 
-      <Section tone="ink">
-        <p className="label text-ink-muted">Why the date comes on the quote</p>
-        <Statement className="mt-6">A number on a web page can&apos;t know your spec, or the runs already scheduled ahead of it.</Statement>
-        <p className="mt-8 max-w-[56ch] text-[1.0625rem] leading-[1.65] text-ink-muted">That&apos;s why every quote carries a ship date for that order. Plan your build around it.</p>
-      </Section>
+      <CtaBand
+        action={null}
+        title="A number on a web page can't know your spec, or the runs already scheduled ahead of it."
+        body="That's why every quote carries a ship date for that order. Plan your build around it."
+      />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">

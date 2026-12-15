@@ -44,18 +44,11 @@ export default function PricingPage() {
         </dl>
       </Section>
 
-      <Section tone="ink">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <p className="label text-ink-muted lg:col-span-3">Before the full quote</p>
-          <div className="lg:col-span-8">
-            <h2 className="display text-[length:var(--fs-h2)]">Ask for a budgetary figure.</h2>
-            <p className="mt-6 max-w-[58ch] text-[1.0625rem] leading-[1.65] text-ink-muted">
-              Send the grade, a rough gauge and width, and a yearly volume, and say it&apos;s for a budget. Treat it as a planning number. The quote states the
-              price, the minimum and the ship date for your exact spec, and that&apos;s the number to order against.
-            </p>
-          </div>
-        </div>
-      </Section>
+      <CtaBand
+        action={null}
+        title="Ask for a budgetary figure."
+        body="Send the grade, a rough gauge and width, and a yearly volume, and say it's for a budget. Treat it as a planning number. The quote states the price, the minimum and the ship date for your exact spec, and that's the number to order against."
+      />
 
       <CtaBand title="Get the number for your spec." secondary={{ label: "What's the minimum?", href: pages.minimum.href }} />
       <Related keys={["minimum", "sizeFirst", "spec"]} />

@@ -23,12 +23,12 @@ export default function DefensePage() {
         media={{ src: "/media/rolls-crop.webp", alt: "Finished rolls of heavy gauge TPU film", priority: true }}
       />
 
-      <Section tone="ink">
+      <Section tone="card">
         <div className="grid gap-12 lg:grid-cols-12">
-          <p className="label text-ink-muted lg:col-span-3">Domestic by design</p>
+          <p className="label text-muted-foreground lg:col-span-3">Domestic by design</p>
           <div className="lg:col-span-9">
             <Statement>We don&apos;t import film and relabel it. We make it here.</Statement>
-            <p className="measure mt-8 text-[1.0625rem] leading-[1.65] text-ink-muted">
+            <p className="measure mt-8 text-[1.0625rem] leading-[1.65] text-muted-foreground">
               For programs with domestic content requirements, that&apos;s one less thing to worry about.
             </p>
           </div>
@@ -39,7 +39,7 @@ export default function DefensePage() {
             { src: "/media/tower.webp", alt: "The blown film bubble rising on our line" },
             { src: "/media/winder.webp", alt: "Film winding onto a roll" },
           ].map((m, i) => (
-            <div key={m.src} className={`relative overflow-hidden bg-ink-line ${i === 0 ? "col-span-2 aspect-[16/9] md:col-span-1 md:aspect-[4/5]" : "aspect-[4/5]"}`}>
+            <div key={m.src} className={`relative overflow-hidden bg-muted ${i === 0 ? "col-span-2 aspect-[16/9] md:col-span-1 md:aspect-[4/5]" : "aspect-[4/5]"}`}>
               <Image src={m.src} alt={m.alt} fill sizes="(min-width: 768px) 33vw, 50vw" className="photo-grade object-cover" />
             </div>
           ))}

@@ -26,16 +26,16 @@ export default function MattePage() {
         media={{ src: "/media/film-rollers.webp", alt: "Flat film running across rollers on the flat die line", priority: true }}
       />
 
-      <section className="on-ink bg-ink text-ink-foreground">
+      <section className="bg-card">
         <div className="shell pt-12 md:pt-20">
           <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">What&apos;s different about matte film</h2>
         </div>
         <div className="shell grid md:grid-cols-3">
           {diffs.map((d, i) => (
-            <Reveal key={d.k} delay={i * 0.05} className="border-t border-ink-line py-12 md:border-l md:border-t-0 md:px-8 md:py-20 md:first:border-l-0 md:first:pl-0">
+            <Reveal key={d.k} delay={i * 0.05} className="border-t border-border py-12 md:border-l md:border-t-0 md:px-8 md:py-20 md:first:border-l-0 md:first:pl-0">
               <p className="num font-mono text-primary">{String(i + 1).padStart(2, "0")}</p>
               <h2 className="display mt-6 text-[length:var(--step-3)]">{d.k}</h2>
-              <p className="mt-4 text-[1.0625rem] leading-[1.6] text-ink-muted">{d.v}</p>
+              <p className="mt-4 text-[1.0625rem] leading-[1.6] text-muted-foreground">{d.v}</p>
             </Reveal>
           ))}
         </div>

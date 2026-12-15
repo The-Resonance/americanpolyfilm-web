@@ -25,25 +25,25 @@ export default function ContactPage() {
         lede="For a quote, send your spec through the form. Our team replies within one business day."
       />
 
-      <section className="on-ink bg-ink text-ink-foreground">
+      <section className="bg-card">
         <div className="shell grid lg:grid-cols-12">
           <div className="grid gap-px py-16 sm:grid-cols-2 md:py-20 lg:col-span-7 lg:pr-12">
-            <Reveal className="border-t border-ink-line py-8 sm:pr-8">
-              <p className="label text-ink-muted">Phone</p>
+            <Reveal className="border-t border-border py-8 sm:pr-8">
+              <p className="label text-muted-foreground">Phone</p>
               <a href={contact.phoneHref} className="num display mt-4 block text-[length:var(--step-3)] hover:text-primary">
                 {contact.phone}
               </a>
-              <p className="num mt-2 text-ink-muted">Fax {contact.fax}</p>
+              <p className="num mt-2 text-muted-foreground">Fax {contact.fax}</p>
             </Reveal>
-            <Reveal delay={0.04} className="border-t border-ink-line py-8">
-              <p className="label text-ink-muted">Email</p>
+            <Reveal delay={0.04} className="border-t border-border py-8">
+              <p className="label text-muted-foreground">Email</p>
               <a href={contact.emailHref} className="mt-4 block break-words text-[length:var(--fs-h3)] font-medium hover:text-primary">
                 {contact.email}
               </a>
-              <p className="mt-2 text-ink-muted">Drawings and spec sheets welcome</p>
+              <p className="mt-2 text-muted-foreground">Drawings and spec sheets welcome</p>
             </Reveal>
-            <Reveal delay={0.08} className="border-t border-ink-line py-8 sm:col-span-2">
-              <p className="label text-ink-muted">Address</p>
+            <Reveal delay={0.08} className="border-t border-border py-8 sm:col-span-2">
+              <p className="label text-muted-foreground">Address</p>
               <address className="mt-4 not-italic text-[length:var(--fs-h3)] leading-snug">
                 {contact.company}
                 <br />

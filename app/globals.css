@@ -95,6 +95,12 @@
 @layer base {
   html {
     background-color: var(--ink);
+    /* No rubber band past the header or the footer on Mac and iPhone */
+    overscroll-behavior-y: none;
+  }
+  /* In wireframe mode, anything behind the page matches the gray footer, not navy */
+  html:has(body.wireframe) {
+    background-color: #2b2b2b;
   }
   * {
     @apply border-border;
@@ -273,7 +279,7 @@ body.wireframe [data-wf] {
 }
 body.wireframe .wf-label {
   position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: min(30ch, 80%);
-  z-index: 3; padding: 4px 8px; background: #e6e6e6; color: #5c5c5c; text-align: center;
+  z-index: 3; padding: 4px 8px; background: #e6e6e6; color: #8f8f8f; text-align: center;
   font: 400 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: none; letter-spacing: 0; pointer-events: none;
 }
 /* Overlays meant to sit on footage would hide the box, so the gradient scrims go. */
@@ -287,7 +293,7 @@ body.wireframe [data-wf-graphic] { position: relative; background-color: #e6e6e6
     linear-gradient(to top right, transparent calc(50% - .5px), #cfcfcf 50%, transparent calc(50% + .5px)),
     linear-gradient(to bottom right, transparent calc(50% - .5px), #cfcfcf 50%, transparent calc(50% + .5px)) !important; }
 body.wireframe [data-wf-graphic]::after { content: attr(data-wf-graphic); position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content;
-  max-width: 80%; padding: 4px 8px; background: #e6e6e6; color: #5c5c5c; text-align: center; font: 400 12px/1.4 ui-monospace, Menlo, monospace; }
+  max-width: 80%; padding: 4px 8px; background: #e6e6e6; color: #8f8f8f; text-align: center; font: 400 12px/1.4 ui-monospace, Menlo, monospace; }
 
 /* The review strip, after Alex's MonetizeNow wireframes: light, slim, links on the right */
 .wf-review { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: nowrap;
@@ -351,6 +357,7 @@ body.wireframe [data-wf-graphic]::after { content: attr(data-wf-graphic); positi
 /* No orphans: headings balance their lines, running text never leaves one word alone on the last line. */
 main h1, main h2, main h3, main h4 { text-wrap: balance; }
 main p, main li, main dd, main summary, footer p { text-wrap: pretty; }
+main :where(div, span):not(:has(> *)) { text-wrap: pretty; }
 
 .wfx .node .not-doc { color: #1c1c1c; font-weight: 500; }
 
@@ -457,3 +464,7 @@ html.wf-commenting .wf-comments button { cursor: pointer !important; }
    and table headers stay Regular instead of jumping to the Ultrabold file. */
 body { font-synthesis-weight: none; }
 main th { font-weight: 400; }
+
+/* A CTA band right after a block with its own background needs no hairline:
+   the color change already separates them, and a line there floats. */
+section:is(.bg-card, .bg-muted, :has(> [class*="bg-"])) + section .cta-rule { border-top-color: transparent; }

@@ -5,7 +5,6 @@ import { Section, SectionHeading } from "@/components/blocks/section";
 import { Timeline } from "@/components/blocks/steps";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
-import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "Your first order", description: pages.firstOrder.question };
 
@@ -36,15 +35,7 @@ export default function FirstOrderPage() {
         </div>
       </Section>
 
-      <Section tone="ink">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <p className="label text-ink-muted lg:col-span-3">If the film misses spec</p>
-          <Reveal className="lg:col-span-8">
-            <p className="display text-[length:var(--step-4)]">We issue an RMA, then rework it, credit your account or refund you in full.</p>
-            <p className="mt-6 text-[1.0625rem] text-ink-muted">We cover the rework, freight and handling.</p>
-          </Reveal>
-        </div>
-      </Section>
+      <CtaBand action={null} title="We issue an RMA, then rework it, credit your account or refund you in full." body="We cover the rework, freight and handling." />
 
       <CtaBand title="Start with the quote." />
       <Related keys={["leadTime", "spec", "quality"]} />
