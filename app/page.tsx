@@ -21,7 +21,7 @@ const faqs = [
   { q: "What's the minimum order?", a: "A standard production run starts around 1,500 to 2,000 lb. Your quote states the exact minimum for your spec.", href: pages.minimum.href },
   { q: "What's the smallest order you'll take?", a: <>We&apos;re confirming the smallest order size with the team. Send what you need and we&apos;ll tell you straight away.<Confirm q={1} /></>, href: pages.minimum.href },
   { q: "How fast do samples ship?", a: "In stock film ships within two business days. You get about two square yards, enough to run through your own process.", href: pages.firstOrder.href },
-  { q: "What hardness do you make?", a: "We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not your supplier.", href: pages.films.href },
+  { q: "What hardness do you make?", a: "We work on the Shore\u00a0A scale. If your spec says Shore\u00a0D, we're not your supplier.", href: pages.films.href },
   { q: "How wide can the film be?", a: "Blown film runs up to about 100 inches wide on our lines. Under 6 inches, a slitting partner cuts it for you.", href: pages.films.href },
 ];
 
@@ -54,7 +54,7 @@ export default function HomePage() {
         </Reveal>
         <div className="mt-12 md:mt-16">
           <FitCheck
-            good={["You need TPU film on the Shore A scale", "You want film made for you, not picked off a shelf", "You want a partner who will understand your project"]}
+            good={["You need TPU film on the Shore\u00a0A scale", "You want film made for you, not picked off a shelf", "You want a partner who will understand your project"]}
             notFit={["You need Shore D film, PVC or polyethylene", "You need adhesive backed or lined film", "You need just a few feet of film"]}
           />
         </div>

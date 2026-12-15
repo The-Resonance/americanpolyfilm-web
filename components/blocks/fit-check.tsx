@@ -60,7 +60,7 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
               role="tab"
               aria-selected={i === tab}
               onClick={() => go(i)}
-              className={`relative flex min-h-14 items-center px-3 py-2.5 text-left text-[0.9375rem] font-medium leading-[1.2] tracking-[-0.005em] transition-colors duration-200 ${i === tab ? "text-white" : "text-ink/60 active:text-ink"}`}
+              className={`relative flex min-h-14 items-center px-3 py-2.5 text-left text-[0.875rem] font-medium min-[400px]:text-[0.9375rem] leading-[1.2] tracking-[-0.005em] transition-colors duration-200 ${i === tab ? "text-white" : "text-ink/60 active:text-ink"}`}
             >
               {i === tab ? (
                 <motion.span layoutId="fit-switch" aria-hidden className="absolute inset-0 bg-ink" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }} />
@@ -69,7 +69,7 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
                 <span aria-hidden className={`grid size-5 shrink-0 place-items-center ${i === tab ? "bg-white text-ink" : "border border-ink/30"}`}>
                   {c.yes ? <Check className="size-3" strokeWidth={2} /> : <X className="size-3" strokeWidth={2} />}
                 </span>
-                {c.title}
+                <span className="text-balance">{c.title}</span>
               </span>
             </button>
           ))}
