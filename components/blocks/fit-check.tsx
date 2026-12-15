@@ -8,11 +8,17 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
  * The honest fit check, after Primary Studio's "Primary vs Traditional
  * Agency" block: two columns, each under a full width header bar, the good
  * fit bar filled and the not a fit bar quiet, every line marked with a check
- * or a cross. On phones the two columns become underline tabs, so the reader
- * sees one list at a time instead of seven rows in a stack.
+ * or a cross. On phones the two columns become a slider with underline tabs:
+ * swipe or tap to move between the lists, one at a time.
  */
 export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: string[]; footnote?: string }) {
   const [tab, setTab] = useState(0);
+  const [dir, setDir] = useState(1);
+  const go = (i: number) => {
+    if (i < 0 || i > 1 || i === tab) return;
+    setDir(i > tab ? 1 : -1);
+    setTab(i);
+  };
   const reduce = useReducedMotion();
   const cols = [
     { title: "We're a good fit if", items: good, yes: true },
@@ -53,7 +59,7 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
               type="button"
               role="tab"
               aria-selected={i === tab}
-              onClick={() => setTab(i)}
+              onClick={() => go(i)}
               className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.04em] transition-colors duration-200 ${i === tab ? "text-ink" : "text-muted-foreground"}`}
             >
               {c.title}
@@ -63,18 +69,41 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
             </button>
           ))}
         </div>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={tab}
-            role="tabpanel"
-            initial={reduce ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {list(cols[tab].items, cols[tab].yes)}
-          </motion.div>
-        </AnimatePresence>
+        {/* A slider: swipe sideways, or tap a tab; the list slides in from the side it came from */}
+        <div className="overflow-hidden">
+          <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+            <motion.div
+              key={tab}
+              role="tabpanel"
+              custom={dir}
+              variants={{
+                enter: (d: number) => ({ x: reduce ? 0 : `${d * 100}%`, opacity: reduce ? 1 : 0.4 }),
+                center: { x: 0, opacity: 1 },
+                exit: (d: number) => ({ x: reduce ? 0 : `${d * -100}%`, opacity: reduce ? 1 : 0.4 }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.25}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -50 || info.velocity.x < -400) go(tab + 1);
+                else if (info.offset.x > 50 || info.velocity.x > 400) go(tab - 1);
+              }}
+              className="touch-pan-y"
+            >
+              {list(cols[tab].items, cols[tab].yes)}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <div className="mt-5 flex items-center gap-2" aria-hidden>
+          {cols.map((c, i) => (
+            <span key={c.title} className={`h-[3px] transition-[width,background-color] duration-300 ${i === tab ? "w-8 bg-ink" : "w-4 bg-border"}`} />
+          ))}
+          <span className="ml-auto font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">Swipe</span>
+        </div>
       </div>
 
       {footnote ? <p className="mt-10 text-muted-foreground">{footnote}</p> : null}

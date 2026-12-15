@@ -1,13 +1,13 @@
 import { HeroVideo } from "@/components/blocks/hero-video";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 import { pages, primaryCta } from "@/lib/site";
-import { TypeWord } from "./type-word";
+import { SwapRoll } from "./word-swaps";
 import { sub, words } from "./data";
 
 
 /*
  * After Aeye: the footage as a band across the top,
- * then on white the headline with the industry typing itself in brackets, and
+ * then on white the headline with the industry word rolling up in blue, and
  * the pitch and the ask in a column beside it. No text over the footage.
  */
 export function H11Terminal() {
@@ -20,7 +20,7 @@ export function H11Terminal() {
       <div className="shell grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:items-end lg:gap-12">
         <h1 className="display text-[clamp(2.125rem,1.1rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.03em] lg:col-span-7">
           TPU film for
-          <span className="block"><TypeWord words={words} /></span>
+          <span className="block"><SwapRoll words={words} /></span>
           made to order in the size you&nbsp;need.
         </h1>
         <div className="lg:col-span-5">
