@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { IsoGlyph } from "@/components/illustrations/iso-glyph";
 import type { GlyphName } from "@/components/illustrations/iso-glyph";
 
 type Item = { glyph: GlyphName; term: ReactNode; detail: ReactNode };
@@ -15,7 +14,7 @@ export function SpecGrid({ items, className }: { items: Item[]; className?: stri
     <dl className={cn("grid gap-px border border-border bg-border sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2", className)}>
       {items.map((it, i) => (
         <div key={i} className="flex gap-4 bg-background p-4 sm:gap-5 sm:p-6">
-          <IsoGlyph name={it.glyph} className="size-16 sm:size-20" />
+          <span data-wf-graphic="" aria-hidden className="block size-16 shrink-0 bg-muted sm:size-20" />
           <div className="min-w-0">
             <dt className="text-[1.0625rem] font-medium tracking-[-0.01em]">{it.term}</dt>
             <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-muted-foreground">{it.detail}</dd>
