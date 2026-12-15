@@ -19,7 +19,7 @@ function label(el: HTMLImageElement | HTMLVideoElement) {
 }
 
 function mark(root: ParentNode) {
-  root.querySelectorAll<HTMLImageElement | HTMLVideoElement>("main img:not([data-keep-img]), main video, footer img, footer video, header img, [data-slot=sheet-content] img:not([data-keep-img])").forEach((el) => {
+  root.querySelectorAll<HTMLImageElement | HTMLVideoElement>("main img:not([data-keep-img]), main video:not([data-keep-img]), footer img, footer video, header img, [data-slot=sheet-content] img:not([data-keep-img])").forEach((el) => {
     if (el.closest(".brand-preview")) return;
     const box = el.parentElement;
     if (!box || box.dataset.wf) return;

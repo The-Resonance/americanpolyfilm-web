@@ -423,26 +423,6 @@ body.wireframe main .brand-preview svg.lucide { visibility: visible !important; 
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { [class*="animate-[blink"] { animation: none; } }
 
-/* Layer scenes: each drawing acts out its line of copy */
-@keyframes ls-press { 0%, 20% { transform: translateY(-14px); } 45%, 70% { transform: translateY(0); } 100% { transform: translateY(-14px); } }
-@keyframes ls-ring { 0%, 40% { transform: scale(1); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(3.4); opacity: 0; } }
-.ls-finger { animation: ls-press 3.2s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
-.ls-ring { transform-box: fill-box; transform-origin: center; animation: ls-ring 3.2s ease-out infinite; }
-.ls-ring-2 { animation-delay: 0.35s; }
-@keyframes ls-pull-l { 0%, 15% { transform: translateX(0); } 50%, 75% { transform: translateX(-18px); } 100% { transform: translateX(0); } }
-@keyframes ls-pull-r { 0%, 15% { transform: translateX(0); } 50%, 75% { transform: translateX(18px); } 100% { transform: translateX(0); } }
-@keyframes ls-stretch { 0%, 15% { transform: scaleX(1); } 50%, 75% { transform: scaleX(1.43); } 100% { transform: scaleX(1); } }
-@keyframes ls-fade { 0%, 15% { opacity: 0; } 45%, 75% { opacity: 1; } 100% { opacity: 0; } }
-.ls-clamp-l { animation: ls-pull-l 3.6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
-.ls-clamp-r { animation: ls-pull-r 3.6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
-.ls-stretch { transform-box: fill-box; transform-origin: center; animation: ls-stretch 3.6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
-.ls-arrows { animation: ls-fade 3.6s ease infinite; }
-@keyframes ls-roll { 0% { transform: translate(-20px, 10px); } 60%, 100% { transform: translate(58px, -29px); } }
-@keyframes ls-drop { 0%, 10% { transform: translateY(-16px); } 55%, 85% { transform: translateY(-4px); } 100% { transform: translateY(-16px); } }
-@keyframes ls-heat { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-.ls-roller { animation: ls-roll 3.8s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
-.ls-drop { animation: ls-drop 3.8s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
-.ls-heat { animation: ls-heat 0.9s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .ls-finger, .ls-ring, .ls-clamp-l, .ls-clamp-r, .ls-stretch, .ls-arrows, .ls-roller, .ls-drop, .ls-heat { animation: none; }
-}
+
+/* Illustrations (drawn, not photographed) stay visible in the wireframes */
+body.wireframe main img[data-keep-img], body.wireframe main video[data-keep-img] { opacity: 1 !important; }
