@@ -50,9 +50,9 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
         ))}
       </div>
 
-      {/* Phones: a two part switch, one list at a time. The active side is filled ink so it reads as something you can flip. */}
+      {/* Phones: underline tabs, one list at a time. The active one gets a thicker blue line and medium weight so it reads as switchable. */}
       <div className="md:hidden">
-        <div role="tablist" aria-label="Fit" className="grid grid-cols-2 bg-muted p-1">
+        <div role="tablist" aria-label="Fit" className="-mx-[var(--gutter)] flex gap-5 overflow-x-auto border-b border-border px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {cols.map((c, i) => (
             <button
               key={c.title}
@@ -60,17 +60,12 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
               role="tab"
               aria-selected={i === tab}
               onClick={() => go(i)}
-              className={`relative flex min-h-14 items-center px-3 py-2.5 text-left text-[0.875rem] font-medium min-[400px]:text-[0.9375rem] leading-[1.2] tracking-[-0.005em] transition-colors duration-200 ${i === tab ? "text-white" : "text-ink/60 active:text-ink"}`}
+              className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.04em] transition-colors duration-200 ${i === tab ? "font-medium text-ink" : "text-muted-foreground hover:text-ink"}`}
             >
+              {c.title}
               {i === tab ? (
-                <motion.span layoutId="fit-switch" aria-hidden className="absolute inset-0 bg-ink" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }} />
+                <motion.span layoutId="fit-underline" aria-hidden className="absolute inset-x-0 -bottom-px h-[3px] bg-primary" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }} />
               ) : null}
-              <span className="relative flex items-center gap-2">
-                <span aria-hidden className={`grid size-5 shrink-0 place-items-center ${i === tab ? "bg-white text-ink" : "border border-ink/30"}`}>
-                  {c.yes ? <Check className="size-3" strokeWidth={2} /> : <X className="size-3" strokeWidth={2} />}
-                </span>
-                <span className="text-balance">{c.title}</span>
-              </span>
             </button>
           ))}
         </div>
