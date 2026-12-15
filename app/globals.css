@@ -446,3 +446,7 @@ body.wireframe main img[data-keep-img], body.wireframe main video[data-keep-img]
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* Comment mode: a crosshair everywhere, the comment buttons excepted */
+html.wf-commenting, html.wf-commenting * { cursor: crosshair !important; }
+html.wf-commenting .wf-comments button { cursor: pointer !important; }

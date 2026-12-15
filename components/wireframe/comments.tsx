@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 type Reply = { name: string; text: string; at: string };
 type C = { id: string; anchor: string; hint?: string; ax: number; ay: number; px: number; py: number; name: string; text: string; at: string; resolved?: boolean; replies?: Reply[] };
-type Draft = { anchor: string; hint?: string; ax: number; ay: number; px: number; py: number };
+type Draft = { anchor: string; hint?: string; ax: number; ay: number; px: number; py: number; menu?: string };
 
 /* A stable path to an element, so a pin stays on the thing it was dropped on. */
 function selectorFor(el: Element): string {
@@ -177,7 +177,9 @@ export function Comments() {
         const keep = pin.dataset.active === "true";
         pin.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0)`;
         pin.style.visibility = p.shown || keep ? "visible" : "hidden";
-        pin.dataset.right = String(p.x > innerWidth - 300);
+        // The note box sits under its pin but always stays fully on screen, 16px from each edge.
+        const w = Math.min(288, innerWidth - 32);
+        pin.style.setProperty("--dx", `${Math.round(Math.min(Math.max(p.x, 16), innerWidth - 16 - w) - p.x)}px`);
       }
     };
     raf = requestAnimationFrame(frame);
@@ -186,7 +188,8 @@ export function Comments() {
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      // isTrusted: our own Escape that closes the menus after a drop must not cancel the new note.
+      if (e.key === "Escape" && e.isTrusted) {
         setMode(false);
         setDraft(null);
         setOpen(null);
@@ -215,23 +218,75 @@ export function Comments() {
     } catch {}
   };
 
-  const drop = (e: React.MouseEvent) => {
+  const drop = (e: { clientX: number; clientY: number }) => {
     const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => !root.current?.contains(el) && el !== document.documentElement && el !== document.body);
     const px = e.clientX + scrollX;
     const py = e.clientY + scrollY;
     if (hit) {
       const r = hit.getBoundingClientRect();
-      setDraft({ anchor: selectorFor(hit), hint: hintFor(hit), ax: r.width ? (e.clientX - r.left) / r.width : 0, ay: r.height ? (e.clientY - r.top) / r.height : 0, px, py });
+      // A note dropped inside a menu says which item, since the menu closes after.
+      const inMenu = hit.closest("#mega-panel, [role=dialog], header nav");
+      const item = hit.closest("a, button") ?? hit;
+      setDraft({ menu: inMenu ? norm((item as HTMLElement).innerText.split("\n").find((l) => l.trim()) ?? "").slice(0, 60) : undefined, anchor: selectorFor(hit), hint: hintFor(hit), ax: r.width ? (e.clientX - r.left) / r.width : 0, ay: r.height ? (e.clientY - r.top) / r.height : 0, px, py });
     } else setDraft({ anchor: "", ax: 0, ay: 0, px, py });
     setText("");
     setOpen(null);
     setMode(false);
+    // Close any open menu (desktop dropdown or the phone menu sheet) so the note box can take focus.
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
   };
+  const dropRef = useRef(drop);
+  useEffect(() => {
+    dropRef.current = drop;
+  });
+
+  /*
+   * Commenting works on everything, the menus included: instead of a sheet over
+   * the page, the next click anywhere is caught before the page sees it, so
+   * hover still opens the dropdowns and a tap inside an open menu drops a pin
+   * there instead of following the link.
+   */
+  useEffect(() => {
+    const mine = (t: EventTarget | null) => t instanceof Node && !!root.current?.contains(t);
+    // The comment buttons stay usable over the open phone menu: the menu never hears their taps.
+    const guard = (e: PointerEvent) => {
+      if (mine(e.target)) e.stopPropagation();
+    };
+    window.addEventListener("pointerdown", guard, true);
+    if (!mode) return () => window.removeEventListener("pointerdown", guard, true);
+    const swallow = (e: Event) => {
+      if (mine(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const click = (e: MouseEvent) => {
+      if (mine(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      dropRef.current(e);
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMode(false);
+    document.documentElement.classList.add("wf-commenting");
+    window.addEventListener("pointerdown", swallow, true);
+    window.addEventListener("mousedown", swallow, true);
+    window.addEventListener("click", click, true);
+    window.addEventListener("keydown", esc);
+    return () => {
+      document.documentElement.classList.remove("wf-commenting");
+      window.removeEventListener("pointerdown", guard, true);
+      window.removeEventListener("pointerdown", swallow, true);
+      window.removeEventListener("mousedown", swallow, true);
+      window.removeEventListener("click", click, true);
+      window.removeEventListener("keydown", esc);
+    };
+  }, [mode]);
 
   const post = async () => {
     if (!draft || !text.trim()) return;
     remember();
-    await send("POST", { ...draft, vw: innerWidth, name: name.trim() || "Guest", text });
+    const { menu, ...spec } = draft;
+    await send("POST", { ...spec, vw: innerWidth, name: name.trim() || "Guest", text: menu ? `[Menu: ${menu}] ${text}` : text });
     setDraft(null);
     setText("");
   };
@@ -240,7 +295,7 @@ export function Comments() {
 
   return (
     <div ref={root} className="wf-comments">
-      {mode ? <div className="fixed inset-0 z-[70] cursor-crosshair bg-ink/5" onClick={drop} aria-hidden /> : null}
+      {mode ? <div className="pointer-events-none fixed inset-0 z-[70] bg-ink/5" aria-hidden /> : null}
 
       {/* Pins, in viewport coordinates, moved every frame */}
       <div className="pointer-events-none fixed left-0 top-0 z-[75] h-0 w-0">
@@ -272,6 +327,7 @@ export function Comments() {
         {draft ? (
           <Pin id="draft" spec={draft} specs={specs.current} n={list.length + 1} active>
             <div className="w-[min(18rem,calc(100vw-2rem))] border border-border bg-background p-3 text-left shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+              {draft.menu ? <p className="mb-2 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">Menu: {draft.menu}</p> : null}
               {!known ? <input value={name} onChange={(e) => saveName(e.target.value)} placeholder="Your name" className="mb-2 h-9 w-full border border-border bg-background px-2 text-[0.875rem] focus:border-ink focus:outline-none" /> : null}
               <textarea
                 autoFocus
@@ -337,7 +393,7 @@ export function Comments() {
       ) : null}
 
       {/* Toolbar */}
-      <div className="fixed bottom-4 right-4 z-[80] flex gap-1.5">
+      <div className="pointer-events-auto fixed bottom-4 right-4 z-[80] flex gap-1.5">
         <button
           type="button"
           onClick={() => setPanel((p) => !p)}
@@ -381,7 +437,7 @@ function Pin({ id, spec, specs, n, active, resolved, onClick, children }: { id: 
       >
         {n}
       </button>
-      {children ? <div className="absolute left-0 top-5 group-data-[right=true]/pin:left-auto group-data-[right=true]/pin:right-0">{children}</div> : null}
+      {children ? <div className="absolute left-[var(--dx,0px)] top-5">{children}</div> : null}
     </div>
   );
 }
