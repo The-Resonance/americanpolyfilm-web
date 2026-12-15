@@ -10,6 +10,7 @@ import { H08Drawing } from "@/components/hero-lab/h08-drawing";
 import { H09Bento } from "@/components/hero-lab/h09-bento";
 import { H10Selector } from "@/components/hero-lab/h10-selector";
 import { H11Terminal } from "@/components/hero-lab/h11-terminal";
+import { WordLab } from "@/components/hero-lab/word-lab";
 import { LabFrame } from "@/components/hero-lab/lab-frame";
 
 export const metadata: Metadata = { title: "Hero options", robots: { index: false } };
@@ -45,6 +46,9 @@ export default function HeroLab() {
           ))}
         </ol>
       </div>
+      <LabFrame n="W" name="How the industry word changes" refs="six motion studies" why="Same headline, six ways to swap the word. Pick a letter and it goes on the home hero.">
+        <WordLab />
+      </LabFrame>
       {options.map(({ n, name, refs, why, C }) => (
         <LabFrame key={n} n={n} name={name} refs={refs} why={why}>
           <C />

@@ -24,12 +24,7 @@ export function H11Terminal() {
           made to order in the size you&nbsp;need.
         </h1>
         <div className="lg:col-span-5">
-          <p className="flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted-foreground">
-            <span>Made in the USA</span>
-            <span aria-hidden className="h-3 w-px bg-border" />
-            <span>Made to order</span>
-          </p>
-          <p className="mt-4 max-w-[46ch] text-[1.0625rem] leading-[1.55] text-muted-foreground">{sub}</p>
+          <p className="max-w-[46ch] text-[1.0625rem] leading-[1.55] text-muted-foreground">{sub}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
             <ActionLink href={pages.spec.href} tone="ink">{primaryCta.label}</ActionLink>
             <TextLink href={pages.checklist.href}>Download the spec checklist</TextLink>
