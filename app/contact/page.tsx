@@ -21,8 +21,8 @@ export default function ContactPage() {
       <PageIntro
         crumbs={crumbs()}
         question={pages.contact.question}
-        title="Call the main line, and a person picks up."
-        lede="For a quote, send your spec through the form. A person replies within one business day."
+        title="Call the main line, and our team picks up."
+        lede="For a quote, send your spec through the form. Our team replies within one business day."
       />
 
       <section className="on-ink bg-ink text-ink-foreground">
