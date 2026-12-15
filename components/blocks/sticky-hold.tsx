@@ -23,8 +23,10 @@ export function StickyHold({ children, className }: { children: React.ReactNode;
         return;
       }
       const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
-      // The space under the header, so the section inside can size itself to the screen.
-      el.style.setProperty("--hold-h", `${Math.round(window.innerHeight - header)}px`);
+      // The space under everything above it on first load (review bar and header),
+      // so the section inside fills the first screen exactly.
+      const above = Math.max(header, el.parentElement ? el.parentElement.getBoundingClientRect().top + window.scrollY : header);
+      el.style.setProperty("--hold-h", `${Math.round(window.innerHeight - above)}px`);
       const top = Math.min(header, window.innerHeight - el.offsetHeight);
       el.style.top = `${Math.round(top)}px`;
     };
