@@ -7,8 +7,8 @@ import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
 
 /**
- * Header after the design study mockup: a thin ink strip with the tagline,
- * the phone and the payment portal, then a solid white bar with the lockup,
+ * Header: a thin ink strip with the phone (asked for in John's review)
+ * and and the payment portal, then a solid white bar with the lockup,
  * the menu and Start your project. Solid, so the phone always reads.
  */
 export function SiteHeader() {
@@ -21,8 +21,7 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="on-ink hidden bg-ink text-white md:block">
-        <div className="shell flex h-9 items-center justify-between font-mono text-[0.6875rem] uppercase tracking-[0.06em]">
-          <p className="text-white/70">TPU film, extruded to order in Branford, Connecticut</p>
+        <div className="shell flex h-9 items-center justify-end font-mono text-[0.6875rem] uppercase tracking-[0.06em]">
           <div className="flex items-center gap-6">
             <a href={contact.phoneHref} className="num inline-flex items-center gap-2 text-white transition-colors hover:text-white/70">
               <Phone aria-hidden className="size-3" strokeWidth={1.75} />

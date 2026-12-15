@@ -60,7 +60,7 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
               role="tab"
               aria-selected={i === tab}
               onClick={() => go(i)}
-              className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.04em] transition-colors duration-200 ${i === tab ? "text-ink" : "text-muted-foreground"}`}
+              className={`relative shrink-0 whitespace-nowrap pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.04em] transition-colors duration-200 ${i === tab ? "text-ink" : "text-muted-foreground hover:text-ink"}`}
             >
               {c.title}
               {i === tab ? (

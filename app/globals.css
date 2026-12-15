@@ -426,3 +426,23 @@ body.wireframe main .brand-preview svg.lucide { visibility: visible !important; 
 
 /* Illustrations (drawn, not photographed) stay visible in the wireframes */
 body.wireframe main img[data-keep-img], body.wireframe main video[data-keep-img] { opacity: 1 !important; }
+
+/* Hover in the wireframes: brand blue and ink are the same gray here, so the
+   color swaps that mark hover in the design would be invisible. Give them a
+   gray step instead, and underline links whose hover is a color change. */
+@media (hover: hover) {
+  body.wireframe .action-link[data-tone="primary"]:hover > span,
+  body.wireframe .action-link[data-tone="ink"]:hover > span { background-color: #0f0f0f; }
+  body.wireframe .action-link[data-tone="light"]:hover > span { background-color: #dcdcdc; }
+  body.wireframe .hover\:text-primary:hover,
+  body.wireframe .group:hover .group-hover\:text-primary { text-decoration-line: underline; text-decoration-color: currentColor; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+}
+@media (hover: hover) {
+  body.wireframe .hover\:bg-ink:hover, body.wireframe .group:hover .group-hover\:bg-ink { background-color: #0f0f0f; }
+}
+
+/* Page transitions: a short, soft crossfade between pages. The header is the same on both, so it reads as still. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
