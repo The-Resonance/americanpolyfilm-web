@@ -49,7 +49,7 @@ export default function BigVsMtoPage() {
         </div>
       </Section>
 
-      <section className="grid lg:grid-cols-2">
+      <section className="grid gap-px bg-border lg:grid-cols-2">
         <Reveal className="bg-card bleed-l py-20 md:py-28">
           <p className="label text-muted-foreground">When a big supplier makes sense</p>
           <p className="display mt-6 max-w-[20ch] text-[length:var(--step-4)]">Sometimes a large supplier is the right choice.</p>
@@ -58,10 +58,10 @@ export default function BigVsMtoPage() {
             that&apos;s you, we&apos;ll tell you.
           </p>
         </Reveal>
-        <Reveal delay={0.06} className="on-brand bg-primary bleed-r py-20 text-brand-foreground md:py-28">
-          <p className="label text-brand-foreground/85">When made to order makes sense</p>
+        <Reveal delay={0.06} className="bg-card bleed-r py-20 md:py-28">
+          <p className="label text-muted-foreground">When made to order makes sense</p>
           <p className="display mt-6 max-w-[20ch] text-[length:var(--step-4)]">Samples this week, not next quarter.</p>
-          <p className="mt-6 max-w-[52ch] text-[1.0625rem] leading-[1.65] text-brand-foreground/90">
+          <p className="mt-6 max-w-[52ch] text-[1.0625rem] leading-[1.65] text-muted-foreground">
             Still developing the product? Want someone who&apos;ll answer a technical question without opening a ticket? Or just want a second source?
             That&apos;s where we fit.
           </p>
