@@ -4,16 +4,23 @@ import { useEffect, useRef } from "react";
 
 /*
  * Holds a section in place while the next one slides up over it (the "fixed"
- * hero). It sticks under the header when it fits on screen; when it is taller
- * than the screen (phones) it first scrolls until its bottom shows, then holds,
- * so nothing in it is ever hidden before the next section covers it.
+ * hero), on desktop only. It sticks under the header when it fits on screen;
+ * when it is taller it first scrolls until its bottom shows, then holds. On
+ * phones it scrolls like any section, so the page never jumps.
  */
 export function StickyHold({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const desk = window.matchMedia("(min-width: 1024px)");
     const fit = () => {
+      // Phones scroll normally: Safari's toolbars change the screen height mid scroll,
+      // which would move a held section, so the hold only runs on desktop.
+      if (!desk.matches) {
+        el.style.top = "";
+        return;
+      }
       const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
       const top = Math.min(header, window.innerHeight - el.offsetHeight);
       el.style.top = `${Math.round(top)}px`;
@@ -28,7 +35,7 @@ export function StickyHold({ children, className }: { children: React.ReactNode;
     };
   }, []);
   return (
-    <div ref={ref} className={`sticky ${className ?? ""}`} style={{ top: 0 }}>
+    <div ref={ref} className={`lg:sticky ${className ?? ""}`}>
       {children}
     </div>
   );
