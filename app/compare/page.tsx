@@ -56,13 +56,13 @@ export default function ComparePage() {
             <Reveal key={k} delay={i * 0.06}>
               <Link
                 href={pages[k].href}
-                className={`group flex min-h-[260px] flex-col justify-between p-8 transition-colors md:p-10 ${i === 0 ? "on-ink bg-ink text-ink-foreground hover:bg-primary" : "bg-background hover:bg-accent"}`}
+                className="group flex min-h-[260px] flex-col justify-between bg-background p-8 transition-colors hover:bg-accent md:p-10"
               >
                 <span className="flex items-start justify-between gap-6">
                   <span className="display text-[length:var(--step-4)]">{pages[k].title}</span>
                   <ArrowRight aria-hidden className="size-6 shrink-0 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.5} />
                 </span>
-                <span className={`max-w-[40ch] text-[1.0625rem] ${i === 0 ? "text-ink-muted" : "text-muted-foreground"}`}>{pages[k].question}</span>
+                <span className="max-w-[40ch] text-[1.0625rem] text-muted-foreground">{pages[k].question}</span>
               </Link>
             </Reveal>
           ))}

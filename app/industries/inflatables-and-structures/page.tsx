@@ -26,16 +26,16 @@ export default function InflatablesPage() {
       <div className="shell pb-10 md:pb-14">
         <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">Helium or air?</h2>
       </div>
-      <section className="grid md:grid-cols-2">
-        <Reveal className="on-brand bg-primary bleed-l py-20 text-brand-foreground md:py-28">
-          <p className="label text-brand-foreground/85">If it holds</p>
+      <section className="grid gap-px bg-border md:grid-cols-2">
+        <Reveal className="bg-card bleed-l py-20 md:py-28">
+          <p className="label text-muted-foreground">If it holds</p>
           <p className="display mt-6 text-[length:var(--fs-h1)]">Helium</p>
-          <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45]">Polyester TPU usually holds it better.</p>
+          <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45] text-muted-foreground">Polyester TPU usually holds it better.</p>
         </Reveal>
-        <Reveal delay={0.06} className="on-ink bg-ink bleed-r py-20 text-ink-foreground md:py-28">
-          <p className="label text-ink-muted">If it holds</p>
+        <Reveal delay={0.06} className="bg-card bleed-r py-20 md:py-28">
+          <p className="label text-muted-foreground">If it holds</p>
           <p className="display mt-6 text-[length:var(--fs-h1)]">Air</p>
-          <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45] text-ink-foreground/90">
+          <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45] text-muted-foreground">
             Polyether TPU is often the better fit, especially where flexibility matters.
           </p>
         </Reveal>

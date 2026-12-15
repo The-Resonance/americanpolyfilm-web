@@ -65,35 +65,35 @@ export function PilotPlanner() {
         <div className="sm:col-span-2">{field("scrap", "Scrap and setup allowance", "%", "Die cut and setup waste. 10 to 20% is a common first guess.")}</div>
       </form>
 
-      <div className="on-brand bg-primary p-6 text-brand-foreground sm:p-10 lg:col-span-5" aria-live="polite">
-        <p className="text-brand-foreground/80">Your pilot needs about</p>
+      <div className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] sm:p-10 lg:col-span-5" aria-live="polite">
+        <p className="text-muted-foreground">Your pilot needs about</p>
         <p className="display num mt-2 text-[length:var(--fs-h1)] leading-none">
           {fmt(lb, lb < 10 ? 1 : 0)}
-          <span className="ml-2 text-[0.45em] text-brand-foreground/80">lb</span>
+          <span className="ml-2 text-[0.45em] text-muted-foreground">lb</span>
         </p>
-        <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-brand-foreground/25 pt-6">
+        <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-border pt-6">
           <div>
-            <dt className="text-[0.875rem] text-brand-foreground/75">Area</dt>
+            <dt className="text-[0.875rem] text-muted-foreground">Area</dt>
             <dd className="num mt-1 text-[length:var(--fs-lead)]">{fmt(sqyd, 1)} sq yd</dd>
           </div>
           <div>
-            <dt className="text-[0.875rem] text-brand-foreground/75">Roll length</dt>
+            <dt className="text-[0.875rem] text-muted-foreground">Roll length</dt>
             <dd className="num mt-1 text-[length:var(--fs-lead)]">{fmt(linYd, 0)} yd</dd>
           </div>
         </dl>
 
         <div className="mt-10">
-          <div className="flex items-baseline justify-between text-[0.875rem] text-brand-foreground/80">
+          <div className="flex items-baseline justify-between text-[0.875rem] text-muted-foreground">
             <span>Against a production run</span>
             <span className="num">{fmt(RUN_LB)} lb</span>
           </div>
           <div className="relative mt-3 h-2" aria-hidden>
-            <span className="absolute inset-y-0 left-0 bg-brand-foreground transition-[width] duration-500 ease-out" style={{ width: `${Math.max(1.5, share * 100)}%` }} />
-            <span className="absolute inset-y-0 left-0 right-0 border-b border-brand-foreground/30" />
+            <span className="absolute inset-y-0 left-0 bg-foreground transition-[width] duration-500 ease-out" style={{ width: `${Math.max(1.5, share * 100)}%` }} />
+            <span className="absolute inset-y-0 left-0 right-0 border-b border-border" />
           </div>
         </div>
 
-        <p className={cn("mt-8 leading-[1.6]", below ? "text-brand-foreground" : "text-brand-foreground/90")}>
+        <p className={cn("mt-8 leading-[1.6]", below ? "text-foreground" : "text-muted-foreground")}>
           {below
             ? "That's under a production run. Start with samples, or size one run to cover the pilot and the builds after it."
             : `That's about ${fmt(lb / RUN_LB, 1)} production runs' worth of film. Put the number on your spec.`}
@@ -103,7 +103,7 @@ export function PilotPlanner() {
             {below ? "Size your first order" : "Start your project"}
           </Link>
         </div>
-        <p className="mt-10 text-[0.875rem] leading-[1.5] text-brand-foreground/70">
+        <p className="mt-10 text-[0.875rem] leading-[1.5] text-muted-foreground">
           Assumes a density of about {DENSITY} g/cm³, typical for TPU. Your grade&apos;s TDS has the exact figure, and your quote states the real minimum.
         </p>
       </div>

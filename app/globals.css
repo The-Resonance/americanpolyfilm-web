@@ -368,6 +368,8 @@ main p, main li, main dd, main summary, footer p { text-wrap: pretty; }
   background-color: var(--iso-bg);
 }
 body.wireframe .iso { --iso-accent: var(--ink-foreground); }
+/* Light panel: same line drawing on the site's own background */
+.iso.iso-paper { --ink-foreground: var(--foreground); --iso-bg: var(--background); }
 .iso-solid path { stroke: var(--iso-line); stroke-width: 0.75; stroke-linejoin: round; }
 .iso-top { fill: var(--iso-top); }
 .iso-left { fill: var(--iso-left); }
