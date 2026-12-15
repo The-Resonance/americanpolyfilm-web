@@ -20,7 +20,7 @@ export function GradeCards() {
     <section className="on-ink bg-ink text-white">
       <div className="shell section-y">
         <h2 className="display mx-auto max-w-[20ch] text-balance text-center text-[length:var(--fs-h2)] leading-[1.06]">
-          Three grades, <span className="text-white/45">determined by how your product needs to&nbsp;succeed.</span>
+          Three materials, <span className="text-white/45">determined by how your product needs to&nbsp;succeed.</span>
         </h2>
 
         <ul className="mx-auto mt-12 grid max-w-[44rem] gap-4 md:mt-16 lg:max-w-none lg:grid-cols-3 lg:gap-5">

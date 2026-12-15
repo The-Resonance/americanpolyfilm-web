@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { industryImages, nav, pages, type NavGroup, type PageKey } from "@/lib/site";
+import { industryImages, menuLine, nav, pages, type NavGroup, type PageKey } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const noop = () => () => {};
@@ -119,11 +119,20 @@ function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
           <span className="link-underline">All {group.label.toLowerCase()}</span>
         </Link>
       </div>
-      <ul className={cn("col-span-9 grid content-start gap-x-8 gap-y-1", isIndustries ? "grid-cols-3" : "grid-cols-2")}>
-        {group.items.map((key) => (
-          <PanelItem key={key} k={key} withImage={isIndustries} current={pathname === pages[key].href} />
-        ))}
-      </ul>
+      {/* Short groups (Company, Resources) are set as a row of large tiles so the panel never looks half empty. */}
+      {!isIndustries && group.items.length <= 4 ? (
+        <ul className={cn("col-span-9 grid content-stretch gap-x-6", group.items.length === 3 ? "grid-cols-3" : "grid-cols-4")}>
+          {group.items.map((key) => (
+            <PanelTile key={key} k={key} withLine={!group.titlesOnly} current={pathname === pages[key].href} />
+          ))}
+        </ul>
+      ) : (
+        <ul className={cn("col-span-9 grid content-start gap-x-8 gap-y-1", isIndustries ? "grid-cols-3" : "grid-cols-2")}>
+          {group.items.map((key) => (
+            <PanelItem key={key} k={key} withImage={isIndustries} current={pathname === pages[key].href} />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -141,7 +150,30 @@ function PanelItem({ k, withImage, current }: { k: PageKey; withImage: boolean; 
         ) : null}
         <span className="flex flex-col gap-0.5">
           <span className="text-[0.9375rem] underline decoration-transparent decoration-1 underline-offset-4 transition-[color,text-decoration-color] group-hover:text-primary group-hover:decoration-current">{page.title}</span>
-          <span className="text-[0.8125rem] leading-snug text-muted-foreground">{page.question}</span>
+          <span className="text-[0.8125rem] leading-snug text-muted-foreground">{menuLine[k] ?? page.question}</span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+function PanelTile({ k, withLine, current }: { k: PageKey; withLine: boolean; current: boolean }) {
+  const page = pages[k];
+  return (
+    <li className="flex">
+      <Link
+        href={page.href}
+        aria-current={current ? "page" : undefined}
+        className="group flex min-h-40 w-full flex-col justify-between border-t border-border pt-5 transition-colors hover:border-ink"
+      >
+        <span className="flex flex-col gap-2">
+          <span className="display text-[1.5rem] leading-[1.1] underline decoration-transparent decoration-1 underline-offset-[6px] transition-[text-decoration-color] group-hover:decoration-current group-aria-[current=page]:text-primary">
+            {page.title}
+          </span>
+          {withLine ? <span className="max-w-[30ch] text-[0.875rem] leading-snug text-muted-foreground">{menuLine[k] ?? page.question}</span> : null}
+        </span>
+        <span aria-hidden className="mt-6 grid size-9 place-items-center border border-border transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.5} />
         </span>
       </Link>
     </li>

@@ -28,10 +28,10 @@ export function PageIntro({
   const blue = variant === "never";
   return (
     <section className={cn("relative", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
-      <div className={cn("shell grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14", variant === "split" && media ? "lg:grid-cols-12 lg:items-end" : "")}>
+      <div className={cn("shell grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14", variant === "split" && media ? "lg:grid-cols-12 lg:items-start" : "")}>
         <div className={cn(variant === "split" && media ? "lg:col-span-7" : "")}>
           <Reveal delay={0.06}>
-            <h1 className="display mt-4 max-w-[16ch] text-[length:var(--fs-h1)] leading-[1] md:mt-12">{nb(title)}</h1>
+            <h1 className="display mt-4 max-w-[16ch] text-[length:var(--fs-h1)] md:mt-12">{nb(title)}</h1>
           </Reveal>
           {lede ? (
             <Reveal delay={0.12}>
@@ -45,8 +45,9 @@ export function PageIntro({
           ) : null}
         </div>
         {variant === "split" && media ? (
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
+          <Reveal delay={0.1} className="lg:col-span-5 lg:mt-12">
+            {/* On desktop the photo is capped to the first screen and its top lines up with the headline's. */}
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted lg:aspect-auto lg:h-[clamp(24rem,calc(100dvh-16rem),40rem)]">
               <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="(min-width: 1024px) 40vw, 100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />
               <div aria-hidden className="photo-lift" />

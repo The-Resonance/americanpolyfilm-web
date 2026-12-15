@@ -24,20 +24,15 @@ export const industryData: Record<Key, { icon: typeof Factory; title: string; le
   },
   industrial: {
     icon: Factory,
-    title: "Tough TPU film, with the additives built in.",
+    title: "Tough TPU film, ready for whatever you throw at it.",
     lede: "Flame retardant, UV protection, antimicrobial and custom colors. Made for whatever you need.",
-    uses: ["Flame retardant", "UV protection", "Antimicrobial", "Color and color matching", "Permanent static dissipative film, formulated into the compound."],
+    uses: ["Geo-membranes", "Waste containers"],
   },
   textiles: {
     icon: Shirt,
     title: "TPU film for laminating and bonding fabric.",
     lede: "Film made to the thickness, width and hardness your line runs, from a U.S. supplier that ships samples in days, not weeks.",
-    uses: [
-      "How the film bonds to the fabric: heat, adhesive or another method",
-      "Whether the finished product gets washed, flexed or stays wet",
-      "The width you run and the thickness you need",
-      "Color, or a color you need matched",
-    ],
+    uses: ["High MVTR films", "Anti-microbial and flame-retardant fabrics"],
   },
   outdoor: {
     icon: Mountain,
@@ -49,12 +44,7 @@ export const industryData: Record<Key, { icon: typeof Factory; title: string; le
     icon: Wind,
     title: "TPU film for inflatables. Start with what's inside.",
     lede: "The right film depends on what it's holding and for how long. Helium and air don't behave the same way, so the film shouldn't be the same either.",
-    uses: [
-      "Helium: polyester TPU usually holds it better.",
-      "Air: polyether TPU is often the better fit, especially where flexibility matters.",
-      "Wider film, fewer places to leak.",
-      "For more than a decade, university labs have used our film to build soft robots.",
-    ],
+    uses: ["Helium-filled inflatables", "Personal flotation devices"],
   },
   defense: {
     icon: Shield,

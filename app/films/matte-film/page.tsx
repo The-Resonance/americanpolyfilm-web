@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
-import { Section, SectionHeading } from "@/components/blocks/section";
+import { Section } from "@/components/blocks/section";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
-import { Statement } from "@/components/blocks/statement";
 import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "Matte TPU film", description: pages.matte.question };
@@ -24,13 +22,13 @@ export default function MattePage() {
         crumbs={crumbs("films")}
         question={pages.matte.question}
         title="Matte TPU film, made on our flat die line."
-        lede="The finish isn't the only difference. Flat die film can be made without processing aids, and that makes it possible to use film where blown film can't go."
+        lede="The finish isn't the only difference. Flat die film can be made without processing aids, and that could make it the right fit for your project."
         media={{ src: "/media/film-rollers.webp", alt: "Flat film running across rollers on the flat die line", priority: true }}
       />
 
       <section className="on-ink bg-ink text-ink-foreground">
         <div className="shell pt-12 md:pt-20">
-          <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">What&apos;s different about it</h2>
+          <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">What&apos;s different about matte film</h2>
         </div>
         <div className="shell grid md:grid-cols-3">
           {diffs.map((d, i) => (
@@ -43,28 +41,18 @@ export default function MattePage() {
         </div>
       </section>
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <Reveal className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-              <Image src="/media/nip.webp" alt="The nip and take off deck where film leaves the line" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-            </div>
-          </Reveal>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="label text-muted-foreground">New line, experienced hands</p>
-            <Statement className="mt-6">Yes, the line is new for us. The people running it aren&apos;t new to flat die film.</Statement>
-            <p className="measure mt-8 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-              Our team has spent years making it, and that experience is why we added the line.
-            </p>
-          </div>
-        </div>
-      </Section>
-
+      {/* With the "new line" module cut, the question gets the full section: large heading left, the answer right. */}
       <Section tone="card">
-        <SectionHeading
-          title="Is matte film right for you?"
-          intro="It makes sense if you need a matte surface or film without processing aids, at 36 inches or narrower. Still deciding? We'll send matte and glossy samples so you can compare them in your own hands."
-        />
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <Reveal className="lg:col-span-6">
+            <h2 className="display text-[length:var(--fs-h2)]">Is matte film right for&nbsp;you?</h2>
+          </Reveal>
+          <Reveal delay={0.06} className="lg:col-span-5 lg:col-start-8">
+            <p className="text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">
+              Matte film makes sense if you need film without processing aids, at 36 inches or narrower. Not sure? We&apos;ll send you a sample so you can see it&nbsp;first-hand.
+            </p>
+          </Reveal>
+        </div>
       </Section>
 
       <CtaBand tone="blue" title="Compare them in your hands." body="Matte and glossy, side by side, shipped within days." action="Request matte film samples" />

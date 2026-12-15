@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { crumbs, pages } from "@/lib/site";
+import { crumbs, industryImages, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { CtaBand } from "@/components/blocks/cta-band";
@@ -14,11 +14,12 @@ export default function OutdoorPage() {
   return (
     <>
       <PageIntro
-        variant="blue"
+        variant="split"
         crumbs={crumbs("industries")}
         question={pages.outdoor.question}
         title="TPU film for gear that gets worn hard."
-        lede="Seams, bonded layers, shapewear and protective garments. Film that stretches, seals and holds up, from people who will work through the details with your product team."
+        lede={"Seams, bonded layers, shapewear and protective garments. Film that stretches, seals and holds up, from people who will work through the details with your product\u00a0team."}
+        media={{ ...industryImages.outdoor, priority: true }}
       />
 
       <Section>
@@ -48,7 +49,7 @@ export default function OutdoorPage() {
       </section>
 
       <Section>
-        <SectionHeading title="Why TPU." />
+        <SectionHeading title="The right TPU film for your product" />
         <div className="mt-12 grid gap-px bg-border md:grid-cols-2">
           <Reveal className="bg-background py-8 md:pr-12">
             <h3 className="display text-[length:var(--step-3)]">Polyether</h3>
@@ -56,12 +57,12 @@ export default function OutdoorPage() {
           </Reveal>
           <Reveal delay={0.06} className="bg-background py-8 md:pl-12">
             <h3 className="display text-[length:var(--step-3)]">Aliphatic</h3>
-            <p className="mt-4 text-[1.0625rem] leading-[1.6] text-muted-foreground">Stays clear outdoors without yellowing. Both come in custom colors.</p>
+            <p className="mt-4 text-[1.0625rem] leading-[1.6] text-muted-foreground">Stays clear outdoors without yellowing.</p>
           </Reveal>
         </div>
       </Section>
 
-      <CtaBand title="Send us what you're making." body="A finished product works as well as a spec sheet. We'll work out a film that matches it." action="Send us what you're making" />
+      <CtaBand title="Tell us what you're making." body="We'll work out a film that matches it." action="Send us what you're making" />
       <Related keys={["textiles", "customers", "films"]} />
     </>
   );

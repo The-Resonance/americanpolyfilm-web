@@ -29,8 +29,8 @@ export default function ProcessingPage() {
         variant="split"
         crumbs={crumbs("films")}
         question={pages.processing.question}
-        title="Pick the grade for the process first."
-        lede="Polyester is RF and ultrasonic weldable and acts as an adhesive when heated. Polyether welds easily and is easy to laminate. Then test a sample on your own equipment."
+        title="Tell us the use case and we'll help you decide."
+        lede="Polyester is RF and ultrasonic weldable and acts as an adhesive when heated. Polyether welds easily and is easy to laminate. You can test samples on your own equipment."
         media={{ src: "/media/roller-blue.webp", alt: "TPU film running over a blue roller", priority: true }}
       />
 

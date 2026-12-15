@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
@@ -28,16 +27,16 @@ export default function TextilesPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <SectionHeading
             className="lg:col-span-5"
-            title="Before you call, think about these."
-            intro="If you can answer most of them, we can usually recommend a film on the first call."
+            title={<>Ready to get started? <span className="text-muted-foreground">If you can answer these questions you&apos;re ready to reach out.</span></>}
+            intro="Come with answers and we can usually recommend a film on the first call — and ship you a sample within two days."
           />
           <div className="lg:col-span-7">
             <BarList
               items={[
-                "How the film bonds to the fabric: heat, adhesive or another method",
-                "Whether the finished product gets washed, flexed or stays wet",
-                "The width you run and the thickness you need",
-                "Color, or a color you need matched",
+                "How will the film bond to the fabric: heat, adhesive or another method?",
+                "Will the finished product get washed or stay wet?",
+                "How wide and how thick does the film need to be?",
+                "Do you have color requirements?",
               ]}
             />
           </div>
@@ -66,9 +65,9 @@ export default function TextilesPage() {
       <Section>
         <MediaSplit flip media={{ src: "/media/warehouse.webp", alt: "Rolls of film staged in the Branford warehouse" }}>
           <p className="label text-muted-foreground">Made in the U.S.</p>
-          <h2 className="display mt-5 text-[length:var(--step-4)]">Moving lamination closer to home?</h2>
+          <h2 className="display mt-5 text-[length:var(--step-4)]">Our film is made in the USA</h2>
           <p className="mt-6 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-            Our film is made domestically, which helps with lead times and with programs that require U.S. content.<Confirm q={4} />
+            This means faster lead times and local customer service from people in the same building as our production lines.
           </p>
         </MediaSplit>
       </Section>
