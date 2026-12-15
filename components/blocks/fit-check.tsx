@@ -98,12 +98,6 @@ export function FitCheck({ good, notFit, footnote }: { good: string[]; notFit: s
             </motion.div>
           </AnimatePresence>
         </div>
-        <div className="mt-5 flex items-center gap-2" aria-hidden>
-          {cols.map((c, i) => (
-            <span key={c.title} className={`h-[3px] transition-[width,background-color] duration-300 ${i === tab ? "w-8 bg-ink" : "w-4 bg-border"}`} />
-          ))}
-          <span className="ml-auto font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">Swipe</span>
-        </div>
       </div>
 
       {footnote ? <p className="mt-10 text-muted-foreground">{footnote}</p> : null}
