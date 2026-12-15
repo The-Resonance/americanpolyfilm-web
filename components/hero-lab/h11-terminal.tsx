@@ -20,7 +20,7 @@ export function H11Terminal() {
       <div className="shell grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:items-end lg:gap-12">
         <h1 className="display text-[clamp(2.125rem,1.1rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.03em] lg:col-span-7">
           TPU film for
-          <span className="block"><SwapRoll words={words} /></span>
+          <span className="-mt-[0.08em] mb-[0.05em] block"><SwapRoll words={words} className="font-mono text-[0.9em] tracking-[-0.045em]" /></span>
           made to order in the size you&nbsp;need.
         </h1>
         <div className="lg:col-span-5">
