@@ -30,17 +30,28 @@ function useIndex(n: number, ms = 2600) {
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/* A: the word rolls up out of a mask and the next one rises in behind it */
-export function SwapRoll({ words }: { words: string[] }) {
+/*
+ * A: the word rolls up out of a mask and the next one rises in behind it.
+ * Every word stays mounted in the same grid cell and only its transform
+ * changes, so nothing is added or removed and the page never shifts.
+ */
+export function SwapRoll({ words, className }: { words: string[]; className?: string }) {
   const i = useIndex(words.length);
+  const prev = (i - 1 + words.length) % words.length;
   return (
-    <Slot words={words} className="overflow-hidden pb-[0.12em] -mb-[0.12em]">
-      <AnimatePresence initial={false} mode="popLayout">
-        <motion.span key={i} className="inline-block" initial={{ y: "105%" }} animate={{ y: 0 }} exit={{ y: "-105%" }} transition={{ duration: 0.7, ease }}>
-          {words[i]}
-        </motion.span>
-      </AnimatePresence>
-    </Slot>
+    <span className={cn("relative inline-grid overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom text-primary", className)}>
+      <span className="sr-only">{words.join(", ")}</span>
+      {words.map((w, n) => (
+        <span
+          key={w}
+          aria-hidden
+          className="col-start-1 row-start-1 whitespace-nowrap transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+          style={{ transform: n === i ? "translateY(0)" : n === prev ? "translateY(-110%)" : "translateY(110%)", transitionDuration: n === i || n === prev ? undefined : "0s" }}
+        >
+          {w}
+        </span>
+      ))}
+    </span>
   );
 }
 
