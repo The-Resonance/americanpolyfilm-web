@@ -52,7 +52,7 @@ const materials: { name: string; ours?: boolean; best: string; rows: Record<(typ
   },
   {
     name: "Polyethylene",
-    best: "Low cost moisture barriers and packaging.",
+    best: "Low cost moisture barriers and\u00a0packaging.",
     rows: {
       "Stretch and recovery": "Stretches, but doesn't recover much.",
       Toughness: "Lower abrasion resistance than TPU.",
