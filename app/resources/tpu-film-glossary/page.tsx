@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 const terms: { term: string; def: string }[] = [
   { term: "Aliphatic TPU", def: "A TPU grade that's UV stable and optically clear. It doesn't yellow or degrade under UV light." },
   { term: "Aromatic TPU", def: "The more common TPU chemistry. Tough and cost effective, but it can yellow in sunlight over time." },
-  { term: "Blown film", def: "Film extruded up through a round die and inflated into a tall bubble, then cooled, flattened and wound. It's how we make film up to about 100 inches wide." },
-  { term: "Durometer", def: "A measure of how hard or soft a material is, read on a scale such as Shore A or Shore D." },
+  { term: "Blown film", def: "Film extruded up through a round die and inflated into a tall bubble, then cooled, flattened and wound. It's how we make film up to 100 inches wide." },
+  { term: "Durometer", def: "A measure of how hard or soft a material is. Our film is measured on the Shore A scale." },
   { term: "Flat die film", def: "Film extruded through a straight slot instead of a round die. Ours runs up to 36 inches wide with a matte finish." },
   { term: "Frost line", def: "The point on a blown film bubble where the melted resin cools and turns from clear to hazy as it sets." },
   { term: "Gauge", def: "The thickness of a film. For TPU film it's usually given in mil or microns." },
@@ -40,8 +40,8 @@ export default function GlossaryPage() {
       <PageIntro
         crumbs={crumbs("resources")}
         question={pages.glossary.question}
-        title="The words in a TPU film spec."
-        lede="Plain definitions of the terms buyers, engineers and quality teams trade before an order."
+        title="Your TPU film glossary"
+        lede="Plain definitions of the terms buyers, engineers and quality teams use to talk about an order."
       />
 
       <Section className="pt-0 md:pt-0">

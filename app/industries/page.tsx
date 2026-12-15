@@ -5,7 +5,6 @@ import { Section, SectionHeading } from "@/components/blocks/section";
 import { MobilePicker as IndustryPicker } from "@/components/blocks/industry-mobile";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
-import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "Industries we serve", description: pages.industries.question };
 
@@ -20,13 +19,6 @@ export default function IndustriesPage() {
       />
       <Section className="pt-0 md:pt-0">
         <IndustryPicker />
-        <Reveal className="mt-16 grid gap-6 border-t border-border pt-10 md:grid-cols-12">
-          <p className="label text-muted-foreground md:col-span-3">Where it goes</p>
-          <p className="measure text-[length:var(--fs-lead)] leading-[1.55] md:col-span-9">
-            Most of our film goes into single use medical products. The rest ends up in jackets, inflatables, industrial parts and university labs, plus a few
-            places that surprised even us.
-          </p>
-        </Reveal>
       </Section>
       <Section tone="ink">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">

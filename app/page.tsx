@@ -54,8 +54,8 @@ export default function HomePage() {
         </Reveal>
         <div className="mt-12 md:mt-16">
           <FitCheck
-            good={["You need TPU film on the Shore A scale", "Made to your spec, not picked off a shelf", "In production quantities, or on the way there"]}
-            notFit={["You need Shore D film", "You need adhesive backed or lined film", "You need PVC or polyethylene", "You need just a few feet of film"]}
+            good={["You need TPU film on the Shore A scale", "You want film made for you, not picked off a shelf", "You want a partner who will understand your project"]}
+            notFit={["You need Shore D film, PVC or polyethylene", "You need adhesive backed or lined film", "You need just a few feet of film"]}
           />
         </div>
         <p className="mt-10 text-[length:var(--fs-lead)] leading-[1.5]">Either way, you&apos;ll know within a few minutes.</p>

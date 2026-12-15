@@ -45,7 +45,7 @@ export default function FilmsPage() {
       </div>
 
       <Section>
-        <SectionHeading title="Three film families." intro={"The plain English version, and how each one brings an idea to\u00a0life."} />
+        <SectionHeading title="Three film families." intro={<>Need a crash course? Head over to our <TextLink href={pages.glossary.href}>glossary</TextLink>.</>} />
         <TabTable
           className="mt-10 md:hidden"
           label="Film family"
@@ -74,7 +74,7 @@ export default function FilmsPage() {
       </Section>
 
       <Section>
-        <SectionHeading size="lg" title="Blown film or flat die?" intro="Neither one is better. They're better for different jobs." />
+        <SectionHeading size="lg" title="Blown film or flat die?" intro="Choose the right film for your needs." />
         <div className="mt-14 grid gap-px bg-border lg:grid-cols-2">
           <Reveal className="bg-background lg:pr-12">
             <div className="relative aspect-[4/3] overflow-hidden bg-muted">
@@ -82,8 +82,7 @@ export default function FilmsPage() {
             </div>
             <h3 className="display mt-8 text-[length:var(--step-3)]">Blown film</h3>
             <p className="mt-4 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-              Think of it like blowing a bubble. The film is pushed up into a tall tube, which lets it run wide and gives it a slight sheen. Up to about 100
-              inches.
+              Blown film is pushed up into a tall tube, which lets it run wide and gives it a slight sheen. Up to about 100&nbsp;inches.
             </p>
             <TextLink href="#sizes" className="mt-6">
               More on blown film
@@ -93,7 +92,7 @@ export default function FilmsPage() {
             <LoopVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" label="Flat film running over a roller" className="aspect-[4/3]" />
             <h3 className="display mt-8 text-[length:var(--step-3)]">Flat die film</h3>
             <p className="mt-4 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-              It comes out of a flat opening. It&apos;s narrower and matte, up to 36 inches, and it can be made without processing aids.
+              Flat die film comes out of a flat opening. It&apos;s narrower and matte, up to 36 inches, and it can be made without processing aids.
             </p>
             <TextLink href={pages.matte.href} className="mt-6">
               More on matte film
@@ -107,7 +106,7 @@ export default function FilmsPage() {
           <SectionHeading
             className="lg:col-span-4"
             title="Hardness, in plain terms."
-            intro="Durometer measures how hard or soft a material is. We work on the Shore A scale, the flexible end. If your spec says Shore D, we're not the supplier you're looking for."
+            intro="Durometer measures how hard or soft a material is. We work on the Shore A scale. If your spec says Shore D, we're not the supplier you're looking for."
           />
           <div className="lg:col-span-7 lg:col-start-6">
             <DurometerScene />
@@ -131,7 +130,7 @@ export default function FilmsPage() {
 
       <Section id="sizes">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. If you need it narrower than 6 inches, a slitting partner cuts it down for you." />
+          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. If you need it narrower than 6 inches, we have a trusted partner who cuts it down for you." />
           <RollScene className="lg:col-span-7 lg:col-start-6" />
         </div>
         <SpecReadout
@@ -147,20 +146,13 @@ export default function FilmsPage() {
       </Section>
 
       <Section className="pt-0 md:pt-0">
-        <div className="grid gap-16 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="display text-[length:var(--step-3)]">UV protection two ways</h2>
-            <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-              You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable and needs no additive.
-            </p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2 className="display text-[length:var(--step-3)]">What we don&apos;t do.</h2>
-            <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-              We don&apos;t add adhesive or liner sheets. We&apos;ll happily point you to partners who handle those.
-            </p>
-          </Reveal>
-        </div>
+        {/* John: "What we don't do" is cut; UV protection stays as its own row. */}
+        <Reveal className="grid gap-6 border-t border-border pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="display text-[length:var(--step-3)] lg:col-span-4">UV protection two ways</h2>
+          <p className="max-w-[58ch] text-[1.0625rem] leading-[1.65] text-muted-foreground lg:col-span-8">
+            You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable and needs no additive.
+          </p>
+        </Reveal>
       </Section>
 
       <Section tone="card" tight>

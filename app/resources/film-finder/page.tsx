@@ -17,7 +17,7 @@ export default function FilmFinderPage() {
         crumbs={crumbs("resources")}
         question={pages.filmFinder.question}
         title="Find your film in five questions."
-        lede="Answer for the product, not the film. You'll get a starting grade, a hardness and a finish to put on your spec."
+        lede="Describe your product and find your film."
       />
       <Section className="pt-0 md:pt-0">
         <FilmFinder />

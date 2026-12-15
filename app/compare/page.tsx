@@ -13,12 +13,11 @@ const questions = [
   { q: "How fast can I get a sample, and how much do I get?", a: "In stock film ships within two business days. You get about two square yards." },
   { q: "What's the minimum order?", a: "About 1,500 to 2,000 lb for a standard run." },
   { q: "Which hardness scale do you work in?", a: "Shore A." },
-  { q: "How wide can you go, and how do you make it?", a: "Blown film up to about 100 inches, flat die film up to 36 inches." },
+  { q: "How wide can you go?", a: "Blown film up to about 100 inches, flat die film up to 36 inches." },
   { q: "Can you match a color?", a: "Yes." },
-  { q: "When I call, who picks up?", a: "A person who knows the film." },
-  { q: "How often has your pricing changed this year?", a: "Ask everyone this one." },
-  { q: "Where is the film made?", a: "In the U.S." },
-  { q: "Will you tell me if we're not a fit?", a: "Within the first few minutes." },
+  { q: "When I call, who picks up?", a: "One of our on-site team members who will answer to your question (or will connect you with the person you're looking for)." },
+  { q: "Where is the film made?", a: "In Branford Connecticut, just as it has been since 1998." },
+  { q: "Will you tell me if we're not a fit?", a: "Yes. Within the first few minutes." },
 ];
 
 export default function ComparePage() {
