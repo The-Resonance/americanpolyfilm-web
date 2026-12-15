@@ -1,6 +1,7 @@
 import { StatementScroll } from "@/components/blocks/statement-scroll";
 import { Confirm } from "@/components/wireframe/confirm";
 import { H11Terminal } from "@/components/hero-lab/h11-terminal";
+import { StickyHold } from "@/components/blocks/sticky-hold";
 
 // The three proof points, word for word from John's copy doc (v1).
 const proof = [
@@ -11,18 +12,22 @@ const proof = [
 
 /**
  * Home hero, option 11 from the hero lab: footage band on top, the headline
- * with the industry typing itself, John's subhead and one ask beside it.
+ * with the industry word rolling up, John's subhead and one ask beside it.
  * Then the blue statement card and the proof row. Nothing over an image.
  */
 export function HomeHero() {
   return (
     <>
-      {/* Option 11 from the hero lab, after Aeye: the footage as a band across the top, then the headline with the industry typing itself, the pitch and the ask beside it. No text over the footage. */}
-      <section aria-label="Introduction">
-        <H11Terminal />
-      </section>
-
-      <StatementScroll />
+      {/* Option 11 from the hero lab, after Aeye: the footage as a band across the top, then the headline with the industry word rolling up, the pitch and the ask beside it. No text over the footage. */}
+      {/* The hero holds still and the blue statement slides up over it */}
+      <div className="relative">
+        <StickyHold>
+          <section aria-label="Introduction">
+            <H11Terminal />
+          </section>
+        </StickyHold>
+        <StatementScroll />
+      </div>
 
       {/* Proof points from the copy doc, ruled like a datasheet on the white page */}
       <section aria-label="Proof points" className="bg-white text-ink">

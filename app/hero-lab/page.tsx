@@ -16,7 +16,7 @@ import { LabFrame } from "@/components/hero-lab/lab-frame";
 export const metadata: Metadata = { title: "Hero options", robots: { index: false } };
 
 const options = [
-  { n: "11", name: "Footage band, typed word", refs: "Aeye", why: "The footage runs as a band on top; the industry types itself in brackets.", C: H11Terminal },
+  { n: "11", name: "Footage band, rolling word", refs: "Aeye", why: "The footage runs as a band on top; the industry word rolls up in blue. Live on the home page.", C: H11Terminal },
   { n: "01", name: "Split with spec band", refs: "QScale and the manufacturer site", why: "Words on white, footage in its own frame, the numbers on a blue band. What is live now.", C: H01Split },
   { n: "02", name: "Type first, wide strip", refs: "Glide", why: "The headline owns the top at full width; the footage becomes a short cinematic strip under it.", C: H02Stacked },
   { n: "03", name: "Centered, word in a blue block", refs: "Reducto and the highlighted word blocks", why: "The industry word sits in a solid blue block like a highlighter. Calm and confident.", C: H03Centered },
