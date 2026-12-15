@@ -8,8 +8,6 @@ import { SpecGrid } from "@/components/blocks/spec-grid";
 import { LoopVideo } from "@/components/blocks/loop-video";
 import { DurometerScene } from "@/components/illustrations/durometer-scene";
 import { RollScene } from "@/components/illustrations/roll-scene";
-import { SpecReadout } from "@/components/elements/spec-readout";
-import { MilConverter } from "@/components/blocks/mil-converter";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { ActionLink, TextLink } from "@/components/site/action-link";
@@ -103,13 +101,12 @@ export default function FilmsPage() {
 
       <Section tone="card">
         <div className="grid gap-12 lg:grid-cols-12">
-          <SectionHeading
-            className="lg:col-span-4"
-            title="Hardness, in plain terms."
-            intro="Durometer measures how hard or soft a material is. We work on the Shore A scale. If your spec says Shore D, we're not the supplier you're looking for."
-          />
-          <div className="lg:col-span-7 lg:col-start-6">
-            <DurometerScene />
+          <div className="lg:col-span-4">
+            <SectionHeading
+              title="Hardness, in plain terms."
+              intro="Durometer measures how hard or soft a material is. We work on the Shore A scale. If your spec says Shore D, we're not the supplier you're looking for."
+            />
+            {/* The 70 and 95 notes sit with the intro; the Shore D row is cut because the intro already says it. */}
             <dl className="mt-10 grid gap-5 text-[0.9375rem] leading-[1.55] text-muted-foreground">
               <div className="grid grid-cols-[3rem_1fr] gap-3 border-t border-border pt-5">
                 <dt className="num font-mono text-primary">70</dt>
@@ -119,12 +116,9 @@ export default function FilmsPage() {
                 <dt className="num font-mono text-primary">95</dt>
                 <dd>Tougher, with more puncture, abrasion and chemical resistance.</dd>
               </div>
-              <div className="grid grid-cols-[3rem_1fr] gap-3 border-t border-border pt-5">
-                <dt className="num font-mono text-foreground">D</dt>
-                <dd>Past 95 the scale switches to Shore D. We don&apos;t make Shore D film.</dd>
-              </div>
             </dl>
           </div>
+          <DurometerScene className="lg:col-span-7 lg:col-start-6" />
         </div>
       </Section>
 
@@ -133,32 +127,16 @@ export default function FilmsPage() {
           <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. If you need it narrower than 6 inches, we have a trusted partner who cuts it down for you." />
           <RollScene className="lg:col-span-7 lg:col-start-6" />
         </div>
-        <SpecReadout
-          tone="paper"
-          className="mt-12 border-t border-border pt-10"
-          items={[
-            { label: "Thickness", value: "1 to 40 mil", note: "25 µm to 1 mm" },
-            { label: "Blown film width", value: "Up to 100 in" },
-            { label: "Flat die width", value: "Up to 36 in", note: "Matte finish" },
-            { label: "Slit by a partner", value: "Under 6 in" },
-          ]}
-        />
       </Section>
 
       <Section className="pt-0 md:pt-0">
         {/* John: "What we don't do" is cut; UV protection stays as its own row. */}
-        <Reveal className="grid gap-6 border-t border-border pt-10 lg:grid-cols-12 lg:gap-12">
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:gap-12">
           <h2 className="display text-[length:var(--step-3)] lg:col-span-4">UV protection two ways</h2>
           <p className="max-w-[58ch] text-[1.0625rem] leading-[1.65] text-muted-foreground lg:col-span-8">
             You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable and needs no additive.
           </p>
         </Reveal>
-      </Section>
-
-      <Section tone="card" tight>
-        <div className="mx-auto max-w-3xl">
-          <MilConverter />
-        </div>
       </Section>
 
       <CtaBand title="Tell us what you need film to do." body="We'll match a film and send samples, usually within two days." action={primaryCta.label} secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />

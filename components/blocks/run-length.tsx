@@ -26,7 +26,7 @@ export function RunLength() {
   const sqyd = valid && yards ? yards * (n[1] / 36) : null;
 
   return (
-    <div className="grid gap-px bg-border lg:grid-cols-12">
+    <div className="grid gap-px border border-border bg-border lg:grid-cols-12">
       <div className="bg-card p-8 md:p-12 lg:col-span-7">
         <p className="label text-muted-foreground">What a run covers at your gauge</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -54,16 +54,16 @@ export function RunLength() {
           A planning estimate at a density of about 1.2 g/cm³. Grades vary, so your quote states the minimum in yards for your exact spec.
         </p>
       </div>
-      <div className="on-ink flex flex-col justify-between gap-10 bg-ink p-8 text-ink-foreground md:p-12 lg:col-span-5" aria-live="polite">
-        <p className="label text-ink-muted">Roughly</p>
+      <div className="flex flex-col justify-between gap-10 bg-card p-8 md:p-12 lg:col-span-5" aria-live="polite">
+        <p className="label text-muted-foreground">Roughly</p>
         {yards && sqyd ? (
           <div>
             <p className="num display text-[length:var(--fs-h1)]">{Math.round(yards).toLocaleString("en-US")}</p>
             <p className="mt-2 font-mono text-primary">linear yards</p>
-            <p className="num mt-8 text-ink-muted">About {Math.round(sqyd).toLocaleString("en-US")} square yards of film</p>
+            <p className="num mt-8 text-muted-foreground">About {Math.round(sqyd).toLocaleString("en-US")} square yards of film</p>
           </div>
         ) : (
-          <p className="text-ink-muted">Enter a weight, width and gauge above zero to see the estimate.</p>
+          <p className="text-muted-foreground">Enter a weight, width and gauge above zero to see the estimate.</p>
         )}
       </div>
     </div>
