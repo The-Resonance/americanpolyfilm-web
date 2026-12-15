@@ -17,10 +17,10 @@ export default function SpecPage() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <Reveal>
-                <h1 className="display mt-4 text-[length:var(--fs-h1)] md:mt-12">Send your spec for a quote.</h1>
+                <h1 className="display mt-4 text-[length:var(--fs-h1)] md:mt-12">Bring your project to life.</h1>
                 <p className="mt-7 text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">
-                  Only your name and work email are required, so leave blank anything you don&apos;t know yet. Your quote states the minimum, the price and the
-                  ship date.
+                  Only your name and work email are required, so leave blank anything you don&apos;t know yet. We&apos;ll tell you the price, the ship date, and the
+                  minimum.
                 </p>
               </Reveal>
               <Reveal delay={0.08} className="mt-12 border-t border-border pt-8">
@@ -48,15 +48,14 @@ export default function SpecPage() {
       </section>
 
       <Section tone="card">
-        <SectionHeading title="What happens after you send it." />
+        <SectionHeading title="After you take the first step, we get started" />
         <div className="mt-12">
           <Timeline
             steps={[
-              { title: "A person reads it", body: "A person replies within one business day, at the work email you gave." },
-              { title: "Open questions get settled", body: "Blank fields are fine. Tell us how the film is used and processed. Our engineers work with you directly to fine tune how the film performs." },
-              { title: "A sample, if you asked for one", body: "In stock film ships within two business days, before you commit or place a PO. About two square yards." },
-              { title: "Your quote", body: "It states the minimum, the price and the ship date for your order." },
-              { title: "Your PO, when you're ready", body: "When the sample and the quote work for you, send a PO and we extrude your film to order." },
+              { title: "Share your ideas and ask your questions", body: "Blank fields are fine. Tell us how the film is used and processed. Our engineers work with you directly to fine tune how the film performs." },
+              { title: "You'll get a sample, if you asked for one", body: "Expect about two square yards of in-stock film, shipped within two business days — before you commit or place a PO." },
+              { title: "We'll send a quote", body: "It states the minimum, the price and the ship date for your order." },
+              { title: "You submit a PO when you're ready", body: "When the sample and the quote work for you, send a PO and we extrude your film to order." },
             ]}
           />
         </div>

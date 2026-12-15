@@ -12,14 +12,14 @@ export type Key = (typeof industryKeys)[number];
 export const industryData: Record<Key, { icon: typeof Factory; title: string; lede: string; uses: string[] }> = {
   medical: {
     icon: Stethoscope,
-    title: "Medical TPU film, made in the U.S. to your spec.",
-    lede: "Most of what we make goes into products that are used once and thrown away. You can't reuse a bandage.",
+    title: "Medical TPU film, made for your project",
+    lede: "Exceptional material for when quality matters more than ever.",
     uses: [
+      "Vacuum formed medical packaging",
       "Surgical drapes and sterile equipment covers",
       "Advanced wound care to make healing safer",
       "External catheters",
       "Products that sit against skin",
-      "Vacuum formed medical packaging, made on our flat die line without processing aids",
     ],
   },
   industrial: {

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Confirm } from "@/components/wireframe/confirm";
 import Image from "next/image";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
@@ -13,17 +12,17 @@ import { Reveal } from "@/components/site/reveal";
 export const metadata: Metadata = { title: "Company", description: pages.company.question };
 
 const beliefs = [
-  { k: "We make film. We don't make resin.", v: "We buy resin from established resin makers and turn it into the film you need. Do that well, charge a fair price, and customers stick around." },
-  { k: "Relationships over squeezing.", v: "Many of our customers have been with us for 10 or 20 years. That doesn't happen by accident." },
-  { k: "The long game.", v: "We send samples to university labs, knowing most projects won't turn into orders. Today's grad students are tomorrow's engineers." },
+  { k: "You bring the idea, we make the film you need.", v: "We buy resin from established resin makers and turn it into the film you need. Do that well, charge a fair price, and customers stick around." },
+  { k: "Your trusted partner.", v: "We believe relationships are at the core of great business strategy. We will be there whenever you need us." },
+  { k: "Moving at your pace.", v: "You'll get samples fast, but we won't pester you to rush your product to the market." },
 ];
 
-// Names and roles as John's copy doc gives them. Matt's role is still [CONFIRM], so it stays blank.
+// Names and roles as John gave them in the copy doc and his review comments.
 const people = [
-  { name: "Paul", role: "Sales" },
+  { name: "Paul Cassella", role: "Head of sales" },
   { name: "John Ehmann", role: "General manager" },
-  { name: "Lizzie", role: "Customer service and inside sales" },
-  { name: "Matt", role: "" },
+  { name: "Lizzie Gutowski", role: "Customer service and inside sales" },
+  { name: "Matt", role: "Head of operations" },
 ];
 
 export default function CompanyPage() {
@@ -33,13 +32,13 @@ export default function CompanyPage() {
         crumbs={crumbs()}
         question={pages.company.question}
         title="A family owned film maker that still answers the phone."
-        lede={<>We&apos;ve been making TPU film for about 30 years.<Confirm q={10} /> American Polyfilm was started by someone in the industry who needed a supplier that would actually help. That&apos;s still the whole idea.</>}
+        lede={<>We&apos;ve been making TPU film in Branford, Connecticut, for more than 25 years. American Polyfilm was started by someone in the industry who needed a supplier that would actually help. That&apos;s still the whole idea.</>}
         media={{ src: "/media/winder-2.webp", alt: "Winders taking up finished film on the Branford plant floor", priority: true }}
       />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
-          <SectionHeading className="lg:col-span-4" title="How we think about it." />
+          <SectionHeading className="lg:col-span-4" title="How we help bring your vision to life." />
           <ol className="lg:col-span-8">
             {beliefs.map((b, i) => (
               <Reveal as="li" key={b.k} delay={i * 0.05} className="grid gap-4 border-t border-foreground py-10 md:grid-cols-[4rem_1fr]">

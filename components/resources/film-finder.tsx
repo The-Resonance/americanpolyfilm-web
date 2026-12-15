@@ -14,8 +14,8 @@ type Question = { id: "market" | "light" | "faces" | "breathe" | "feel"; title: 
 const questions: Question[] = [
   {
     id: "market",
-    title: "What does the film go into?",
-    help: "The end product, not the film. It sets which questions matter next.",
+    title: "What will the film be used for?",
+    help: "",
     options: [
       { id: "medical", label: "A medical device or product" },
       { id: "industrial", label: "An industrial part" },
@@ -161,7 +161,7 @@ export function FilmFinder() {
         {!done ? (
           <motion.fieldset key={q.id} {...anim} className="mt-10 md:mt-14">
             <legend className="display text-[length:var(--fs-h2)] leading-[1.08]">{q.title}</legend>
-            <p className="mt-4 max-w-[52ch] leading-[1.6] text-muted-foreground">{q.help}</p>
+            {q.help ? <p className="mt-4 max-w-[52ch] leading-[1.6] text-muted-foreground">{q.help}</p> : null}
             <div className="mt-10 grid gap-3 sm:grid-cols-2">
               {q.options.map((o) => (
                 <button

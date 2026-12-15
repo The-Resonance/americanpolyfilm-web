@@ -7,7 +7,6 @@ import { Section } from "@/components/blocks/section";
 import { MediaSplit } from "@/components/blocks/media-split";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
-import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "Quality and certification", description: pages.quality.question };
 
@@ -40,11 +39,10 @@ export default function QualityPage() {
             items={[
               { glyph: "seal", term: "Quality system", detail: <>ISO 9001:2015, and ISO certified since 2007. We aren&apos;t ISO 13485 certified. Tell us what your quality team requires and we&apos;ll show you how we support it.<Confirm q={3} /></> },
               { glyph: "document", term: "Documentation", detail: <>A technical data sheet comes with every sample. A TDS, an SDS and compliance letters are available for every grade.<Confirm q={3} note="Certificate of analysis with each lot?" /></> },
-              { glyph: "rolls", term: "Traceability", detail: <Confirm q={3} note="Lot traceability" /> },
-              { glyph: "pellets", term: "Raw materials", detail: "Resin from established resin makers. We don't publish specific suppliers." },
+              { glyph: "rolls", term: "Traceable domestic supply", detail: <><Confirm q={3} note="Lot traceability" /> <Confirm q={4} note="Berry Amendment" /></> },
+              { glyph: "pellets", term: "Raw materials", detail: "Resin from established resin makers." },
               { glyph: "checklist", term: "Biocompatibility", detail: <Confirm q={3} note="What data exists" /> },
-              { glyph: "plant", term: "Where it's made", detail: <>In our U.S. facility in Branford, Connecticut.<Confirm q={10} /></> },
-              { glyph: "pin", term: "Domestic content", detail: <Confirm q={4} note="Berry Amendment" /> },
+              { glyph: "plant", term: "Where it's made", detail: "In our custom-designed facility in Branford, Connecticut." },
             ]}
           />
         </div>
@@ -52,23 +50,12 @@ export default function QualityPage() {
 
       <Section>
         <MediaSplit media={{ src: "/media/rolls-tall.webp", alt: "Finished rolls of film checked and staged for shipping" }}>
-          <p className="label text-muted-foreground">When something goes wrong</p>
-          <h2 className="display mt-5 text-[length:var(--step-4)]">Every manufacturer has a bad day.</h2>
+          <p className="label text-muted-foreground">Have a question?</p>
+          <h2 className="display mt-5 text-[length:var(--step-4)]">We make sure everything is done right, every time.</h2>
           <p className="mt-6 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-            What matters is what happens next. If there&apos;s a problem with our film, we work it out with you, whether that means remaking the film or issuing a
-            credit.
+            If there&apos;s a problem with your order, we work it out with you directly. Have a question? Give us a&nbsp;call.
           </p>
         </MediaSplit>
-      </Section>
-
-      <Section>
-        <Reveal className="grid gap-8 border-t border-foreground pt-10 lg:grid-cols-12">
-          <p className="label text-muted-foreground lg:col-span-3">Steady pricing</p>
-          <div className="lg:col-span-8">
-            <p className="display text-[length:var(--step-4)]">Ask your current supplier how many times your price changed this year.</p>
-            <p className="mt-6 text-[1.0625rem] text-muted-foreground">We price fairly, and we keep it steady.</p>
-          </div>
-        </Reveal>
       </Section>
 
       <CtaBand

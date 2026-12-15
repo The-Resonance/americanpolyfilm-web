@@ -10,12 +10,12 @@ import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = { title: "Industrial TPU film", description: pages.industrial.question };
 
-// What we can add, word for word from John's copy doc. Anti static is [CONFIRM] there.
+// What we can add, from John's copy doc and his review comments. Anti static is [CONFIRM] there.
 const additives = [
   { name: "Flame retardant (FR)", body: "" },
-  { name: "UV protection", body: "Yes, you can add a UV additive to almost any film. But if you need it to stay clear permanently, aliphatic film is UV stable on its own, with no additive needed." },
+  { name: "UV protection", body: "" },
   { name: "Antimicrobial", body: "" },
-  { name: "Color and color matching", body: "Send us a target and we'll match it." },
+  { name: "Color and color matching", body: "" },
   { name: "Anti static", body: "", confirm: 6 },
 ];
 
@@ -26,7 +26,7 @@ export default function IndustrialPage() {
         crumbs={crumbs("industries")}
         question={pages.industrial.question}
         title="Tough TPU films ready for whatever you throw at them."
-        lede="Flame retardant, UV protection, antimicrobial and custom color are mixed into the film as it's made. Nothing is coated on afterward."
+        lede="Flame retardant, UV protection, antimicrobial and custom colors. Made for whatever you need."
         media={{ src: "/media/roller-steel.webp", alt: "Steel roller and bearing on the take off deck", priority: true }}
       />
 
@@ -51,8 +51,7 @@ export default function IndustrialPage() {
           <p className="label text-muted-foreground">The odd jobs</p>
           <h2 className="display mt-5 text-[length:var(--step-4)]">People rarely start with TPU.</h2>
           <p className="mt-6 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-            They come to it after everything else failed. One customer recently tested our film in a fastening application that needed something thick and
-            strong. If your problem is unusual, good. Tell us anyway.
+            They come to it after everything else failed. If your problem is unusual or your application is demanding, good. Tell us&nbsp;anyway.
           </p>
         </MediaSplit>
       </Section>
@@ -69,7 +68,7 @@ export default function IndustrialPage() {
         </div>
       </Section>
 
-      <CtaBand title="Talk through your application." body="Describe the job and the test it has to pass. A person replies within one business day." action="Talk through your application" />
+      <CtaBand title="Tell us what your team needs." body="Describe the job and the test it has to pass. A person replies within one business day." action="Start your project" />
       <Related keys={["films", "processing", "faq"]} />
     </>
   );

@@ -17,10 +17,10 @@ export function ClosingCta() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_50%,rgba(2,14,29,0.55)_0%,rgba(2,14,29,0.35)_55%,rgba(2,14,29,0.6)_100%)]" />
         <div className="mx-auto flex max-w-[56rem] flex-col items-center px-6 py-24 text-center md:py-36">
           <h2 id="closing-heading" className="display text-balance text-[clamp(2.5rem,1.6rem+3.4vw,5rem)] leading-[1] tracking-[-0.03em]">
-            The film shows up. The date holds.
+            We&apos;re on time so your date holds.
           </h2>
           <p className="mt-6 max-w-[42ch] text-pretty text-[1.0625rem] leading-[1.55] text-white/85 md:text-[1.1875rem]">
-            The program gets film in the run size it needs, on the day it planned for, from people who pick up the phone.
+            Your team gets film in the run size it needs, on the day it planned for, from people who pick up the phone.
           </p>
           <div className="mt-10 flex w-full max-w-[20rem] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             <Link
