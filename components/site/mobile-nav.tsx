@@ -11,7 +11,6 @@ import { ApiLockup } from "./logo";
 import { ActionLink } from "./action-link";
 import { Disclosure } from "./disclosure";
 import { motion } from "motion/react";
-import { IsoGlyph } from "@/components/illustrations/iso-glyph";
 import type { GlyphName } from "@/components/illustrations/iso-glyph";
 
 /* A small drawing for each page that has no photo of its own. */
@@ -91,7 +90,7 @@ export function MobileNav() {
                               <Image src={img.src} alt="" fill sizes="48px" className="photo-grade object-cover" />
                             </span>
                           ) : menuGlyphs[k] ? (
-                            <IsoGlyph name={menuGlyphs[k]} className="size-12" />
+                            <span data-wf-graphic="" aria-hidden className="block size-12 shrink-0 bg-muted" />
                           ) : null}
                           <span className="flex flex-col gap-0.5">
                             <span className="text-[1.0625rem] group-aria-[current=page]/l:text-primary">{pages[k].title}</span>
