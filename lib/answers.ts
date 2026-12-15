@@ -11,7 +11,6 @@ import type { PageKey } from "@/lib/site";
 export const answers: Partial<Record<PageKey, string>> = {
   films: "You tell us what the film needs to do. We'll match a film and send samples, usually within two days.",
   matte: "The finish isn't the only difference. Flat die film can be made without processing aids, and that could make it the right fit for your project.",
-  quality: "At some point, someone on your team is going to ask, “Who are these guys?” Here's what to tell them.",
   spec: "Only your name and work email are required, so leave blank anything you don't know yet. We'll tell you the price, the ship date, and the minimum.",
   processing: "Polyester is RF and ultrasonic weldable and acts as an adhesive when heated. Polyether welds easily and is easy to laminate. You can test samples on your own equipment.",
   minimum: "Every order is extruded to order for your program, and each run has setup costs whatever its size, so the minimum keeps a run worth making. If you need less, start with a sample and ask.",
@@ -27,7 +26,7 @@ export const answers: Partial<Record<PageKey, string>> = {
   argotec: "Argotec is a long established name in TPU film, and it's now part of Mativ. Plenty of teams are happy there. But if you need medical film made to order, with faster samples and a direct line to the people making it, here's how we compare.",
   outdoor: "Seams, bonded layers, shapewear and protective garments. Film that stretches, seals and holds up, from people who will work through the details with your product team.",
   filmFinder: "Describe your product and find your film.",
-  contact: "For a quote, send your spec through the form. A person replies within one business day.",
+  contact: "For a quote, send your spec through the form. Our team replies within one business day.",
   company: "We've been making TPU film in Branford, Connecticut, for more than 25 years. American Polyfilm was started by someone in the industry who needed a supplier that would actually help. That's still the whole idea.",
   bigVsMto: "Both can make good TPU film. The difference usually shows up before your first order and after it.",
   tpuVsOther: "We only make TPU, so read this with that in mind. Here's where it wins, and where another film is the better call.",

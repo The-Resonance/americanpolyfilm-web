@@ -16,12 +16,7 @@ export default function QualityPage() {
       <PageIntro
         crumbs={crumbs()}
         question={pages.quality.question}
-        title="A supplier you can defend to quality and purchasing."
-        lede={
-          <>
-            At some point, someone on your team is going to ask, &ldquo;Who are these guys?&rdquo; Here&apos;s what to tell them.
-          </>
-        }
+        title="A supplier you can trust. Quality you can count on."
       />
 
       {/* The supplier file, after the compliance list pattern (A1: Harvey): heading left, one row per item right */}
@@ -37,12 +32,12 @@ export default function QualityPage() {
           <SpecGrid
             className="lg:col-span-8"
             items={[
-              { glyph: "seal", term: "Quality system", detail: <>ISO 9001:2015, and ISO certified since 2007. We aren&apos;t ISO 13485 certified. Tell us what your quality team requires and we&apos;ll show you how we support it.<Confirm q={3} /></> },
-              { glyph: "document", term: "Documentation", detail: <>A technical data sheet comes with every sample. A TDS, an SDS and compliance letters are available for every grade.<Confirm q={3} note="Certificate of analysis with each lot?" /></> },
+              { glyph: "seal", term: "Quality system", detail: <>ISO 9001:2015, and ISO certified since 2007. Tell us what your quality team requires and we&apos;ll show you how we support it.<Confirm q={3} /></> },
+              { glyph: "document", term: "Documentation", detail: <>A technical data sheet comes with every sample.<Confirm q={3} note="Certificate of analysis with each lot?" /></> },
               { glyph: "rolls", term: "Traceable domestic supply", detail: <><Confirm q={3} note="Lot traceability" /> <Confirm q={4} note="Berry Amendment" /></> },
-              { glyph: "pellets", term: "Raw materials", detail: "Resin from established resin makers." },
+              { glyph: "pellets", term: "Raw materials", detail: "We source from established resin makers." },
               { glyph: "checklist", term: "Biocompatibility", detail: <Confirm q={3} note="What data exists" /> },
-              { glyph: "plant", term: "Where it's made", detail: "In our custom-designed facility in Branford, Connecticut." },
+              { glyph: "plant", term: "Made in the USA since 1998", detail: "All film is made to order in our custom facility in Branford, Connecticut." },
             ]}
           />
         </div>
