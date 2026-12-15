@@ -18,7 +18,7 @@ export function LayerArt({ name, alt, still }: { name: string; alt: string; stil
   }, []);
   const base = `/illustrations/layers/${name}`;
   return (
-    <span className="relative block aspect-[4/3] w-full overflow-hidden bg-[#0b0c0f]">
+    <span className="relative block aspect-[4/3] w-full overflow-hidden bg-ink">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img data-keep-img src={`${base}.webp`} alt={alt} className="absolute inset-0 size-full object-cover" />
       {still ? null : (
