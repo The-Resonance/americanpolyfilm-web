@@ -19,7 +19,7 @@ export function H12Split() {
   return (
     <div className="shell bg-white pt-6 md:pt-8 lg:flex lg:h-[var(--hold-h,auto)] lg:min-h-[40rem] lg:flex-col">
       <div
-        className="flex w-full flex-1 flex-col gap-[var(--pad)] bg-muted p-[var(--pad)] [--pad:1.25rem] md:[--pad:2rem] lg:[--pad:3rem] [--cut:2rem] md:[--cut:3rem] lg:[--cut:3.5rem]"
+        className="flex w-full flex-1 flex-col gap-[var(--pad)] bg-muted p-[var(--pad)] pt-[calc(var(--cut)+1rem)] lg:pt-[var(--pad)] [--pad:1.5rem] md:[--pad:2rem] lg:[--pad:3rem] [--cut:2rem] md:[--cut:3rem] lg:[--cut:3.5rem]"
         style={{ clipPath: cut }}
       >
         <div className="grid flex-1 gap-[var(--pad)] lg:grid-cols-2 lg:items-stretch">
