@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { nb } from "@/lib/nb";
 import { ArrowRight } from "lucide-react";
 import { pages, type PageKey } from "@/lib/site";
 import { answers } from "@/lib/answers";
@@ -34,7 +35,7 @@ export function Related({ keys, title = "Related" }: { keys: PageKey[]; title?: 
               >
                 <span className="block">
                   <span className="block max-w-[20ch] text-balance text-[clamp(1.375rem,1.15rem+0.7vw,1.75rem)] leading-[1.15] tracking-[-0.015em]">
-                    {pages[k].title}
+                    {nb(pages[k].title)}
                   </span>
                   {answers[k] ? (
                     <span className={cn("mt-4 block max-w-[46ch] text-pretty text-[0.9375rem] leading-[1.5]", i === 2 ? "text-white/80" : "text-ink/70")}>
