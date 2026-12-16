@@ -9,19 +9,20 @@ import { specs, sub, words } from "./data";
  * the headline, the pitch and the ask on the left, the footage large on the
  * right, and the spec readout along the bottom, set in from the left.
  * The panel's top left corner is cut at 45 degrees, the slant of the A in
- * the APi logo. One measure, the page gutter, sets the space on every side
- * of the panel's content and between the rows, so it stays even.
+ * the APi logo. The panel's edges line up with the logo and the menu, and
+ * one measure (--pad) sets the space on every side of its content and
+ * between the rows, so it stays even.
  */
 const cut = "polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut))";
 
 export function H12Split() {
   return (
-    <div className="bg-white pt-3 md:pt-4 lg:flex lg:h-[var(--hold-h,auto)] lg:min-h-[40rem] lg:flex-col">
+    <div className="shell bg-white pt-3 md:pt-4 lg:flex lg:h-[var(--hold-h,auto)] lg:min-h-[40rem] lg:flex-col">
       <div
-        className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-[var(--gutter)] bg-muted p-[var(--gutter)] [--cut:2rem] md:[--cut:3rem] lg:[--cut:3.5rem]"
+        className="flex w-full flex-1 flex-col gap-[var(--pad)] bg-muted p-[var(--pad)] [--pad:1.25rem] md:[--pad:2rem] lg:[--pad:3rem] [--cut:2rem] md:[--cut:3rem] lg:[--cut:3.5rem]"
         style={{ clipPath: cut }}
       >
-        <div className="grid flex-1 gap-[var(--gutter)] lg:grid-cols-2 lg:items-stretch">
+        <div className="grid flex-1 gap-[var(--pad)] lg:grid-cols-2 lg:items-stretch">
           <div className="flex flex-col lg:justify-between lg:gap-8">
             <h1 className="display text-[clamp(2.125rem,1.1rem+3vw,4rem)] lg:text-[min(clamp(2.125rem,1.1rem+3vw,4rem),8dvh)] leading-[1.02] tracking-[-0.03em]">
               TPU film for
