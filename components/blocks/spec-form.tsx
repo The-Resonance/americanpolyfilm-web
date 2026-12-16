@@ -94,7 +94,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
         <ul className="mt-10 flex flex-col gap-3 text-[1.0625rem] text-ink-muted">
           <li>A person at American Polyfilm replies within one business day.</li>
           <li>Your quote states the minimum, the price and the ship date.</li>
-          {sample ? <li>You asked for a sample. In stock film ships within two business days.</li> : null}
+          {sample ? <li>You asked for a sample. In-stock film ships within two business days.</li> : null}
           <li>
             Need it sooner? Call{" "}
             <a href={contact.phoneHref} className="num text-ink-foreground underline underline-offset-4">
@@ -214,7 +214,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             />
             <span>
               <span className="font-medium">Send me a sample too</span>
-              <span className="block text-[0.875rem] text-muted-foreground">About two square yards of in stock film, shipped within two business days.</span>
+              <span className="block text-[0.875rem] text-muted-foreground">About two square yards of in-stock film, shipped within two business days.</span>
             </span>
           </label>
         </div>

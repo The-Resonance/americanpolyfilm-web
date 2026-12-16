@@ -62,7 +62,7 @@ export default function OutdoorPage() {
         </div>
       </Section>
 
-      <CtaBand title="Tell us what you're making." body="We'll work out a film that matches it." action="Send us what you're making" />
+      <CtaBand title="Tell us what you're making." body="We'll work out a film that matches it." action="Start your project" />
       <Related keys={["textiles", "customers", "films"]} />
     </>
   );

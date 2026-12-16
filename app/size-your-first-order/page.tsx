@@ -25,7 +25,7 @@ export default function SizeFirstPage() {
         <div className="mt-10">
           <Timeline
             steps={[
-              { title: "Test a sample first", body: "In stock film ships within two business days, before you commit or place a PO. About two square yards." },
+              { title: "Test a sample first", body: "In-stock film ships within two business days, before you commit or place a PO. About two square yards." },
               { title: "Work out what one build uses", body: "Start from the part: film area per unit, times units per build, at the gauge and width you'll order." },
               { title: "Measure your scrap", body: "Die cutting and welding both lose some film to setup and trim. Measure the loss on your sample runs. A measured number beats a guessed percentage." },
               { title: "Plan the pilot", body: "Decide how many builds the pilot needs, and add film for the tests you'll repeat once the first parts come off." },

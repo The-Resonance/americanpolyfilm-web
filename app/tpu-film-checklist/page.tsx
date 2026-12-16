@@ -19,7 +19,7 @@ const items = [
   { k: "Color or additives", body: "A Pantone reference or a physical color sample. Then name any additive, for example antimicrobial, flame retardant, static dissipative or UV stabilized." },
   { k: "Volume", body: "Two numbers: the first order and the yearly volume. A standard run is about 1,500 to 2,000 lb. If you only want a sample for now, say so." },
   { k: "Timing", body: "The date you need film on your dock, and whether that date can move. Every quote carries a ship date, so you can check it against your build." },
-  { k: "Documents", body: "Which documents your quality team needs before it signs off. We provide a TDS, an SDS and compliance letters. We hold ISO 9001:2015 and aren't ISO 13485 certified." },
+  { k: "Documents", body: "Which documents your quality team needs before it signs off. We provide a TDS, an SDS, and compliance letters. We hold ISO 9001:2015 and aren't ISO 13485 certified." },
 ];
 
 export default function ChecklistPage() {

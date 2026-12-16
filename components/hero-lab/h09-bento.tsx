@@ -27,7 +27,7 @@ export function H09Bento() {
           <div className="flex flex-col justify-between gap-6 bg-brand p-6 text-white">
             <p className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-white/80">Samples</p>
             <p className="num text-[2rem] leading-none tracking-[-0.02em]">In 2 days</p>
-            <p className="text-[0.875rem] leading-[1.4] text-white/85">In stock film, about two square yards to test.</p>
+            <p className="text-[0.875rem] leading-[1.4] text-white/85">In-stock film, about two square yards to test.</p>
           </div>
         </div>
       </div>

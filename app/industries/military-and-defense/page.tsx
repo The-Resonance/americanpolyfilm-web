@@ -18,8 +18,9 @@ export default function DefensePage() {
         variant="split"
         crumbs={crumbs("industries")}
         question={pages.defense.question}
-        title="U.S. made TPU film for defense programs."
-        lede={<>Every roll is extruded in our U.S. facility. If your program needs domestic supply and a supplier that answers the phone, we&apos;re a good place to start.<Confirm q={7} /></>}
+        // John: the line breaks read strangely, so the title breaks only between its two phrases
+        title={<><span className="whitespace-nowrap">U.S. made TPU film</span> <span className="whitespace-nowrap">for defense programs.</span></>}
+        lede={<>Every roll is extruded in our U.S. facility. If your program needs domestic supply and a supplier that answers the phone, we&apos;re the place to start.<Confirm q={7} /></>}
         media={{ src: "/media/rolls-crop.webp", alt: "Finished rolls of heavy gauge TPU film", priority: true }}
       />
 

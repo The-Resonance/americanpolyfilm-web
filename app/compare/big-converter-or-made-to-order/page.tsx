@@ -11,7 +11,7 @@ import { Reveal } from "@/components/site/reveal";
 export const metadata: Metadata = { title: "Big converter or made to order", description: pages.bigVsMto.question };
 
 const compareRows: [string, string, string][] = [
-  ["Getting a sample", "Often a formal request, and sometimes weeks or months", "In stock film ships within two days"],
+  ["Getting a sample", "Often a formal request, and sometimes weeks or months", "In-stock film ships within two days"],
   ["Who you talk to", "Forms and general inboxes", "People who know the film, by phone or email"],
   ["Minimums", "Can be high and firm", "About 1,500 to 2,000 lb for a standard run"],
   ["Pricing", "May shift as company priorities shift", "Fair and steady"],
