@@ -17,7 +17,7 @@ const cut = "polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut))";
 
 export function H12Split() {
   return (
-    <div className="shell bg-white pt-3 md:pt-4 lg:flex lg:h-[var(--hold-h,auto)] lg:min-h-[40rem] lg:flex-col">
+    <div className="shell bg-white pt-6 md:pt-8 lg:flex lg:h-[var(--hold-h,auto)] lg:min-h-[40rem] lg:flex-col">
       <div
         className="flex w-full flex-1 flex-col gap-[var(--pad)] bg-muted p-[var(--pad)] [--pad:1.25rem] md:[--pad:2rem] lg:[--pad:3rem] [--cut:2rem] md:[--cut:3rem] lg:[--cut:3.5rem]"
         style={{ clipPath: cut }}
