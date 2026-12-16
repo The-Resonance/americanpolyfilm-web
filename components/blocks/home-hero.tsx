@@ -1,6 +1,6 @@
 import { StatementScroll } from "@/components/blocks/statement-scroll";
 import { Confirm } from "@/components/wireframe/confirm";
-import { H11Terminal } from "@/components/hero-lab/h11-terminal";
+import { H12Split } from "@/components/hero-lab/h12-split";
 import { StickyHold } from "@/components/blocks/sticky-hold";
 
 // The three proof points, word for word from John's copy doc (v1).
@@ -23,7 +23,7 @@ export function HomeHero() {
       <div className="relative">
         <StickyHold>
           <section aria-label="Introduction">
-            <H11Terminal />
+            <H12Split />
           </section>
         </StickyHold>
         <StatementScroll />
