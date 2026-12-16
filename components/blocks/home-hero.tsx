@@ -1,7 +1,5 @@
-import { StatementScroll } from "@/components/blocks/statement-scroll";
 import { Confirm } from "@/components/wireframe/confirm";
 import { H12Split } from "@/components/hero-lab/h12-split";
-import { StickyHold } from "@/components/blocks/sticky-hold";
 
 // The three proof points, word for word from John's copy doc (v1).
 const proof = [
@@ -11,35 +9,35 @@ const proof = [
 ];
 
 /**
- * Home hero, option 11 from the hero lab: footage band on top, the headline
- * with the industry word rolling up, John's subhead and one ask beside it.
- * Then the blue statement card and the proof row. Nothing over an image.
+ * Home hero after Pete's concept (H12 from the hero lab), then the statement
+ * and the proof row on the white page, ruled like a datasheet (option 3 of
+ * the below hero proposals, picked by Israel on Dec 16). The statement and
+ * the row line up with the logo and the menu, like the hero panel.
  */
 export function HomeHero() {
   return (
     <>
-      {/* Option 11 from the hero lab, after Aeye: the footage as a band across the top, then the headline with the industry word rolling up, the pitch and the ask beside it. No text over the footage. */}
-      {/* The hero holds still and the blue statement slides up over it */}
-      <div className="relative">
-        <StickyHold>
-          <section aria-label="Introduction">
-            <H12Split />
-          </section>
-        </StickyHold>
-        <StatementScroll />
-      </div>
+      <section aria-label="Introduction">
+        <H12Split />
+      </section>
 
-      {/* Proof points from the copy doc, ruled like a datasheet on the white page */}
+      {/* The statement, then the proof points from the copy doc */}
       <section aria-label="Proof points" className="bg-white text-ink">
         <div className="shell section-y">
-          <ul className="border-y border-ink md:grid md:grid-cols-3">
-            {proof.map((p) => (
-              <li key={p.title} className="border-b border-border py-6 last:border-b-0 md:border-b-0 md:border-l md:px-6 md:py-8 md:first:border-l-0 md:first:pl-0">
-                <h2 className="display text-[1.375rem] leading-[1.2] tracking-[-0.015em] md:text-[1.5rem]">{p.title}</h2>
-                <p className="mt-3 max-w-[38ch] text-[0.9375rem] leading-[1.55] text-muted-foreground">{p.body}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="border-t border-ink pt-10 md:pt-14">
+            <p className="display max-w-[30ch] text-balance text-[clamp(1.75rem,1rem+2.4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+              You&apos;ve got a product, a spec (or half of one) and a short list of suppliers.{" "}
+              <span className="text-muted-foreground">Which one will make your film, in your quantity, and still pick up the&nbsp;phone?</span>
+            </p>
+            <ul className="mt-14 border-y border-ink md:mt-24 md:grid md:grid-cols-3">
+              {proof.map((p) => (
+                <li key={p.title} className="border-b border-border py-6 last:border-b-0 md:border-b-0 md:border-l md:px-6 md:py-8 md:first:border-l-0 md:first:pl-0">
+                  <h2 className="display text-[1.375rem] leading-[1.2] tracking-[-0.015em] md:text-[1.5rem]">{p.title}</h2>
+                  <p className="mt-3 max-w-[38ch] text-[0.9375rem] leading-[1.55] text-muted-foreground">{p.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     </>
