@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { get, put } from "@vercel/blob";
+import { get, list, put } from "@vercel/blob";
 
 /*
  * Review comments for the wireframes, one private JSON file per page in the
@@ -42,6 +42,16 @@ async function write(path: string, list: Comment[]) {
 const clean = (s: unknown, max: number) => String(s ?? "").slice(0, max).trim();
 
 export async function GET(req: NextRequest) {
+  // ?open=1 lists every open comment on every page, so a review pass can check the whole site at once
+  if (req.nextUrl.searchParams.get("open")) {
+    const { blobs } = await list({ prefix: "comments/" });
+    const pages = await Promise.all(blobs.map(async (b) => {
+      const name = b.pathname.replace(/^comments\//, "").replace(/\.json$/, "");
+      return read(name === "home" ? "/" : `/${name}`);
+    }));
+    const open = pages.flat().filter((c) => !c.resolved).map(({ id, path, name, text, at, hint, replies }) => ({ id, path, name, text, at, hint, replies }));
+    return NextResponse.json({ files: blobs.length, open }, { headers: { "Cache-Control": "no-store" } });
+  }
   const path = req.nextUrl.searchParams.get("path") ?? "/";
   return NextResponse.json(await read(path), { headers: { "Cache-Control": "no-store" } });
 }
