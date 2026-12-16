@@ -37,7 +37,7 @@ export default function QualityPage() {
               { glyph: "rolls", term: "Traceable domestic supply", detail: <><Confirm q={3} note="Lot traceability" /> <Confirm q={4} note="Berry Amendment" /></> },
               { glyph: "pellets", term: "Raw materials", detail: "We source from established resin makers." },
               { glyph: "checklist", term: "Biocompatibility", detail: <Confirm q={3} note="What data exists" /> },
-              { glyph: "plant", term: "Made in the USA since 1998", detail: "All film is made to order in our custom facility in Branford, Connecticut." },
+              { glyph: "plant", term: "Made in the USA since 1998", detail: "All film is made to order in our custom facility in Branford,\u00a0Connecticut." },
             ]}
           />
         </div>
