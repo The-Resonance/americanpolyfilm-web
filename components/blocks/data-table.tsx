@@ -23,7 +23,7 @@ export function DataTable({
       <div className={cn("md:hidden", className)}>
         {caption ? <p className="sr-only">{caption}</p> : null}
         {rows.map((r, ri) => (
-          <div key={ri} className="border-t border-foreground py-6 first:border-t-foreground">
+          <div key={ri} className="border-t border-foreground py-6 first:border-t-foreground last:border-b">
             <div className="text-[length:var(--fs-lead)]">{r[0]}</div>
             <dl className="mt-4 grid gap-3">
               {r.slice(1).map((cell, ci) => {

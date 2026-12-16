@@ -17,11 +17,11 @@ export default function IndustriesPage() {
         title="TPU film for products where other materials didn't work."
         lede="When your other options fail, TPU film can stretch, seal, and hold up to whatever your design needs."
       />
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <IndustryGrid />
       </Section>
       <Section tone="card">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-12 lg:grid-cols-12">
           <SectionHeading
             className="lg:col-span-7"
             size="lg"
@@ -31,7 +31,7 @@ export default function IndustriesPage() {
           />
           <ol className="lg:col-span-4 lg:col-start-9">
             {["What it does", "What it touches", "What it has to survive"].map((t, i) => (
-              <li key={t} className="flex items-baseline gap-5 border-t border-border py-4">
+              <li key={t} className="flex items-baseline gap-5 border-t border-border py-4 last:border-b">
                 <span className="num font-mono text-primary">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[length:var(--fs-lead)] font-medium">{t}</span>
               </li>

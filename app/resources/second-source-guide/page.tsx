@@ -49,7 +49,7 @@ export default function SecondSourcePage() {
         lede="Programs add a second film supplier for supply risk, lead time or a minimum that no longer fits. Here's the order that keeps production running while you do it."
       />
 
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <ol className="relative grid gap-0">
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={0.03} className="grid gap-6 border-t border-border py-12 md:grid-cols-12 md:gap-10 md:py-16">

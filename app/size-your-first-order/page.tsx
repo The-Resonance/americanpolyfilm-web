@@ -20,7 +20,7 @@ export default function SizeFirstPage() {
         lede="Size the run from what one build uses, plus the scrap you've measured in your own process. Then compare the standard run with a year of use, not just the pilot."
       />
 
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <SectionHeading title="Sizing a first run." />
         <div className="mt-10">
           <Timeline

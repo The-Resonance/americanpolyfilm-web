@@ -50,7 +50,7 @@ export default function FaqPage() {
         lede="Mostly the minimum, stock, timing, sizes and samples. Here are the straight answers."
       />
       {groups.map((g, i) => (
-        <Section key={g.title} tone={i % 2 ? "card" : "paper"} tight>
+        <Section key={g.title} tone={i % 2 ? "paper" : "card"} tight>
           <div className="grid gap-10 lg:grid-cols-12">
             <h2 className="label text-muted-foreground lg:col-span-3 lg:pt-7">{g.title}</h2>
             <div className="lg:col-span-9">

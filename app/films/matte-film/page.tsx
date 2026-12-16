@@ -42,7 +42,7 @@ export default function MattePage() {
       </section>
 
       {/* With the "new line" module cut, the question gets the full section: large heading left, the answer right. */}
-      <Section tone="card">
+      <Section>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <Reveal className="lg:col-span-6">
             <h2 className="display text-[length:var(--fs-h2)]">Is matte film right for&nbsp;you?</h2>

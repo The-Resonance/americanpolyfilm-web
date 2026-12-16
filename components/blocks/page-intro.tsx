@@ -28,7 +28,7 @@ export function PageIntro({
   const blue = variant === "never";
   return (
     <section className={cn("relative", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
-      <div className={cn("shell grid gap-10 pt-10 md:pt-14", lede || children || media ? "pb-16 md:pb-24" : "pb-8 md:pb-12", variant === "split" && media ? "lg:grid-cols-12 lg:items-start" : "")}>
+      <div className={cn("shell grid gap-10 pt-10 md:pt-14", lede || children || media ? "pb-[clamp(3.5rem,2.5rem+4vw,7rem)]" : "pb-[clamp(3.5rem,2.5rem+4vw,7rem)]", variant === "split" && media ? "lg:grid-cols-12 lg:items-start" : "")}>
         <div className={cn(variant === "split" && media ? "lg:col-span-7" : "")}>
           <Reveal delay={0.06}>
             <h1 className="display mt-4 max-w-[16ch] text-[length:var(--fs-h1)] md:mt-12">{nb(title)}</h1>
