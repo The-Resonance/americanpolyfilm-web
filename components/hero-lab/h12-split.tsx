@@ -43,19 +43,22 @@ export function H12Split() {
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 border border-border bg-white md:grid-cols-4">
+        {/* Phones: one row per spec, label left and value right. From sm: a 2 by 2 grid, from lg: one row of 4. */}
+        <dl className="grid border border-border bg-white sm:grid-cols-2 lg:grid-cols-4">
           {specs.map((s, i) => (
             <div
               key={s.k}
               className={[
-                "px-5 py-4 md:px-6 md:py-5",
-                i % 2 === 1 ? "border-l border-border" : "",
-                i > 1 ? "border-t border-border md:border-t-0" : "",
-                i === 2 ? "md:border-l" : "",
+                "flex items-baseline justify-between gap-4 px-5 py-4 sm:block md:px-6 md:py-5",
+                i > 0 ? "border-t border-border" : "",
+                i === 1 ? "sm:border-t-0" : "",
+                i % 2 === 1 ? "sm:border-l" : "",
+                i > 1 ? "lg:border-t-0" : "",
+                i === 2 ? "lg:border-l" : "",
               ].join(" ")}
             >
               <dt className="label text-muted-foreground">{s.k}</dt>
-              <dd className="num display mt-2 whitespace-nowrap text-[1.25rem] leading-tight md:text-[1.5rem]">{s.v}</dd>
+              <dd className="num display text-nowrap text-[1.125rem] leading-tight sm:mt-2 sm:text-[1.25rem] md:text-[1.5rem]">{s.v}</dd>
             </div>
           ))}
         </dl>
