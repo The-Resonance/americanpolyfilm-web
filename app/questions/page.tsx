@@ -7,7 +7,7 @@ export default function QuestionsPage() {
   return (
     <div className="wfx shell">
       <div className="intro">
-        <h1>Open questions for the APi team</h1>
+        <h1>Open questions for the API team</h1>
         <p className="lede">From John&apos;s placeholder copy doc. Every Confirm tag on the site points to one of these, so we can settle them in one review.</p>
       </div>
       <ol className="border-t border-border">
