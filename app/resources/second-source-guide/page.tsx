@@ -77,7 +77,6 @@ export default function SecondSourcePage() {
       </Section>
 
       <CtaBand
-        tone="blue"
         title="Start with the packet and a sample."
         body="Both can be on their way this week."
        

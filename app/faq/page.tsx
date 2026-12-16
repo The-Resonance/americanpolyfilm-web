@@ -59,7 +59,7 @@ export default function FaqPage() {
           </div>
         </Section>
       ))}
-      <CtaBand tone="blue" title="Didn't see your question?" body="Call and a person picks up, or send what you have." secondary={{ label: "Contact", href: pages.contact.href }} />
+      <CtaBand title="Didn't see your question?" body="Call and a person picks up, or send what you have." secondary={{ label: "Contact", href: pages.contact.href }} />
       <Related keys={["minimum", "leadTime", "films"]} />
     </>
   );

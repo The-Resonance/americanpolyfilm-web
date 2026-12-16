@@ -56,7 +56,7 @@ export default function ArgotecPage() {
         </div>
       </Section>
 
-      <CtaBand tone="blue" title="Don't take our word for it." body="Run our supplier checklist on both of us, and go with the better fit." action="Request medical samples" />
+      <CtaBand title="Don't take our word for it." body="Run our supplier checklist on both of us, and go with the better fit." action="Request medical samples" />
       <Related keys={["medical", "bigVsMto", "quality"]} />
     </>
   );

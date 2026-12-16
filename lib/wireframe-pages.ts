@@ -38,9 +38,9 @@ export const PAGES: Page[] = [
   { nav: "Films", label: "Matte film", path: "/films/matte-film", template: "Film", question: "Who makes matte TPU film?" },
   { nav: "Films", label: "Processing and fabricating", path: "/processing-and-fabricating", template: "Answer", question: "How do I die cut, laminate or seal TPU film?" },
 
-  { nav: "Compare", label: "Compare suppliers", path: "/compare", template: "Hub", question: "What should I ask a TPU film supplier before I place an order?" },
-  { nav: "Compare", label: "Big converter or made to order", path: "/compare/big-converter-or-made-to-order", template: "Answer", example: true, question: "Should I buy from a big TPU film converter or a made to order maker?" },
-  { nav: "Compare", label: "Argotec alternatives", path: "/compare/argotec-alternatives", template: "Answer", question: "What are the alternatives to Argotec for medical TPU film made to order?" },
+  { nav: "Resources", label: "Compare suppliers", path: "/compare", template: "Hub", question: "What should I ask a TPU film supplier before I place an order?" },
+  { nav: "Resources", label: "Big converter or made to order", path: "/compare/big-converter-or-made-to-order", template: "Answer", example: true, question: "Should I buy from a big TPU film converter or a made to order maker?" },
+  { nav: "Resources", label: "Argotec alternatives", path: "/compare/argotec-alternatives", template: "Answer", question: "What are the alternatives to Argotec for medical TPU film made to order?" },
 
   { nav: "Ordering", label: "How we price", path: "/pricing", template: "Answer", question: "How much does custom TPU film cost?" },
   { nav: "Ordering", label: "Minimum order", path: "/minimum-order", template: "Answer", question: "What is the minimum order for blown TPU film?" },

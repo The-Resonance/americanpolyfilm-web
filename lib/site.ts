@@ -97,10 +97,10 @@ export type NavGroup = {
 export const nav: NavGroup[] = [
   { label: "Industries", href: "/industries", blurb: "Film for products where other materials didn't work.", items: ["medical", "industrial", "textiles", "outdoor", "inflatables", "defense"] },
   { label: "Films", href: "/films", blurb: "Made to your thickness, width, hardness and color.", items: ["films", "matte", "processing"] },
-  { label: "Compare", href: "/compare", blurb: "The questions to ask any TPU film supplier.", items: ["compare", "bigVsMto", "argotec"] },
   { label: "Ordering", href: "/pricing", blurb: "Minimums, lead times and what happens after yes.", items: ["pricing", "minimum", "leadTime", "sizeFirst", "firstOrder", "faq"] },
   // John: narrow Resources to the film finder, the supplier packet and the glossary; FAQs live under Ordering.
-  { label: "Resources", href: "/resources", blurb: "Free tools and guides to help you bring your project to life", items: ["filmFinder", "supplierPacket", "glossary"] },
+  // John (Dec 16): Compare and Resources overlap, so the compare pages join Resources. Six items, three per row, like Industries.
+  { label: "Resources", href: "/resources", blurb: "Free tools and guides to help you bring your project to life", items: ["compare", "bigVsMto", "argotec", "filmFinder", "supplierPacket", "glossary"] },
   { label: "Company", href: "/company", blurb: "Family owned, and still answering the phone.", items: ["company", "quality", "customers", "contact"], titlesOnly: true },
 ];
 

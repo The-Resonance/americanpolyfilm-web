@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   description: "Free tools and guides for engineers and buyers specifying TPU film: a film finder, a pilot run planner, the spec checklist and a supplier packet.",
 };
 
-const guides: PageKey[] = ["tpuVsOther", "secondSource", "glossary", "faq"];
+// John (Dec 16): the compare pages live under Resources now, so they list here too.
+const guides: PageKey[] = ["compare", "bigVsMto", "argotec", "tpuVsOther", "secondSource", "glossary", "faq"];
 
 export default function ResourcesPage() {
   return (
@@ -99,7 +100,7 @@ export default function ResourcesPage() {
         </ul>
       </Section>
 
-      <CtaBand tone="blue" title="Done with the tools? Send the spec." body="Half a spec is fine. A person replies within one business day." />
+      <CtaBand title="Done with the tools? Send the spec." body="Half a spec is fine. A person replies within one business day." />
     </>
   );
 }
