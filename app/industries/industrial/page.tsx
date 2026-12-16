@@ -36,7 +36,7 @@ export default function IndustrialPage() {
         <ul className="mt-12 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-3">
           {additives.map((a, i) => (
             <Reveal as="li" key={a.name} delay={i * 0.04} className="flex flex-col bg-background py-8 md:p-10">
-              <h3 className="display text-[length:var(--step-3)] leading-[1.15]">{a.name}</h3>
+              <h3 className="display text-[length:var(--step-3)]">{a.name}</h3>
               {a.body ? <p className="mt-3 leading-[1.6] text-muted-foreground">{a.body}</p> : null}
               {"confirm" in a ? <p className="mt-3"><Confirm q={a.confirm as number} /></p> : null}
             </Reveal>
