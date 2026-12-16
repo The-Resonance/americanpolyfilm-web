@@ -477,3 +477,6 @@ main .label:not(dt):not(th):not(td) {
 
 /* Small headings (not display size): one tracking and one line height everywhere */
 main h3:not(.display) { letter-spacing: -0.01em; line-height: 1.25; }
+
+/* Card and list titles break evenly, so no word sits alone on the last line */
+main h3 { text-wrap: balance; }
