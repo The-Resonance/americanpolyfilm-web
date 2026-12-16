@@ -46,7 +46,7 @@ export function SwapRoll({ words, className }: { words: string[]; className?: st
           key={w}
           aria-hidden
           className="col-start-1 row-start-1 whitespace-nowrap transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
-          style={{ transform: n === i ? "translateY(0)" : n === prev ? "translateY(-110%)" : "translateY(110%)", transitionDuration: n === i || n === prev ? undefined : "0s" }}
+          style={{ transform: n === i ? "translateY(0)" : n === prev ? "translateY(-130%)" : "translateY(130%)", opacity: n === i ? 1 : 0, transitionProperty: "transform, opacity", transitionDuration: n === i || n === prev ? undefined : "0s" }}
         >
           {w}
         </span>
