@@ -25,11 +25,11 @@ export default function FirstOrderPage() {
           <Timeline
             steps={[
               { title: "The quote", body: "It states the minimum, the price and the ship date. Check each one against your build plan before you go further." },
-              { title: "The sample", body: "If you haven't tested one yet, ask. In stock film ships within two business days, before you place a PO." },
+              { title: "The sample", body: "If you haven't tested one yet, ask. In-stock film ships within two business days, before you place a PO." },
               { title: "The purchase order", body: "The PO fixes the spec: color, width, gauge, film and core type. Because the film is made to order, it can't be returned unless it misses that spec, so check the PO line by line." },
-              { title: "Extrusion", body: "Your film is extruded to order for your program, and the same team stays on it through production. If the ship date moves, we tell you early." },
-              { title: "Documents", body: "A TDS, an SDS and compliance letters are available for every grade. If your receiving inspection needs anything else, ask before the run." },
-              { title: "Shipping and arrival", body: "Film ships on skids, in boxes or in crates, freight collect or prepaid and added to your invoice. You take title when your carrier signs for it at our dock, so note any damage on the bill of lading." },
+              { title: "Extrusion", body: "Your film is extruded to order for your project, and the same team stays on it through production. If the ship date moves, we tell you early." },
+              { title: "Documents", body: "A TDS, an SDS, and compliance letters are available for every grade. If your receiving inspection needs anything else, ask before the run." },
+              { title: "Shipping and arrival", body: "Our film ships on skids, in boxes, or in crates. Freight collect is added to your invoice. You take the title when your carrier signs for it at our dock, so note any damage on the bill of lading." },
             ]}
           />
         </div>

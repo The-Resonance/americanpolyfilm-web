@@ -48,6 +48,7 @@ export default function CustomersPage() {
 
       <Section>
         <ol>
+          {/* John (Dec 16): only the titles for now, so we tell only the stories the team is good with. */}
           {stories.map((s, i) => (
             <Reveal as="li" key={s.title} className="grid gap-8 border-t border-foreground py-12 md:py-16 lg:grid-cols-12">
               <div className="lg:col-span-3">
@@ -56,11 +57,6 @@ export default function CustomersPage() {
               </div>
               <div className="lg:col-span-6">
                 <h2 className="display text-[length:var(--step-4)]">{s.title}</h2>
-                <p className="mt-5 text-[1.0625rem] leading-[1.7] text-muted-foreground">{s.body}</p>
-              </div>
-              <div className="lg:col-span-3 lg:col-start-10 lg:text-right">
-                <p className="num display text-[length:var(--step-3)] text-primary">{s.stat.v}</p>
-                <p className="mt-2 text-[0.875rem] text-muted-foreground">{s.stat.k}</p>
               </div>
             </Reveal>
           ))}

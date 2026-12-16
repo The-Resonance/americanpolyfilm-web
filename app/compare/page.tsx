@@ -10,7 +10,7 @@ import { Reveal } from "@/components/site/reveal";
 export const metadata: Metadata = { title: "Compare TPU film suppliers", description: pages.compare.question };
 
 const questions = [
-  { q: "How fast can I get a sample, and how much do I get?", a: "In stock film ships within two business days. You get about two square yards." },
+  { q: "How fast can I get a sample, and how much do I get?", a: "In-stock film ships within two business days. You get about two square yards." },
   { q: "What's the minimum order?", a: "About 1,500 to 2,000 lb for a standard run." },
   { q: "Which hardness scale do you work in?", a: "Shore A." },
   { q: "How wide can you go?", a: "Blown film up to about 100 inches, flat die film up to 36 inches." },

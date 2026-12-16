@@ -16,8 +16,8 @@ export default function LeadTimePage() {
         variant="split"
         crumbs={crumbs()}
         question={pages.leadTime.question}
-        title="The date comes on your quote, and it holds."
-        lede="It depends on your spec and what's already scheduled on the line. Every quote gives a ship date for that order, and we tell you early if it moves."
+        title="We'll give you a date, and we'll stick to it."
+        lede="Every quote gives a ship date for that order, and we tell you early if it moves."
         media={{ src: "/media/rolls-tall.webp", alt: "Rolls of finished film stacked and ready to ship", priority: true }}
       />
 

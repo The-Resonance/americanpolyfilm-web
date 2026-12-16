@@ -15,7 +15,7 @@ const drivers = [
   { k: "Run size", v: "Every run takes setup time and resin before the film is on spec, and a longer run spreads that over more pounds." },
   { k: "Additives", v: "Antistatic, flame resistance, UV resistance, antimicrobial, and mold, mildew and fungus resistance. Each one is another ingredient in the compound." },
   { k: "Color", v: "We match color to a sample you send. Clear film needs no color match." },
-  { k: "Documents", v: "A TDS, an SDS and compliance letters are available for every grade. If your quality team needs more, put it on your spec so the quote covers it." },
+  { k: "Documents", v: "A TDS, an SDS, and compliance letters are available for every grade. If your quality team needs more, put it on your spec so the quote covers it." },
   { k: "Packaging and freight", v: "You pay packaging, freight and customs, and you can name your own shipping agent. Heat treated wood crates for export carry an extra fee." },
 ];
 
@@ -30,7 +30,7 @@ export default function PricingPage() {
       />
 
       <Section>
-        <SectionHeading title="What moves the price." intro="Settle the ones you can before you ask for a quote, and mark the rest as open." />
+        <SectionHeading title="What moves the price." intro="These factors can influence your final price. The more you know ahead of time, the closer our quote can be." />
         <dl className="mt-12 grid border-t border-foreground md:grid-cols-2">
           {drivers.map((d, i) => (
             <Reveal key={d.k} delay={(i % 2) * 0.05} className="border-b border-border py-8 md:odd:pr-12 md:even:border-l md:even:pl-12">

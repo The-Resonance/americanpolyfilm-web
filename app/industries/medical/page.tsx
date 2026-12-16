@@ -69,13 +69,13 @@ export default function MedicalPage() {
       </Section>
 
       <Section tone="card">
-        <SectionHeading title="How medical projects usually go." intro="Biocompatibility testing takes as long as it takes. We'll be ready when you are." />
+        <SectionHeading title="Your medical project, start to finish." intro="Biocompatibility testing takes as long as it takes. We'll be ready when you are." />
         <Steps
           className="mt-14"
           steps={[
             { title: "Your R&D team tells us what the film needs to do." },
             { title: "Samples ship within days, so prototyping can start right away." },
-            { title: "You run your own testing.", body: "Biocompatibility can take months. That's fine; we'll be ready when you are." },
+            { title: "You run your own testing." },
             { title: "When the project moves to your contract manufacturer, they order our film by part number." },
           ]}
         />

@@ -109,7 +109,7 @@ export const facts = {
   widthBlown: { value: "100", unit: "in", note: "Blown film, about, by gauge" },
   widthFlat: { value: "36", unit: "in", note: "Flat die film, matte" },
   minimum: { value: "1,500 to 2,000", unit: "lb", note: "A standard production run" },
-  samples: { value: "2", unit: "days", note: "In stock film, about two square yards" },
+  samples: { value: "2", unit: "days", note: "In-stock film, about two square yards" },
   hardness: { value: "70 to 95", unit: "Shore A", note: "Shore A only, no Shore D" },
 } as const;
 

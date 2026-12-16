@@ -54,11 +54,7 @@ export default function InflatablesPage() {
         </MediaSplit>
       </Section>
 
-      <Section tone="card">
-        <p className="label text-muted-foreground">Soft robotics, too</p>
-        <Statement className="mt-6">For more than a decade, university labs have used our film to build soft robots. No, really.<Confirm q={9} /></Statement>
-      </Section>
-
+      {/* John (Dec 16): soft robotics comes out here, saved for a case study or blog later. */}
       <CtaBand title="Test both films." body="Tell us what it holds and for how long. We'll ship candidates within days." action="Request inflatable samples" />
       <Related keys={["films", "processing", "customers"]} />
     </>

@@ -122,7 +122,7 @@ export default function FilmsPage() {
 
       <Section id="sizes">
         <div className="grid gap-12 lg:grid-cols-12">
-          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. If you need it narrower than 6 inches, we have a trusted partner who cuts it down for you." />
+          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. Cast film runs up to 36 inches. If you need it narrower than 6 inches, we have a trusted partner who cuts it down for you." />
           <div data-wf-graphic="Illustration: roll of film, width and gauge" role="img" aria-label="Illustration placeholder: roll of film, width and gauge" className="aspect-[16/10] w-full bg-muted lg:col-span-7 lg:col-start-6" />
         </div>
       </Section>

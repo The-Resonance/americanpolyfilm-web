@@ -88,7 +88,7 @@ export default function ProcessingPage() {
         <Steps
           className="mt-14"
           steps={[
-            { title: "Get a sample", body: "In stock film ships within two business days. About two square yards." },
+            { title: "Get a sample", body: "In-stock film ships within two business days. About two square yards." },
             { title: "Run it on your own equipment", body: "Seal, weld, laminate or cut it the way production will." },
             { title: "Tell us what you saw", body: "Send the settings you used and what failed or held. Our engineers work directly with you to fine tune the film." },
             { title: "Lock the spec", body: "Your PO covers color, width, gauge, film and core type, so get those right before you order." },

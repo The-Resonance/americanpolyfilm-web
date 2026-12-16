@@ -21,7 +21,7 @@ export default function MinimumPage() {
             About <span className="whitespace-nowrap text-primary">1,500 to 2,000 lb</span> for a standard run.
           </>
         }
-        lede="Every order is extruded to order for your program, and each run has setup costs whatever its size, so the minimum keeps a run worth making. If you need less, start with a sample and ask."
+        lede="Every order is extruded to order for your project, and each run has setup costs whatever its size, so the minimum keeps a run worth making. If you need less, start with a sample and ask."
       />
 
       <Section tone="card">
@@ -50,7 +50,7 @@ export default function MinimumPage() {
         <Steps
           className="mt-14"
           steps={[
-            { title: "Start with a sample", body: "In stock film ships within two business days, before you commit or place a PO. About two square yards. Ask what's on hand near your spec." },
+            { title: "Start with a sample", body: "In-stock film ships within two business days, before you commit or place a PO. About two square yards. Ask what's on hand near your spec." },
             { title: "Size the run for the year", body: "If you'll use more film over the year, one run may cover several builds. Ask how long the film keeps in storage before you plan on that." },
             { title: "Send the quantity you need", body: "Put your real first order on the form, even under the minimum, and tell us what it's for. A pilot and a slow ramp call for different plans." },
           ]}

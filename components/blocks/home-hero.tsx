@@ -5,7 +5,7 @@ import { StickyHold } from "@/components/blocks/sticky-hold";
 
 // The three proof points, word for word from John's copy doc (v1).
 const proof = [
-  { title: "Samples in days, not months.", body: <>In stock film samples ship within two business days so you can stop waiting and start bringing your project to&nbsp;life.<Confirm q={1} /></> },
+  { title: "Samples in days, not months.", body: <>In-stock film samples ship within two business days so you can stop waiting and start bringing your project to&nbsp;life.<Confirm q={1} /></> },
   { title: "Production runs that make sense.", body: <>Standard runs start around 1,500 to 2,000&nbsp;lb.<Confirm q={1} /></> },
   { title: "Film in the form you need it.", body: <>Blown film up to about 100&quot; wide. Flat die film up to 36&quot;, color matched and ready to&nbsp;use.</> },
 ];
