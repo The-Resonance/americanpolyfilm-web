@@ -301,7 +301,7 @@ export function Comments() {
       <div className="pointer-events-none fixed left-0 top-0 z-[75] h-0 w-0">
         {list.map((c, i) =>
           c.resolved && open !== c.id ? null : (
-            <Pin key={c.id} id={c.id} spec={c} specs={specs.current} n={i + 1} active={open === c.id} resolved={c.resolved} onClick={() => setOpen(open === c.id ? null : c.id)}>
+            <Pin key={c.id} id={c.id} spec={c} specs={specs.current} n={c.resolved ? i + 1 : active.indexOf(c) + 1} active={open === c.id} resolved={c.resolved} onClick={() => setOpen(open === c.id ? null : c.id)}>
               {open === c.id ? (
                 <Thread
                   c={c}
