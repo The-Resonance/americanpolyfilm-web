@@ -54,7 +54,6 @@ export default function QualityPage() {
       </Section>
 
       <CtaBand
-        tone="blue"
         title="The supplier packet."
         body="Our ISO 9001:2015 certificate, a TDS and SDS for every grade, compliance letters and our supplier quality answers."
         action="Request our quality documents"

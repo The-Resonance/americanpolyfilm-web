@@ -81,7 +81,7 @@ export default function MedicalPage() {
         />
       </Section>
 
-      <CtaBand tone="blue" title="Start with samples." body="Tell us the product and what the film touches. We'll pick candidate films and ship them within days." action="Request medical samples" />
+      <CtaBand title="Start with samples." body="Tell us the product and what the film touches. We'll pick candidate films and ship them within days." action="Request medical samples" />
       <Related keys={["argotec", "quality", "matte"]} />
     </>
   );

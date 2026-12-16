@@ -55,7 +55,7 @@ export default function MattePage() {
         </div>
       </Section>
 
-      <CtaBand tone="blue" title="Compare them in your hands." body="Matte and glossy, side by side, shipped within days." action="Request matte film samples" />
+      <CtaBand title="Compare them in your hands." body="Matte and glossy, side by side, shipped within days." action="Request matte film samples" />
       <Related keys={["films", "medical", "processing"]} />
     </>
   );

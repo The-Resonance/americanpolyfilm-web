@@ -72,7 +72,7 @@ export default function TextilesPage() {
         </MediaSplit>
       </Section>
 
-      <CtaBand tone="blue" title="Test it on your line." body="We'll match film to your fabric and bonding method, then ship samples within days." action="Request textile samples" />
+      <CtaBand title="Test it on your line." body="We'll match film to your fabric and bonding method, then ship samples within days." action="Request textile samples" />
       <Related keys={["outdoor", "processing", "films"]} />
     </>
   );

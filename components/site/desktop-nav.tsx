@@ -120,7 +120,7 @@ function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
         </Link>
       </div>
       {/* One style for every menu: same item size and type. Three items sit in one row of three; otherwise two columns (Industries: three). */}
-      <ul className={cn("col-span-9 grid content-start gap-x-8 gap-y-1", isIndustries || group.items.length === 3 ? "grid-cols-3" : "grid-cols-2")}>
+      <ul className={cn("col-span-9 grid content-start gap-x-8 gap-y-1", isIndustries || group.items.length % 3 === 0 ? "grid-cols-3" : "grid-cols-2")}>
         {group.items.map((key) => (
           <PanelItem key={key} k={key} withImage={isIndustries} withLine={!group.titlesOnly} current={pathname === pages[key].href} />
         ))}

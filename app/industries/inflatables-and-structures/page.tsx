@@ -59,7 +59,7 @@ export default function InflatablesPage() {
         <Statement className="mt-6">For more than a decade, university labs have used our film to build soft robots. No, really.<Confirm q={9} /></Statement>
       </Section>
 
-      <CtaBand tone="blue" title="Test both films." body="Tell us what it holds and for how long. We'll ship candidates within days." action="Request inflatable samples" />
+      <CtaBand title="Test both films." body="Tell us what it holds and for how long. We'll ship candidates within days." action="Request inflatable samples" />
       <Related keys={["films", "processing", "customers"]} />
     </>
   );
