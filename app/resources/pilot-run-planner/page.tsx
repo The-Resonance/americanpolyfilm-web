@@ -26,7 +26,7 @@ export default function PilotRunPage() {
         title="How much film your pilot run needs."
         lede="Put in the parts and the film each one uses. The planner gives pounds, square yards and roll length, set against where a production run starts."
       />
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <PilotPlanner />
       </Section>
       <Section tone="card">

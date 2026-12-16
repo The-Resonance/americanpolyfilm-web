@@ -83,7 +83,7 @@ export default function ProcessingPage() {
         </div>
       </Section>
 
-      <Section tone="card">
+      <Section>
         <SectionHeading title="Before you run production." intro="There is no substitute for real world testing." />
         <Steps
           className="mt-14"

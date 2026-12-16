@@ -29,7 +29,7 @@ export default function SupplierPacketPage() {
         title="The supplier packet, for your quality team."
         lede="Everything a quality or purchasing team asks a new film supplier for before an approval, in one packet addressed to your company."
       />
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="display text-[length:var(--fs-h2)] leading-[1.05]">What&apos;s inside.</h2>

@@ -46,7 +46,7 @@ export default function CustomersPage() {
         lede={<>Here are a few projects we&apos;re proud of. Names stay out unless the customer has said yes.<Confirm q={9} /></>}
       />
 
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <ol>
           {stories.map((s, i) => (
             <Reveal as="li" key={s.title} className="grid gap-8 border-t border-foreground py-12 md:py-16 lg:grid-cols-12">

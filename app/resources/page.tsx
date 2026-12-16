@@ -27,16 +27,18 @@ export default function ResourcesPage() {
 
       {/* The tools, after Digital Metal's guide feature (A1): one full bleed film image for the finder,
           then two hairline cells. White page, square corners, one electric blue button. */}
-      <section>
+      <section className="pb-[clamp(3.5rem,2.5rem+4vw,7rem)]">
         <Reveal>
-          <Link href={pages.filmFinder.href} className="group relative block aspect-[4/5] overflow-hidden bg-ink text-white sm:aspect-[16/9] lg:aspect-[21/9]">
-            <Image src="/media/film-light.webp" alt="" fill sizes="100vw" className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]" />
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,14,29,0.78)_0%,rgba(2,14,29,0)_60%)]" />
-            <div className="shell absolute inset-x-0 bottom-0 pb-8 md:pb-12">
-              <p className="label text-white/75">Tool</p>
+          {/* No text over the image: the photo on top, the words under it on the page */}
+          <Link href={pages.filmFinder.href} className="group block">
+            <div className="relative aspect-[4/3] overflow-hidden bg-ink sm:aspect-[16/9] lg:aspect-[21/9]">
+              <Image src="/media/film-light.webp" alt="" fill sizes="100vw" className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]" />
+            </div>
+            <div className="shell pt-10 md:pt-14">
+              <p className="label text-muted-foreground">Tool</p>
               <h2 className="display mt-3 text-[length:var(--fs-h1)] leading-[1.02]">Film finder</h2>
-              <p className="mt-4 max-w-[40ch] text-[length:var(--fs-lead)] leading-[1.5] text-white/85">Five questions about your product. A starting grade, hardness and finish.</p>
-              <span className="mt-7 inline-flex h-10 items-center bg-brand px-4 text-[0.875rem] text-white transition-colors group-hover:bg-white group-hover:text-ink">Start</span>
+              <p className="mt-4 max-w-[40ch] text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">Five questions about your product. A starting grade, hardness and finish.</p>
+              <span className="mt-7 inline-flex h-10 items-center bg-primary px-4 text-[0.875rem] text-primary-foreground transition-colors group-hover:bg-ink">Start</span>
             </div>
           </Link>
         </Reveal>
@@ -46,7 +48,7 @@ export default function ResourcesPage() {
             { href: pages.checklist.href, label: "Checklist", title: "The TPU film checklist", body: "Ten things a spec needs, with what each one changes. Print it or work through it here.", cta: "Open the checklist" },
           ].map((t, i) => (
             <Reveal key={t.title} delay={i * 0.05} className={i === 0 ? "border-b border-border md:border-b-0 md:border-r" : ""}>
-              <Link href={t.href} className={`group flex h-full flex-col justify-between gap-12 py-10 md:py-14 ${i === 0 ? "md:pr-10" : "md:pl-10"}`}>
+              <Link href={t.href} className={`group flex h-full flex-col justify-between gap-12 pt-10 md:pt-14 ${i === 0 ? "pb-10 md:pb-0 md:pr-10" : "md:pl-10"}`}>
                 <div>
                   <p className="label text-muted-foreground">{t.label}</p>
                   <h2 className="display mt-4 text-[length:var(--fs-h3)] md:text-[length:var(--step-4)]">{t.title}</h2>

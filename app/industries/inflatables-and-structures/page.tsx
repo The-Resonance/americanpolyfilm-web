@@ -40,11 +40,11 @@ export default function InflatablesPage() {
           </p>
         </Reveal>
       </section>
-      <div className="shell py-8">
+      <div className="shell pt-8 pb-[clamp(3.5rem,2.5rem+4vw,7rem)]">
         <p className="text-muted-foreground">Either way, we&apos;ll send both so you can test.</p>
       </div>
 
-      <Section className="pt-8 md:pt-12">
+      <Section>
         <MediaSplit media={{ src: "/media/tower.webp", alt: "The blown film tower rising through the plant" }} ratio="aspect-[4/5]">
           <p className="label text-muted-foreground">Fewer seams</p>
           <h2 className="display mt-5 text-[length:var(--step-4)]">Wider film, fewer places to leak.</h2>

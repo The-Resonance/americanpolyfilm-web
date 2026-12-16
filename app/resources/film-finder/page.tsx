@@ -19,7 +19,7 @@ export default function FilmFinderPage() {
         title="Find your film in five questions."
         lede="Describe your product and find your film."
       />
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <FilmFinder />
       </Section>
       <Related keys={["films", "tpuVsOther", "checklist"]} />

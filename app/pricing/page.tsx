@@ -29,7 +29,7 @@ export default function PricingPage() {
         lede="Every order is extruded to order, so the price comes on your quote, with the minimum and the ship date. If a budget needs a number sooner, ask for a budgetary figure."
       />
 
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <SectionHeading title="What moves the price." intro="Settle the ones you can before you ask for a quote, and mark the rest as open." />
         <dl className="mt-12 grid border-t border-foreground md:grid-cols-2">
           {drivers.map((d, i) => (

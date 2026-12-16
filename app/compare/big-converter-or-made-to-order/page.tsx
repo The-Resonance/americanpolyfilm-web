@@ -29,7 +29,7 @@ export default function BigVsMtoPage() {
         lede="Both can make good TPU film. The difference usually shows up before your first order and after it."
       />
 
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <TabTable
           className="md:hidden"
           label="Supplier"
@@ -67,7 +67,7 @@ export default function BigVsMtoPage() {
           </p>
         </Reveal>
       </section>
-      <div className="shell py-10">
+      <div className="shell pt-10 pb-[clamp(3.5rem,2.5rem+4vw,7rem)]">
         <p className="text-[length:var(--fs-lead)]">It&apos;s less about better or worse, and more about which fits your project.</p>
       </div>
 

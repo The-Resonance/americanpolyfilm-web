@@ -73,7 +73,7 @@ export default function TpuVsOtherPage() {
         lede="We only make TPU, so read this with that in mind. Here's where it wins, and where another film is the better call."
       />
 
-      <Section className="pt-0 md:pt-0">
+      <Section>
         {/* Desktop: one comparison grid. Mobile: one card per material. */}
         <div className="hidden lg:block">
           <div className="grid grid-cols-[14rem_repeat(4,minmax(0,1fr))] gap-px bg-border">

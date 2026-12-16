@@ -20,7 +20,7 @@ export default function QualityPage() {
       />
 
       {/* The supplier file, after the compliance list pattern (A1: Harvey): heading left, one row per item right */}
-      <Section className="pt-8 md:pt-12">
+      <Section>
         <div className="grid gap-12 border-t border-foreground pt-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="label text-muted-foreground">For your supplier file</p>
