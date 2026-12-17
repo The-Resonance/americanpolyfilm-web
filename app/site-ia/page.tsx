@@ -9,7 +9,7 @@ function Node({ p }: { p: Page }) {
       <b>{p.label}</b>
       <span className="url">{p.path}</span>
       <span className="tmpl">{p.template}{p.example ? " · template example" : ""}</span>
-      {DOC_PAGES.has(p.path) ? null : <span className="tmpl not-doc">Not in the copy doc</span>}
+      {DOC_PAGES.has(p.path) ? null : <span className="tmpl not-doc">Planned</span>}
     </a>
   );
 }
@@ -19,7 +19,7 @@ function Soon({ p }: { p: Planned }) {
     <div className="node soon">
       <b>{p.label}</b>
       <span className="url">{p.path}</span>
-      <span className="tmpl">Planned · {p.note}</span>
+      <span className="tmpl">Not built yet · {p.note}</span>
     </div>
   );
 }
@@ -38,7 +38,7 @@ export default function Page() {
     <div className="wfx shell">
       <div className="intro">
         <h1>American Polyfilm site architecture</h1>
-        <p className="lede">{PAGES.length} pages in {MENUS.length} menus, built from {TEMPLATES.length} page templates. The outlined page in each template is the one to review first; the rest of its pages follow it. {DOC_PAGES.size} pages come from the sitemap in John&apos;s copy doc; the {PAGES.length - DOC_PAGES.size} marked &ldquo;Not in the copy doc&rdquo; need the client&apos;s yes. The {PLANNED.length} dashed pages are planned and not built yet.</p>
+        <p className="lede">{PAGES.length} pages in {MENUS.length} menus, built from {TEMPLATES.length} page templates. The outlined page in each template is the one to review first; the rest of its pages follow it. {DOC_PAGES.size} pages come from the sitemap in John&apos;s copy doc; the {PAGES.length - DOC_PAGES.size} marked &ldquo;Planned&rdquo; need the client&apos;s yes. The {PLANNED.length} dashed pages are not built yet.</p>
       </div>
 
       <section className="ia-tree" aria-label="Sitemap">
@@ -89,7 +89,7 @@ export default function Page() {
           <li>Is anything missing, or anything we should cut for launch?</li>
           <li>Does Compare stay public, including the Argotec page?</li>
           <li>Do the free tools live under Resources, or get their own menu?</li>
-          <li>The {PAGES.length - DOC_PAGES.size} pages not in the copy doc: keep, merge or cut for launch?</li>
+          <li>The {PAGES.length - DOC_PAGES.size} planned pages: keep, merge or cut for launch?</li>
         </ul>
         <p className="small">Facts still to confirm with APi are tagged on the pages and listed on <a href="/questions" style={{ textDecoration: "underline" }}>Open questions</a>.</p>
       </section>
