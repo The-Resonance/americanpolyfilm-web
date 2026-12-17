@@ -23,6 +23,21 @@ export type Page = {
   question: string;
 };
 
+// Agreed with John (Dec 17), not built yet. Shown on the Site IA page only, so the shared sitemap
+// is complete without these reaching the nav, the footer or the page index.
+export type Planned = { nav: string; label: string; path: string; note: string };
+export const PLANNED: Planned[] = [
+  { nav: "Resources", label: "Blog", path: "/blog", note: "Index of articles" },
+  { nav: "Resources", label: "Blog article", path: "/blog/[article]", note: "Article template" },
+  { nav: "Resources", label: "PPE film checklist", path: "/resources/ppe-film-checklist", note: "Confirm it differs from the spec checklist" },
+  { nav: "Company", label: "Customer story", path: "/customers/[story]", note: "One page per approved story" },
+  { nav: "Goal", label: "Thank you: project sent", path: "/send-your-spec/thank-you", note: "After Start your project" },
+  { nav: "Goal", label: "Thank you: checklist", path: "/tpu-film-checklist/thank-you", note: "After the checklist download" },
+  { nav: "Footer", label: "Privacy policy", path: "/privacy", note: "Legal" },
+  { nav: "Footer", label: "Terms of use", path: "/terms", note: "Legal" },
+  { nav: "Footer", label: "Terms of sale", path: "/terms-of-sale", note: "Legal" },
+];
+
 export const PAGES: Page[] = [
   { nav: "Home", label: "Homepage", path: "/", template: "Homepage", example: true, status: "draft", question: "Which of these suppliers will actually make my film in my quantity?" },
 
@@ -66,7 +81,7 @@ export const PAGES: Page[] = [
   { nav: "Start your project", label: "Start your project", path: "/send-your-spec", template: "Conversion", example: true, question: "How do I get a quote for made to order TPU film?" },
 ];
 
-export const MENUS = ["Industries", "Films", "Compare", "Ordering", "Resources", "Company"];
+export const MENUS = ["Industries", "Films", "Ordering", "Resources", "Company"];
 
 export const TEMPLATES: { name: Template; what: string }[] = [
   { name: "Homepage", what: "The front door. Says what we make, for whom, and the one next step." },
