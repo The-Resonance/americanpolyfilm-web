@@ -17,7 +17,7 @@ const drivers: { k: string; v: React.ReactNode }[] = [
   { k: "Additives", v: "Antistatic, flame resistance, UV resistance, antimicrobial, and mold, mildew and fungus resistance. Each one is another ingredient mixed into the film." },
   { k: "Color", v: "We match color to a sample you send. Clear film needs no color match." },
   { k: "Documents", v: "A TDS, an SDS and compliance letters are available for every grade. If your quality team needs more, put it on your spec so the quote covers it." },
-  { k: "Packaging and freight", v: "You pay packaging, freight and customs, and you can name your own shipping agent. Heat treated wood crates for export carry an extra fee." },
+  { k: "Packaging and freight", v: "You pay packaging, freight and customs, and you can name your own shipping agent. Heat-treated wood crates for export carry an extra fee." },
 ];
 
 export default function PricingPage() {
