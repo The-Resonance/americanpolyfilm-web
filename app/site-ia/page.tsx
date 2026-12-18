@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { REVIEW } from "@/lib/review";
 import { DOC_PAGES, MENUS, PAGES, PLANNED, TEMPLATES, byNav, findPage, type Page, type Planned } from "@/lib/wireframe-pages";
 
 export const metadata: Metadata = { title: "Site IA", robots: { index: false, follow: false } };
@@ -33,6 +35,8 @@ const flow = [
 ];
 
 export default function Page() {
+  // The Site IA is for the team only, so it lives on staging, not on the client link.
+  if (!REVIEW) notFound();
   const counts = TEMPLATES.map((t) => ({ ...t, n: PAGES.filter((p) => p.template === t.name).length }));
   return (
     <div className="wfx shell">

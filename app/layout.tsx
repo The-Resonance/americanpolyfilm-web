@@ -6,6 +6,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { ReviewBar } from "@/components/wireframe/review-bar";
 import { Comments } from "@/components/wireframe/comments";
+import { REVIEW } from "@/lib/review";
 import { SiteFooter } from "@/components/site/site-footer";
 import { ClosingCta } from "@/components/site/closing-cta";
 
@@ -61,7 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ClosingCta />
         <SiteFooter />
         <Placeholders />
-        <Comments />
+        {REVIEW ? <Comments /> : null}
       </body>
     </html>
   );
