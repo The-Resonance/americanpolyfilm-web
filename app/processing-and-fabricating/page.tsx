@@ -10,6 +10,7 @@ import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
 import { Note } from "@/components/blocks/note";
+import { RotatingWord } from "@/components/blocks/rotating-word";
 import { ActionLink, TextLink } from "@/components/site/action-link";
 
 export const metadata: Metadata = { title: "Processing and fabricating TPU film", description: pages.processing.question };
@@ -31,7 +32,7 @@ export default function ProcessingPage() {
         variant="split"
         crumbs={crumbs("films")}
         question={pages.processing.question}
-        title="Film that welds, bonds and laminates the way your product needs."
+        title={<>Film that <RotatingWord words={["welds", "bonds", "laminates"]} /> the way your product needs.</>}
         lede="We make the film. Welding, bonding, laminating and cutting turn it into your product. Here's how each TPU grade handles each step, and who does what."
         media={{ src: "/media/roller-blue.webp", alt: "TPU film running over a blue roller", priority: true }}
       >
@@ -41,14 +42,13 @@ export default function ProcessingPage() {
 
       <Section tone="card">
         <Note className="mb-14 bg-background" title="New to film processing?">
-          <p>We make film by extrusion. We melt TPU pellets, push the melt through a die and wind the finished film onto rolls. Anything that happens after that, like sealing two layers into a bag or bonding film to fabric, is processing. Most products need at least one processing step, and the grade you choose decides how easy that step will be.</p>
+          <p>We make film by extrusion. We melt TPU pellets, push the melt through a die and wind the finished film onto rolls. Anything that happens after that, like sealing two layers into a bag or bonding film to fabric, is processing. Most products need at least one processing step, and the needs of your project will decide what happens next.</p>
         </Note>
         <div className="grid gap-12 lg:grid-cols-12">
           <SectionHeading className="lg:col-span-5" title="What we do, and what we arrange." />
           <Reveal className="space-y-5 text-[1.0625rem] leading-[1.7] text-muted-foreground lg:col-span-6 lg:col-start-7">
-            <p className="text-foreground">We extrude film to order. For the steps after extrusion, such as welding, die cutting and laminating, we can help you find a partner.</p>
-            <p>We don&apos;t apply carrier sheets or liners in house. Widths under 6 inches are slit by a trusted partner, which adds time and cost.</p>
-            <p>When you send your spec, list every step the film goes through after it leaves us. Then the quote covers the whole route to a finished part.</p>
+            <p className="text-foreground">We extrude film to order. For the steps after extrusion, such as welding, die cutting, laminating and applying carrier sheets, we can help you find a partner.</p>
+            <p>When you send your spec, list every step the film goes through after it leaves us. If you&apos;re not sure, we can help you. That way, you understand everything that goes into your finished part.</p>
           </Reveal>
         </div>
       </Section>

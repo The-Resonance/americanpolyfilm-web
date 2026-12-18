@@ -269,8 +269,8 @@ export function SpecForm({ compact }: { compact?: boolean }) {
 
 function Step({ n, title, hint }: { n: string; title: string; hint?: string }) {
   return (
-    <div className="flex gap-5">
-      <span className="num font-mono text-[0.875rem] text-primary">{n}</span>
+    // John (Dec 18): the 01, 02… step numbers read as noise, so they're gone.
+    <div data-step={n}>
       <div>
         <p className="text-[length:var(--fs-lead)] leading-snug">{title}</p>
         {hint ? <p className="mt-1.5 text-[0.875rem] text-muted-foreground">{hint}</p> : null}
