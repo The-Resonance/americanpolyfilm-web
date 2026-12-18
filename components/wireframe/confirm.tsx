@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { REVIEW } from "@/lib/review";
 
 /**
  * A review flag for a fact John's copy doc marks [CONFIRM]: a small mono tag
@@ -6,6 +7,8 @@ import Link from "next/link";
  * note it stands in for a fact we don't have yet, as in the doc.
  */
 export function Confirm({ q, note }: { q: number; note?: string }) {
+  // On the client link the questions go to APi from us, so no tags show there.
+  if (!REVIEW) return note ? <span className="text-muted-foreground"> {note}</span> : null;
   return (
     <>
       {note ? <span className="text-muted-foreground"> {note} </span> : " "}
