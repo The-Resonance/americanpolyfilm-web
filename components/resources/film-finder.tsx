@@ -149,10 +149,10 @@ export function FilmFinder() {
       <div className="flex items-center justify-between gap-6">
         <div className="flex gap-1.5" aria-hidden>
           {questions.map((_, i) => (
-            <span key={i} className={cn("h-1 w-8 transition-colors duration-300 sm:w-12", i < step ? "bg-brand" : i === step ? "bg-foreground" : "bg-border")} />
+            <span key={i} className={cn("h-1 w-6 transition-colors duration-300 sm:w-12", i < step ? "bg-brand" : i === step ? "bg-foreground" : "bg-border")} />
           ))}
         </div>
-        <p className="num font-mono text-[0.875rem] text-muted-foreground" aria-live="polite">
+        <p className="num whitespace-nowrap font-mono text-[0.875rem] text-muted-foreground" aria-live="polite">
           {done ? "Your starting point" : `Question ${step + 1} of ${questions.length}`}
         </p>
       </div>
