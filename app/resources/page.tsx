@@ -30,8 +30,8 @@ export default function ResourcesPage() {
       <PageIntro
         crumbs={crumbs()}
         question={pages.resources.question}
-        title="Tools and guides to finish your spec."
-        lede="Built from the questions engineers, buyers, researchers and inventors ask us before their first order. Use them with or without talking to us."
+        title="Welcome to our TPU film resource center."
+        lede="We have tools and guides built from the questions we get asked by engineers, buyers, researchers and inventors. Whether you buy from us or someone else, you deserve all the information up front."
       />
 
       <div className="shell pb-[clamp(3.5rem,2.5rem+4vw,7rem)]">
@@ -93,7 +93,7 @@ export default function ResourcesPage() {
           <Reveal delay={0.06} className="lg:col-span-5 lg:col-start-8">
             <h2 className="display text-[length:var(--fs-h2)] leading-[1.05]">The supplier packet.</h2>
             <p className="mt-6 max-w-[46ch] text-[length:var(--fs-lead)] leading-[1.55] text-muted-foreground">
-              The documents a quality team asks a new film supplier for, in one place, addressed to your company.
+              Everything you need to ask your film supplier in one place.
             </p>
             <Link href={pages.supplierPacket.href} className="mt-8 inline-flex items-center gap-2 font-medium text-primary">
               <span className="link-underline">See what&apos;s inside</span>
@@ -118,7 +118,7 @@ export default function ResourcesPage() {
         </ul>
       </Section>
 
-      <CtaBand title="Done with the tools? Send us what you have." body="Half a spec is fine. A person replies within one business day." />
+      <CtaBand title="Ready to move forward?" body="Half a spec is fine. A person replies within one business day." />
     </>
   );
 }
