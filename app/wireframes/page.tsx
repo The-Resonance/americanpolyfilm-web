@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { REVIEW } from "@/lib/review";
 import { MENUS, byNav } from "@/lib/wireframe-pages";
 
 export const metadata: Metadata = { title: "All pages", robots: { index: false, follow: false } };
 
 export default function Page() {
+  // Team only: lives on staging, not on the client link.
+  if (!REVIEW) notFound();
   const navs = ["Home", ...MENUS, "Start your project"];
   return (
     <div className="wfx shell">

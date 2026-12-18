@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { REVIEW } from "@/lib/review";
 import { openQuestions } from "@/lib/open-questions";
 
 export const metadata: Metadata = { title: "Open questions", robots: { index: false, follow: false } };
 
 export default function QuestionsPage() {
+  // Team only: lives on staging, not on the client link.
+  if (!REVIEW) notFound();
   return (
     <div className="wfx shell">
       <div className="intro">

@@ -7,6 +7,8 @@ import { REVIEW } from "@/lib/review";
 /** The strip on top of every page that says this is a wireframe and links to the IA. */
 export function ReviewBar() {
   const pathname = usePathname();
+  // The client link shows no review strip at all (Dec 18).
+  if (!REVIEW) return null;
   const page = PAGES.find((p) => p.path === pathname);
   const name = pathname === "/site-ia" ? "Site IA" : pathname === "/wireframes" ? "All pages" : pathname === "/questions" ? "Open questions" : page?.label ?? "Page";
   return (
@@ -14,7 +16,7 @@ export function ReviewBar() {
       <span className="wf-crumb"><b>Wireframes</b> · {name}</span>
       <nav aria-label="Wireframes">
         <a href="/wireframes">All pages</a>
-        {REVIEW ? <a href="/site-ia">Site IA</a> : null}
+        <a href="/site-ia">Site IA</a>
         <a href="/questions">Questions</a>
       </nav>
     </div>
