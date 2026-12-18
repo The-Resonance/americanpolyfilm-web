@@ -38,7 +38,7 @@ export const pages = {
   argotec: { href: "/compare/argotec-alternatives", title: "Argotec alternatives", question: "What are the alternatives to Argotec for medical TPU film made to order?" },
   company: { href: "/company", title: "Company", question: "Who is behind American Polyfilm?" },
   customers: { href: "/customers", title: "Customer results", question: "Has a manufacturer like mine done this and been glad they did?" },
-  spec: { href: "/send-your-spec", title: "Send your spec", question: "How do I get a quote for made to order TPU film?" },
+  spec: { href: "/send-your-spec", title: "Start your project", question: "How do I get a quote for made to order TPU film?" },
   pricing: { href: "/pricing", title: "How we price", question: "How much does custom TPU film cost?" },
   checklist: { href: "/tpu-film-checklist", title: "The TPU film checklist", question: "What should go in a TPU film spec?" },
   minimum: { href: "/minimum-order", title: "Minimum order", question: "What is the minimum order for blown TPU film?" },

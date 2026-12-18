@@ -7,6 +7,8 @@ import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Reveal } from "@/components/site/reveal";
+import { Note } from "@/components/blocks/note";
+import { TextLink } from "@/components/site/action-link";
 
 export const metadata: Metadata = {
   title: "Resources for TPU film buyers",
@@ -15,6 +17,12 @@ export const metadata: Metadata = {
 
 // John (Dec 16): the compare pages live under Resources now, so they list here too.
 const guides: PageKey[] = ["compare", "bigVsMto", "argotec", "tpuVsOther", "secondSource", "glossary", "faq"];
+// John's wording for this list (Dec 18), where it differs from the sitemap question.
+const guideLine: Partial<Record<PageKey, string>> = {
+  compare: "What should I ask a TPU film supplier before I order?",
+  secondSource: "How do I add a second TPU film supplier without stopping production?",
+  faq: "What do people ask before ordering TPU film?",
+};
 
 export default function ResourcesPage() {
   return (
@@ -23,8 +31,18 @@ export default function ResourcesPage() {
         crumbs={crumbs()}
         question={pages.resources.question}
         title="Tools and guides to finish your spec."
-        lede="Built from the questions engineers and buyers ask us before a first order. Use them with or without talking to us."
+        lede="Built from the questions engineers, buyers, researchers and inventors ask us before their first order. Use them with or without talking to us."
       />
+
+      <div className="shell pb-[clamp(3.5rem,2.5rem+4vw,7rem)]">
+        <Note title="New to TPU film? Start here.">
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>Learn the words in the <TextLink href={pages.glossary.href}>TPU film glossary</TextLink>.</li>
+            <li>Answer five questions in the <TextLink href={pages.filmFinder.href}>film finder</TextLink> for a starting grade.</li>
+            <li>Fill in what you can on the <TextLink href={pages.checklist.href}>TPU film checklist</TextLink>, and send it to us.</li>
+          </ol>
+        </Note>
+      </div>
 
       {/* The tools, after Digital Metal's guide feature (A1): one full bleed film image for the finder,
           then two hairline cells. White page, square corners, one electric blue button. */}
@@ -38,15 +56,15 @@ export default function ResourcesPage() {
             <div className="shell pt-10 md:pt-14">
               <p className="label text-muted-foreground">Tool</p>
               <h2 className="display mt-3 text-[length:var(--fs-h1)] leading-[1.02]">Film finder</h2>
-              <p className="mt-4 max-w-[40ch] text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">Five questions about your product. A starting grade, hardness and finish.</p>
-              <span className="mt-7 inline-flex h-10 items-center bg-primary px-4 text-[0.875rem] text-primary-foreground transition-colors group-hover:bg-ink">Start</span>
+              <p className="mt-4 max-w-[40ch] text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">Five questions about your product, and you get a starting grade, hardness and finish.</p>
+              <span className="mt-7 inline-flex h-10 items-center bg-primary px-4 text-[0.875rem] text-primary-foreground transition-colors group-hover:bg-ink">Find your film</span>
             </div>
           </Link>
         </Reveal>
         <div className="shell grid md:grid-cols-2">
           {[
-            { href: pages.pilotRun.href, label: "Calculator", title: "Pilot run planner", body: "Parts and gauge in. Pounds, square yards and roll length out.", cta: "Plan a pilot" },
-            { href: pages.checklist.href, label: "Checklist", title: "The TPU film checklist", body: "Ten things a spec needs, with what each one changes. Print it or work through it here.", cta: "Open the checklist" },
+            { href: pages.pilotRun.href, label: "Calculator", title: "Pilot run planner", body: "Enter your parts and thickness to see how many pounds, square yards and yards of film you need.", cta: "Plan a pilot" },
+            { href: pages.checklist.href, label: "Checklist", title: "The TPU film checklist", body: "The ten things a spec needs, and what each one changes. Print it or work through it here.", cta: "Open the checklist" },
           ].map((t, i) => (
             <Reveal key={t.title} delay={i * 0.05} className={i === 0 ? "border-b border-border md:border-b-0 md:border-r" : ""}>
               <Link href={t.href} className={`group flex h-full flex-col justify-between gap-12 pt-10 md:pt-14 ${i === 0 ? "pb-10 md:pb-0 md:pr-10" : "md:pl-10"}`}>
@@ -92,7 +110,7 @@ export default function ResourcesPage() {
             <Reveal as="li" key={k} delay={i * 0.04} className="border-t border-border last:border-b">
               <Link href={pages[k].href} className="group grid items-center gap-2 py-7 md:grid-cols-[minmax(0,16rem)_1fr_auto] md:gap-10">
                 <span className="">{pages[k].title}</span>
-                <span className="text-[length:var(--fs-lead)] leading-[1.4] text-muted-foreground transition-colors group-hover:text-foreground">{pages[k].question}</span>
+                <span className="text-[length:var(--fs-lead)] leading-[1.4] text-muted-foreground transition-colors group-hover:text-foreground">{guideLine[k] ?? pages[k].question}</span>
                 <ArrowRight aria-hidden className="hidden size-5 text-primary transition-transform duration-200 group-hover:translate-x-1 md:block" strokeWidth={1.5} />
               </Link>
             </Reveal>
@@ -100,7 +118,7 @@ export default function ResourcesPage() {
         </ul>
       </Section>
 
-      <CtaBand title="Done with the tools? Send the spec." body="Half a spec is fine. A person replies within one business day." />
+      <CtaBand title="Done with the tools? Send us what you have." body="Half a spec is fine. A person replies within one business day." />
     </>
   );
 }

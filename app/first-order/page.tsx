@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { crumbs, pages } from "@/lib/site";
+import { crumbs, pages, primaryCta } from "@/lib/site";
+import { ActionLink } from "@/components/site/action-link";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { Timeline } from "@/components/blocks/steps";
@@ -15,29 +16,31 @@ export default function FirstOrderPage() {
         crumbs={crumbs()}
         question={pages.firstOrder.question}
         title="Your first order, from yes to delivery."
-        lede="You send a PO, which fixes the spec. We extrude your film to order, and it ships on the date your quote states. It arrives on that date plus your carrier's transit time."
+        lede="Your purchase order locks in the spec. We extrude your film to order, and it ships on the date your quote states. It arrives on that date plus your carrier's transit time."
         media={{ src: "/media/warehouse.webp", alt: "Finished rolls staged for shipping in the Branford warehouse", priority: true }}
-      />
+      >
+        <ActionLink href={primaryCta.href} size="lg">{primaryCta.label}</ActionLink>
+      </PageIntro>
 
       <Section>
         <SectionHeading title="From quote to delivery." />
         <div className="mt-10">
           <Timeline
             steps={[
-              { title: "The quote", body: "It states the minimum, the price and the ship date. Check each one against your build plan before you go further." },
-              { title: "The sample", body: "If you haven't tested one yet, ask. In-stock film ships within two business days, before you place a PO." },
-              { title: "The purchase order", body: "The PO fixes the spec: color, width, gauge, film and core type. Because the film is made to order, it can't be returned unless it misses that spec, so check the PO line by line." },
-              { title: "Extrusion", body: "Your film is extruded to order for your project, and the same team stays on it through production. If the ship date moves, we tell you early." },
-              { title: "Documents", body: "A TDS, an SDS, and compliance letters are available for every grade. If your receiving inspection needs anything else, ask before the run." },
-              { title: "Shipping and arrival", body: "Our film ships on skids, in boxes, or in crates. Freight collect is added to your invoice. You take the title when your carrier signs for it at our dock, so note any damage on the bill of lading." },
+              { title: "The quote", body: "It states the minimum, the price and the ship date. Check each one against your plan before you go further." },
+              { title: "The sample", body: "If you haven't tested one yet, ask. In-stock film ships within two business days, before you place an order." },
+              { title: "The purchase order", body: "A purchase order (PO) is the document your company sends to buy the film. It locks in the spec: color, width, thickness, grade and core type. Because the film is made for you, it can't be returned unless it misses that spec, so check the PO line by line." },
+              { title: "Extrusion", body: "We extrude your film to order, and the same team stays with it from start to finish. If the ship date moves, we tell you early." },
+              { title: "Documents", body: "A TDS, an SDS and compliance letters are available for every grade. If your receiving inspection needs anything else, ask before the run." },
+              { title: "Shipping and arrival", body: "Film ships on skids, in boxes or in crates. Freight is collect and added to your invoice. The film becomes yours when your carrier signs for it at our dock, so note any damage on the bill of lading." },
             ]}
           />
         </div>
       </Section>
 
-      <CtaBand action={null} title="We issue an RMA, then rework it, credit your account or refund you in full." body="We cover the rework, freight and handling." />
+      <CtaBand action={null} title="If your film misses the spec." body="We issue a return authorization (RMA), then rework the film, credit your account or refund you in full. We cover the rework, freight and handling." />
 
-      <CtaBand title="Start with the quote." />
+      <CtaBand title="It starts with a quote." />
       <Related keys={["leadTime", "spec", "quality"]} />
     </>
   );

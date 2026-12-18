@@ -7,12 +7,14 @@ import { Section } from "@/components/blocks/section";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
 import Link from "next/link";
+import { Note } from "@/components/blocks/note";
+import { Confirm } from "@/components/wireframe/confirm";
 
 export const metadata: Metadata = { title: "Contact", description: pages.contact.question };
 
 export default function ContactPage() {
   const ways = [
-    { href: pages.spec.href, k: "Send your spec", v: "For a quote or a sample. Only your name and work email are required." },
+    { href: pages.spec.href, k: "Start your project", v: "For a quote or a sample. Only your name and work email are required." },
     { href: contact.paymentPortal, k: "Payment portal", v: "Pay an invoice online.", external: true },
     { href: pages.faq.href, k: "Questions people ask", v: "Minimums, samples, grades, documents and freight, answered." },
   ];
@@ -21,8 +23,8 @@ export default function ContactPage() {
       <PageIntro
         crumbs={crumbs()}
         question={pages.contact.question}
-        title="Call the main line, and our team picks up."
-        lede="For a quote, send your spec through the form. Our team replies within one business day."
+        title="Call us, and a person picks up."
+        lede="For a quote, send your spec through the form. Our team replies within one business day. For anything else, call or email and you'll reach someone in our Branford building."
       />
 
       <section className="bg-card">
@@ -40,15 +42,21 @@ export default function ContactPage() {
               <a href={contact.emailHref} className="mt-4 block break-words text-[length:var(--fs-h3)] font-medium hover:text-primary">
                 {contact.email}
               </a>
-              <p className="mt-2 text-muted-foreground">Drawings and spec sheets welcome</p>
+              <p className="mt-2 text-muted-foreground">Drawings and spec sheets welcome.</p>
             </Reveal>
-            <Reveal delay={0.08} className="border-t border-border py-8 sm:col-span-2">
+            <Reveal delay={0.08} className="border-t border-border py-8 sm:pr-8">
               <p className="label text-muted-foreground">Address</p>
               <address className="mt-4 not-italic text-[length:var(--fs-h3)] leading-snug">
                 {contact.company}
                 <br />
                 {contact.street}, {contact.city}
               </address>
+            </Reveal>
+            <Reveal delay={0.12} className="border-t border-border py-8">
+              <p className="label text-muted-foreground">Hours</p>
+              <p className="mt-4 leading-snug">
+                <Confirm q={16} note="Office hours and time zone" />
+              </p>
             </Reveal>
           </div>
           <div className="relative min-h-[320px] lg:col-span-5">
@@ -58,6 +66,9 @@ export default function ContactPage() {
       </section>
 
       <Section>
+        <Note className="mb-14" title="Not sure who to ask? Just call.">
+          <p>Whether you&apos;re placing a reorder or have a question about an idea, the main line gets you to the right person. If they can&apos;t answer it on the spot, they&apos;ll find the person who can.</p>
+        </Note>
         <p className="label text-muted-foreground">Other ways to get what you need</p>
         <ul className="mt-8">
           {ways.map((w) => (

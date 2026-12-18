@@ -6,6 +6,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { contact } from "@/lib/site";
 import { SpecTicket, type TicketRow } from "@/components/elements/spec-ticket";
 import { cn } from "@/lib/utils";
+import { Confirm } from "@/components/wireframe/confirm";
 
 type Status = "idle" | "sending" | "sent";
 type Errors = Partial<Record<"name" | "email", string>>;
@@ -140,17 +141,24 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             id={`${id}-app`}
             name="application"
             label="What's it going into?"
-            placeholder="For example: a single use surgical drape that sits against skin and gets RF welded."
+            placeholder={
+              compact
+                ? "For example: a single use surgical drape that sits against skin and gets RF welded."
+                : "For example: a single use surgical drape that sits against skin and gets RF welded. Or: a prototype soft gripper for a robotics lab."
+            }
           />
-          <div className="grid gap-6 sm:grid-cols-3">
-            <NumberField id={`${id}-thk`} name="thickness" label="Thickness" unit="mil" hint="1 to 40 mil" />
-            <NumberField id={`${id}-wid`} name="width" label="Width" unit="in" hint="Up to about 100 in" />
-            <NumberField id={`${id}-qty`} name="firstOrder" label="First order" unit="lb" hint="About 1,500 to 2,000 lb" />
+          {/* The full form carries John's longer helper lines (Dec 18), so it runs two columns; Home keeps its three. */}
+          <div className={cn("grid gap-6", compact ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+            <NumberField id={`${id}-thk`} name="thickness" label="Thickness" unit="mil" hint={compact ? "1 to 40 mil" : "1 to 40 mil. A mil is a thousandth of an inch."} />
+            <NumberField id={`${id}-wid`} name="width" label="Width" unit="in" hint={compact ? "Up to about 100 in" : "Up to about 100 in."} />
+            <div className={compact ? "" : "sm:col-span-2"}>
+              <NumberField id={`${id}-qty`} name="firstOrder" label="First order" unit="lb" hint={compact ? "About 1,500 to 2,000 lb" : "A standard run is about 1,500 to 2,000 lb. Just want a sample? Leave this blank."} />
+            </div>
           </div>
           {/* Color and durometer, from the Dec 6 creative brief: for buyers who already know them. Optional. */}
           <div className="grid gap-6 sm:grid-cols-2">
             <TextField id={`${id}-color`} name="color" label="Color" />
-            <NumberField id={`${id}-dur`} name="durometer" label="Hardness (durometer)" unit="Shore A" />
+            <NumberField id={`${id}-dur`} name="durometer" label="Hardness (durometer)" unit="Shore A" hint={compact ? undefined : "Not sure? Describe how it should feel in the first box."} />
           </div>
         </div>
       </fieldset>
@@ -158,14 +166,14 @@ export function SpecForm({ compact }: { compact?: boolean }) {
       {!compact ? (
         <fieldset className="border-b border-border p-8 md:p-12">
           <legend className="sr-only">Grade, volume and timing</legend>
-          <Step n="02" title="Grade, volume and timing" hint="Optional. It helps size the first run." />
+          <Step n="02" title="Grade, volume and timing" hint="Optional. It helps us size your first run." />
           <div className="mt-8 grid gap-8">
             <Choice legend="New product or replacing a film?" name="project" options={projectTypes} value={project} onChange={setProject} />
             <Choice legend="Grade" name="grade" options={grades} value={grade} onChange={setGrade} />
             <Choice legend="Indoor or outdoor" name="exposure" options={exposure} value={where} onChange={setWhere} />
             <div className="grid gap-6 sm:grid-cols-2">
               <NumberField id={`${id}-yr`} name="yearly" label="Yearly estimate" unit="lb" />
-              <TextField id={`${id}-need`} name="neededBy" label="Needed by" type="date" />
+              <TextField id={`${id}-need`} name="neededBy" label="Needed by" type="date" hint="The date you need film in hand." />
             </div>
           </div>
         </fieldset>
@@ -187,7 +195,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
                 <Paperclip aria-hidden className="size-4" strokeWidth={1.75} />
                 {file ? file.name : "Attach a drawing or spec sheet"}
               </span>
-              <span className="text-[0.875rem] text-muted-foreground">PDF, DWG, DXF, STEP or an image, up to 25 MB. No drawing yet is normal.</span>
+              <span className="text-[0.875rem] text-muted-foreground">PDF, DWG, DXF, STEP or an image, up to 25 MB. No drawing yet? That&apos;s normal.</span>
               <input
                 id={`${id}-file`}
                 name="drawing"
@@ -225,8 +233,17 @@ export function SpecForm({ compact }: { compact?: boolean }) {
         <Step n={compact ? "03" : "04"} title="Where should we send the quote?" hint="Only name and work email are required." />
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           <TextField id={`${id}-name`} name="name" label="Name" required error={errors.name} autoComplete="name" />
-          <TextField id={`${id}-email`} name="email" label="Work email" type="email" required error={errors.email} autoComplete="email" />
-          <TextField id={`${id}-co`} name="company" label="Company" autoComplete="organization" className="sm:col-span-2" />
+          <TextField
+            id={`${id}-email`}
+            name="email"
+            label="Work email"
+            type="email"
+            required
+            error={errors.email}
+            autoComplete="email"
+            hint={compact ? undefined : <>A school or lab email works too.<Confirm q={14} /></>}
+          />
+          <TextField id={`${id}-co`} name="company" label={compact ? "Company" : "Company or organization"} autoComplete="organization" className="sm:col-span-2" />
         </div>
         <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <button
@@ -274,6 +291,7 @@ function TextField({
   error,
   autoComplete,
   className,
+  hint,
 }: {
   id: string;
   name: string;
@@ -283,6 +301,7 @@ function TextField({
   error?: string;
   autoComplete?: string;
   className?: string;
+  hint?: React.ReactNode;
 }) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
@@ -300,6 +319,7 @@ function TextField({
         aria-required={required}
         className={inputCls}
       />
+      {hint ? <p className="text-[0.875rem] text-muted-foreground">{hint}</p> : null}
       {error ? (
         <p id={`${id}-err`} className="flex items-center gap-2 text-[0.875rem] text-destructive">
           <AlertCircle aria-hidden className="size-4" strokeWidth={1.75} />

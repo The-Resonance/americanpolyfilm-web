@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { crumbs, pages } from "@/lib/site";
+import { crumbs, pages, primaryCta } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { DataTable } from "@/components/blocks/data-table";
@@ -9,6 +9,8 @@ import { Steps } from "@/components/blocks/steps";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
+import { Note } from "@/components/blocks/note";
+import { ActionLink, TextLink } from "@/components/site/action-link";
 
 export const metadata: Metadata = { title: "Processing and fabricating TPU film", description: pages.processing.question };
 
@@ -29,18 +31,24 @@ export default function ProcessingPage() {
         variant="split"
         crumbs={crumbs("films")}
         question={pages.processing.question}
-        title="Tell us the use case and we'll help you decide."
-        lede="Polyester is RF and ultrasonic weldable and acts as an adhesive when heated. Polyether welds easily and is easy to laminate. You can test samples on your own equipment."
+        title="Film that welds, bonds and laminates the way your product needs."
+        lede="We make the film. Welding, bonding, laminating and cutting turn it into your product. Here's how each TPU grade handles each step, and who does what."
         media={{ src: "/media/roller-blue.webp", alt: "TPU film running over a blue roller", priority: true }}
-      />
+      >
+        <ActionLink href={primaryCta.href} size="lg">{primaryCta.label}</ActionLink>
+        <TextLink href={pages.checklist.href}>Download the spec checklist</TextLink>
+      </PageIntro>
 
       <Section tone="card">
+        <Note className="mb-14 bg-background" title="New to film processing?">
+          <p>We make film by extrusion. We melt TPU pellets, push the melt through a die and wind the finished film onto rolls. Anything that happens after that, like sealing two layers into a bag or bonding film to fabric, is processing. Most products need at least one processing step, and the grade you choose decides how easy that step will be.</p>
+        </Note>
         <div className="grid gap-12 lg:grid-cols-12">
           <SectionHeading className="lg:col-span-5" title="What we do, and what we arrange." />
           <Reveal className="space-y-5 text-[1.0625rem] leading-[1.7] text-muted-foreground lg:col-span-6 lg:col-start-7">
             <p className="text-foreground">We extrude film to order. For the steps after extrusion, such as welding, die cutting and laminating, we can help you find a partner.</p>
-            <p>Carrier sheets and liners aren&apos;t done in house. Narrow widths are slit by a partner, which adds time and cost.</p>
-            <p>Name every step after extrusion when you send your spec, so the quote covers the whole route to a finished part.</p>
+            <p>We don&apos;t apply carrier sheets or liners in house. Widths under 6 inches are slit by a trusted partner, which adds time and cost.</p>
+            <p>When you send your spec, list every step the film goes through after it leaves us. Then the quote covers the whole route to a finished part.</p>
           </Reveal>
         </div>
       </Section>
@@ -71,32 +79,32 @@ export default function ProcessingPage() {
           <FactRows
             className="lg:col-span-8"
             rows={[
-              { term: "Heat sealing", detail: "Polyester acts as an adhesive when heated. Settings depend on your equipment, the gauge and the grade, so set them on a sample." },
-              { term: "RF and ultrasonic welding", detail: "Polyester is RF and ultrasonic weldable, and polyether welds easily. The film can be welded into irregular shapes." },
-              { term: "Lamination", detail: "Polyether is easy to laminate. Polyester laminated to fabric makes the fabric weldable. Aliphatic is compatible with polyether, polyester and PVC." },
-              { term: "Die cutting", detail: "We can help you source precision die cutting. Send the part drawing with your spec so the gauge and the cut get planned together." },
-              { term: "Vacuum forming and thermoforming", detail: "The film can be formed and keeps its flexibility and performance. Flat die film without processing aids suits medical packaging." },
-              { term: "Adhesive coating and liners", detail: "We can help you source adhesive coating. Tell us how the film gets processed and we'll say whether you need a liner." },
-              { term: "Other finishing", detail: "We can also help you source metalizing, custom fabricating, sheeted and packaged film, and clean room ready film." },
+              { term: "Heat sealing", detail: "Heat and pressure melt two layers of film together. Polyester acts as an adhesive when heated. The right settings depend on your equipment, the thickness and the grade, so dial them in on a sample." },
+              { term: "RF and ultrasonic welding", detail: "Radio waves or high frequency vibration heat the film from inside and fuse it. Polyester is RF and ultrasonic weldable, and polyether welds easily. Both can be welded into irregular shapes." },
+              { term: "Lamination", detail: "Film is bonded to another layer, usually fabric, to make one material. Polyether is easy to laminate. Polyester laminated to fabric makes the fabric weldable. Aliphatic is compatible with polyether, polyester and PVC." },
+              { term: "Die cutting", detail: "A shaped blade cuts parts from the film, like a cookie cutter. We can help you find a precision die cutter. Send the part drawing with your spec so the thickness and the cut are planned together." },
+              { term: "Vacuum forming and thermoforming", detail: "Heated film is pulled over a mold to take its shape. TPU film keeps its flexibility and performance after forming. Our matte flat die film is made without processing aids, which some medical packaging requires." },
+              { term: "Adhesive coating and liners", detail: "We can help you find a partner for adhesive coating. Tell us how the film gets processed and we'll tell you whether you need a liner." },
+              { term: "Other finishing", detail: "We can also help you find partners for metalizing, custom fabricating, sheeted and packaged film, and clean room ready film." },
             ]}
           />
         </div>
       </Section>
 
       <Section>
-        <SectionHeading title="Before you run production." intro="There is no substitute for real world testing." />
+        <SectionHeading title="Before you run production." intro="There's no substitute for real world testing." />
         <Steps
           className="mt-14"
           steps={[
-            { title: "Get a sample", body: "In-stock film ships within two business days. About two square yards." },
-            { title: "Run it on your own equipment", body: "Seal, weld, laminate or cut it the way production will." },
-            { title: "Tell us what you saw", body: "Send the settings you used and what failed or held. Our engineers work directly with you to fine tune the film." },
-            { title: "Lock the spec", body: "Your PO covers color, width, gauge, film and core type, so get those right before you order." },
+            { title: "Get a sample", body: "In-stock film ships within two business days. You get about two square yards." },
+            { title: "Run it on your own equipment", body: "Seal, weld, laminate or cut it the way production will. No production line yet? Test it the way your prototype will be built." },
+            { title: "Tell us what you saw", body: "Send the settings you used and what held or failed. Our engineers work with you directly to fine tune the film." },
+            { title: "Lock the spec", body: "Your purchase order names the color, width, thickness, grade and core type, so get those right before you order." },
           ]}
         />
       </Section>
 
-      <CtaBand title="Name every step after extrusion." body="So the quote covers the whole route to a finished part." />
+      <CtaBand title="List every step after extrusion." body="That way your quote covers the whole route to a finished part." />
       <Related keys={["films", "checklist", "spec"]} />
     </>
   );
