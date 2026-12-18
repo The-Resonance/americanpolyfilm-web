@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type ChecklistItem = { k: string; body: string };
+export type ChecklistItem = { k: string; body: string; tip?: string };
 
 /**
  * The ten lines of a TPU film spec. Mark each one known or not yet, so nobody
@@ -21,7 +21,7 @@ export function ChecklistTool({ items }: { items: ChecklistItem[] }) {
         <div className="flex items-center justify-between gap-6">
           <p className="text-[0.875rem]">
             <span className="num">{count}</span> of {items.length} known
-            <span className="text-muted-foreground"> · blanks are fine on a first request</span>
+            <span className="text-muted-foreground">. Blanks are fine on a first request.</span>
           </p>
           <button type="button" onClick={() => window.print()} className="text-[0.875rem] font-medium text-primary underline-offset-4 hover:underline">
             Print the checklist
@@ -40,6 +40,7 @@ export function ChecklistTool({ items }: { items: ChecklistItem[] }) {
               <div>
                 <h3 className="text-[length:var(--fs-h3)] tracking-[-0.01em]">{it.k}</h3>
                 <p className="measure mt-3 leading-[1.65] text-muted-foreground">{it.body}</p>
+                {it.tip ? <p className="measure mt-3 text-[0.9375rem] italic leading-[1.6]">{it.tip}</p> : null}
               </div>
               <button
                 type="button"

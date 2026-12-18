@@ -28,12 +28,12 @@ export function RunLength() {
   return (
     <div className="grid gap-px border border-border bg-border lg:grid-cols-12">
       <div className="bg-card p-8 md:p-12 lg:col-span-7">
-        <p className="label text-muted-foreground">What a run covers at your gauge</p>
+        <p className="label text-muted-foreground">What a run covers at your thickness</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
           {[
             { k: "Run weight", u: "lb", v: lb, set: setLb },
             { k: "Width", u: "in", v: width, set: setWidth },
-            { k: "Gauge", u: "mil", v: mil, set: setMil },
+            { k: "Thickness", u: "mil", v: mil, set: setMil },
           ].map((f) => (
             <label key={f.k} htmlFor={`${id}-${f.k}`} className="flex flex-col gap-2">
               <span className="text-[0.875rem] font-medium">{f.k}</span>
@@ -51,7 +51,7 @@ export function RunLength() {
           ))}
         </div>
         <p className="mt-8 text-[0.875rem] leading-[1.6] text-muted-foreground">
-          A planning estimate at a density of about 1.2 g/cm³. Grades vary, so your quote states the minimum in yards for your exact spec.
+          A planning estimate, using a typical TPU density of about 1.2 g/cm³. Grades vary, so your quote states the minimum in yards for your exact spec.
         </p>
       </div>
       <div className="flex flex-col justify-between gap-10 bg-card p-8 md:p-12 lg:col-span-5" aria-live="polite">
@@ -63,7 +63,7 @@ export function RunLength() {
             <p className="num mt-8 text-muted-foreground">About {Math.round(sqyd).toLocaleString("en-US")} square yards of film</p>
           </div>
         ) : (
-          <p className="text-muted-foreground">Enter a weight, width and gauge above zero to see the estimate.</p>
+          <p className="text-muted-foreground">Enter a weight, width and thickness above zero to see the estimate.</p>
         )}
       </div>
     </div>

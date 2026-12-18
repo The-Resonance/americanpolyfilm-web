@@ -5,6 +5,7 @@ import { Section, SectionHeading } from "@/components/blocks/section";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
 import { PilotPlanner } from "@/components/resources/pilot-planner";
+import { Note } from "@/components/blocks/note";
 
 export const metadata: Metadata = {
   title: "Pilot run planner for TPU film",
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 const tips = [
-  { k: "Measure the blank, not the part", v: "Use the film each part takes off the roll, with the skeleton around a die cut, not the finished part's area." },
-  { k: "Count setup", v: "Every process change, every die and every new operator eats film before the first good part. Put it in the scrap allowance." },
+  { k: "Measure the film, not the part", v: "Use all the film each part takes off the roll, including the trim around a die cut, not just the finished part's area." },
+  { k: "Count setup", v: "Every process change, new die and new operator uses up film before the first good part. Put it in the scrap allowance." },
   { k: "Plan the next build", v: "A pilot that passes turns into a production build. Sizing one run to cover both often costs less than two small orders." },
 ];
 
@@ -23,10 +24,13 @@ export default function PilotRunPage() {
       <PageIntro
         crumbs={crumbs("resources")}
         question={pages.pilotRun.question}
-        title="How much film your pilot run needs."
-        lede="Put in the parts and the film each one uses. The planner gives pounds, square yards and roll length, set against where a production run starts."
+        title="How much film does your pilot need?"
+        lede="Enter your parts and the film each one uses. The planner shows the pounds, square yards and roll length you need, next to where a production run starts."
       />
       <Section>
+        <Note className="mb-14" title="What's a pilot?">
+          <p>A pilot is a small first run of your product. It proves the design and the process before you commit to full production. Researchers can use the planner the same way for a study or a batch of test parts.</p>
+        </Note>
         <PilotPlanner />
       </Section>
       <Section tone="card">

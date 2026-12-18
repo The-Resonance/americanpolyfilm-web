@@ -7,6 +7,8 @@ import { Related } from "@/components/blocks/related";
 import { SwipeRow } from "@/components/site/swipe-row";
 import { Reveal } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
+import { Note } from "@/components/blocks/note";
+import { ActionLink } from "@/components/site/action-link";
 
 export const metadata: Metadata = {
   title: "TPU film vs PVC, silicone and polyethylene",
@@ -71,9 +73,14 @@ export default function TpuVsOtherPage() {
         question={pages.tpuVsOther.question}
         title="TPU film, or another film?"
         lede="We only make TPU, so read this with that in mind. Here's where it wins, and where another film is the better call."
-      />
+      >
+        <ActionLink href={pages.filmFinder.href} size="lg">Try the film finder</ActionLink>
+      </PageIntro>
 
       <Section>
+        <Note className="mb-14" title="What makes TPU different.">
+          <p>TPU stands for thermoplastic polyurethane. It&apos;s a plastic that stretches like rubber and springs back, yet melts when heated, so it can be made into film and welded. That mix of stretch, toughness and weldability is why it ends up in wound dressings, rain jackets and inflatable structures.</p>
+        </Note>
         {/* Desktop: one comparison grid. Mobile: one card per material. */}
         <div className="hidden lg:block">
           <div className="grid grid-cols-[14rem_repeat(4,minmax(0,1fr))] gap-px bg-border">
@@ -122,7 +129,10 @@ export default function TpuVsOtherPage() {
           </SwipeRow>
         </div>
         <p className="mt-8 max-w-[70ch] text-[0.875rem] leading-[1.6] text-muted-foreground">
-          General traits of each material family. Grades within a family vary, so test samples in your own process before you choose.
+          These are general traits of each material family. Grades within a family vary, so test samples in your own process before you choose.
+        </p>
+        <p className="mt-3 max-w-[70ch] text-[0.875rem] leading-[1.6] text-muted-foreground">
+          A plasticizer is an additive that makes a stiff plastic soft. RF welding uses radio waves to fuse film. Breathable film lets water vapor pass through.
         </p>
       </Section>
 
@@ -134,7 +144,7 @@ export default function TpuVsOtherPage() {
               <li>The film flexes, stretches or gets handled, and has to keep its shape.</li>
               <li>It sits against skin, or has to breathe.</li>
               <li>It gets heat or RF welded into a bag, bladder or seam.</li>
-              <li>A plasticizer is something your program wants to avoid.</li>
+              <li>Your program wants to avoid plasticizers.</li>
             </ul>
           </Reveal>
           <Reveal delay={0.06}>
@@ -148,7 +158,7 @@ export default function TpuVsOtherPage() {
         </div>
       </Section>
 
-      <CtaBand title="Not sure TPU fits? Ask before you spec it." body="Tell us what the product does. We'll say so if another film is the better call." secondary={{ label: "Try the film finder", href: pages.filmFinder.href }} />
+      <CtaBand title="Not sure TPU fits? Ask before you spec it." body="Tell us what the product does. If another film is the better call, we'll say so." secondary={{ label: "Try the film finder", href: pages.filmFinder.href }} />
       <Related keys={["filmFinder", "films", "glossary"]} />
     </>
   );

@@ -58,11 +58,11 @@ export function PilotPlanner() {
     <div className="grid overflow-hidden lg:grid-cols-12">
       <form className="grid content-start gap-6 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] sm:grid-cols-2 sm:p-10 lg:col-span-7" onSubmit={(e) => e.preventDefault()}>
         <div className="sm:col-span-2">{field("parts", "Parts in the pilot", "parts")}</div>
-        {field("length", "Film per part, length", "in")}
+        {field("length", "Film per part, length", "in", "Measure the piece of film each part uses, not the finished part.")}
         {field("widthPart", "Film per part, width", "in")}
-        {field("mil", "Thickness", "mil", "1 to 40 mil")}
-        {field("roll", "Roll width", "in", "Up to about 100 in")}
-        <div className="sm:col-span-2">{field("scrap", "Scrap and setup allowance", "%", "Die cut and setup waste. 10 to 20% is a common first guess.")}</div>
+        {field("mil", "Thickness", "mil", "1 to 40 mil.")}
+        {field("roll", "Roll width", "in", "Up to about 100 in.")}
+        <div className="sm:col-span-2">{field("scrap", "Scrap and setup allowance", "%", "Film lost to cutting and setup. 10 to 20% is a common first guess.")}</div>
       </form>
 
       <div className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] sm:p-10 lg:col-span-5" aria-live="polite">
@@ -84,7 +84,7 @@ export function PilotPlanner() {
 
         <div className="mt-10">
           <div className="flex items-baseline justify-between text-[0.875rem] text-muted-foreground">
-            <span>Against a production run</span>
+            <span>Compared with a production run</span>
             <span className="num">{fmt(RUN_LB)} lb</span>
           </div>
           <div className="relative mt-3 h-2" aria-hidden>
@@ -95,8 +95,8 @@ export function PilotPlanner() {
 
         <p className={cn("mt-8 leading-[1.6]", below ? "text-foreground" : "text-muted-foreground")}>
           {below
-            ? "That's under a production run. Start with samples, or size one run to cover the pilot and the builds after it."
-            : `That's about ${fmt(lb / RUN_LB, 1)} production runs' worth of film. Put the number on your spec.`}
+            ? "That's less than a production run. Start with samples, or size one run to cover the pilot and the builds after it."
+            : "That's a production run. Send the numbers with your spec and we'll quote it."}
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-medium">
           <Link href={below ? pages.sizeFirst.href : pages.spec.href} className="link-underline">
@@ -104,7 +104,7 @@ export function PilotPlanner() {
           </Link>
         </div>
         <p className="mt-10 text-[0.875rem] leading-[1.5] text-muted-foreground">
-          Assumes a density of about {DENSITY} g/cm³, typical for TPU. Your grade&apos;s TDS has the exact figure, and your quote states the real minimum.
+          Assumes a typical TPU density of about {DENSITY} g/cm³. Your grade&apos;s TDS has the exact figure, and your quote states the real minimum.
         </p>
       </div>
     </div>

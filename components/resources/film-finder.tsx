@@ -15,23 +15,23 @@ const questions: Question[] = [
   {
     id: "market",
     title: "What will the film be used for?",
-    help: "",
+    help: "Pick the closest one. It sets a starting point, not a final answer.",
     options: [
       { id: "medical", label: "A medical device or product" },
       { id: "industrial", label: "An industrial part" },
       { id: "textile", label: "A fabric laminate or garment" },
       { id: "inflatable", label: "An inflatable or a bladder" },
-      { id: "other", label: "Something else" },
+      { id: "other", label: "Something else, or a research project" },
     ],
   },
   {
     id: "light",
     title: "Does it have to stay clear in sunlight?",
-    help: "Some film yellows under UV over time. If clarity outdoors matters, the grade changes.",
+    help: "Some film yellows in sunlight over time. If it has to stay clear outdoors, that changes the grade.",
     options: [
       { id: "clear-uv", label: "Yes, clear and outdoors" },
-      { id: "outdoor", label: "Outdoors, but clarity isn't critical" },
-      { id: "indoor", label: "No, it lives indoors" },
+      { id: "outdoor", label: "Outdoors, but clarity doesn't matter" },
+      { id: "indoor", label: "No, it stays indoors" },
     ],
   },
   {
@@ -42,13 +42,13 @@ const questions: Question[] = [
       { id: "moisture", label: "Moisture, humidity or skin" },
       { id: "cold", label: "Cold, and staying flexible in it" },
       { id: "chemical", label: "Fuels, solvents or oils" },
-      { id: "wear", label: "Tearing, puncture or abrasion" },
+      { id: "wear", label: "Tearing, puncture or wear" },
     ],
   },
   {
     id: "breathe",
     title: "Should moisture vapor pass through it?",
-    help: "A breathable film lets vapor out while keeping liquid out. A barrier film keeps both in.",
+    help: "A breathable film lets water vapor out but keeps liquid out, like a rain jacket. A barrier film keeps both in.",
     options: [
       { id: "breathe", label: "Yes, it has to breathe" },
       { id: "barrier", label: "No, it's a barrier" },
@@ -58,7 +58,7 @@ const questions: Question[] = [
   {
     id: "feel",
     title: "How should it feel?",
-    help: "We work on the Shore A scale only.",
+    help: "We make film on the Shore A hardness scale, which runs from soft and rubbery to firm.",
     options: [
       { id: "soft", label: "Soft, close to skin" },
       { id: "middle", label: "Somewhere in the middle" },
@@ -153,7 +153,7 @@ export function FilmFinder() {
           ))}
         </div>
         <p className="num font-mono text-[0.875rem] text-muted-foreground" aria-live="polite">
-          {done ? "Your starting point" : `${step + 1} of ${questions.length}`}
+          {done ? "Your starting point" : `Question ${step + 1} of ${questions.length}`}
         </p>
       </div>
 
@@ -211,7 +211,7 @@ export function FilmFinder() {
             </dl>
 
             <p className="mt-10 max-w-[60ch] border-l-2 border-brand pl-5 text-[0.875rem] leading-[1.6] text-muted-foreground">
-              This is a starting point, not a spec. Our engineers confirm the grade with you, and samples settle what a page can&apos;t.
+              This is a starting point, not a spec. Our engineers will confirm the grade with you, and a sample will settle what a web page can&apos;t.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">

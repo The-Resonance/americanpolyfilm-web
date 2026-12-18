@@ -46,7 +46,7 @@ export function PacketForm() {
     );
   }
 
-  const input = (name: string, label: string, type = "text", autoComplete?: string) => (
+  const input = (name: string, label: React.ReactNode, type = "text", autoComplete?: string) => (
     <div className="grid gap-2">
       <label htmlFor={`${id}-${name}`} className="font-medium">
         {label}
@@ -77,6 +77,7 @@ export function PacketForm() {
       {input("name", "Name", "text", "name")}
       {input("email", "Work email", "email", "email")}
       {input("company", "Company", "text", "organization")}
+      {input("grade", <>Which grade or product is this for? <span className="font-normal text-muted-foreground">Optional</span></>)}
       <button
         type="submit"
         disabled={status === "sending"}
@@ -85,7 +86,7 @@ export function PacketForm() {
         {status === "sending" ? <Spinner className="size-4" /> : null}
         {status === "sending" ? "Sending" : "Send me the packet"}
       </button>
-      <p className="text-[0.875rem] leading-[1.5] text-muted-foreground">We use your email to send the packet and answer questions about it. Nothing else.</p>
+      <p className="text-[0.875rem] leading-[1.5] text-muted-foreground">We use your email to send the packet and answer your questions about it. Nothing else.</p>
     </form>
   );
 }

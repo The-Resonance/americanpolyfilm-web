@@ -13,4 +13,12 @@ export const openQuestions = [
   "Founding year, location, team names and titles for the Company page",
   "Split between Performance textiles and Athletic and outdoor",
   "RF and heat welding claims for inflatables",
+  // Added from John's copy for the planned pages (Dec 18).
+  "Whether students, researchers and individual inventors can get samples, and whether samples are free",
+  "Whether the form accepts school, lab or personal email addresses",
+  "How long TPU film keeps in storage",
+  "Office hours and time zone",
+  "Whether budgetary figures are offered for grants and business plans",
+  "The calculator example: 1,500 lb at 3 mil and 54 inches is about 5,900 yards",
+  "That APi can name partners for liners, adhesive coating and finishing",
 ];
