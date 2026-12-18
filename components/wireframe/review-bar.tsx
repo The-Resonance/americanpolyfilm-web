@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { PAGES } from "@/lib/wireframe-pages";
+import { REVIEW } from "@/lib/review";
 
 /** The strip on top of every page that says this is a wireframe and links to the IA. */
 export function ReviewBar() {
@@ -13,7 +14,7 @@ export function ReviewBar() {
       <span className="wf-crumb"><b>Wireframes</b> · {name}</span>
       <nav aria-label="Wireframes">
         <a href="/wireframes">All pages</a>
-        <a href="/site-ia">Site IA</a>
+        {REVIEW ? <a href="/site-ia">Site IA</a> : null}
         <a href="/questions">Questions</a>
       </nav>
     </div>

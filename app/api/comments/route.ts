@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { get, list, put } from "@vercel/blob";
+import { REVIEW } from "@/lib/review";
 
 /*
  * Review comments for the wireframes, one private JSON file per page in the
@@ -42,6 +43,7 @@ async function write(path: string, list: Comment[]) {
 const clean = (s: unknown, max: number) => String(s ?? "").slice(0, max).trim();
 
 export async function GET(req: NextRequest) {
+  if (!REVIEW) return new NextResponse(null, { status: 404 });
   // ?open=1 lists every open comment on every page, so a review pass can check the whole site at once
   if (req.nextUrl.searchParams.get("open")) {
     const { blobs } = await list({ prefix: "comments/" });
@@ -57,6 +59,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!REVIEW) return new NextResponse(null, { status: 404 });
   const b = await req.json();
   const path = clean(b.path, 200) || "/";
   const text = clean(b.text, 2000);
@@ -87,6 +90,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  if (!REVIEW) return new NextResponse(null, { status: 404 });
   const b = await req.json();
   const path = clean(b.path, 200) || "/";
   const list = await read(path);
@@ -98,6 +102,7 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  if (!REVIEW) return new NextResponse(null, { status: 404 });
   const b = await req.json();
   const path = clean(b.path, 200) || "/";
   const list = (await read(path)).filter((x) => x.id !== b.id);
