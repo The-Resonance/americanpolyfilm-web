@@ -153,9 +153,16 @@ export function Comments() {
   useEffect(() => {
     setDraft(null);
     setOpen(null);
+    // Pages opened inside a frame (QA passes, previews) never read comments.
+    if (window.self !== window.top) return;
     load();
-    const id = setInterval(load, 20000);
-    return () => clearInterval(id);
+    // No timed polling: it used up the Blob store's monthly limit (Dec 18).
+    // Comments refresh when the tab comes back into view, and after each save.
+    const onShow = () => {
+      if (document.visibilityState === "visible") load();
+    };
+    document.addEventListener("visibilitychange", onShow);
+    return () => document.removeEventListener("visibilitychange", onShow);
   }, [load]);
 
   /*
