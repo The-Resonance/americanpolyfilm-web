@@ -25,7 +25,7 @@ const materials: { name: string; ours?: boolean; best: string; rows: Record<(typ
     rows: {
       "Stretch and recovery": "Stretches and comes back to shape.",
       Toughness: "High abrasion, tear and puncture resistance.",
-      "Welding and sealing": "Heat and RF welds. Polyether welds easily.",
+      "Welding and sealing": "Heat and radio frequency (RF) welds. Polyether welds easily.",
       Breathability: "Breathable grades let vapor out. Barrier grades keep it in.",
       "How it stays flexible": "Flexible by its chemistry, with no plasticizer added.",
     },
@@ -38,7 +38,7 @@ const materials: { name: string; ours?: boolean; best: string; rows: Record<(typ
       Toughness: "Moderate.",
       "Welding and sealing": "RF welds well.",
       Breathability: "A barrier.",
-      "How it stays flexible": "Plasticizers, which some medical programs want to avoid.",
+      "How it stays flexible": "Added plasticizers improve flexibility.",
     },
   },
   {
@@ -56,7 +56,7 @@ const materials: { name: string; ours?: boolean; best: string; rows: Record<(typ
     name: "Polyethylene",
     best: "Low cost moisture barriers and\u00a0packaging.",
     rows: {
-      "Stretch and recovery": "Stretches, but doesn't recover much.",
+      "Stretch and recovery": "Stretches, but doesn't fully recover.",
       Toughness: "Lower abrasion resistance than TPU.",
       "Welding and sealing": "Heat seals well.",
       Breathability: "A good moisture barrier.",
@@ -71,15 +71,15 @@ export default function TpuVsOtherPage() {
       <PageIntro
         crumbs={crumbs("resources")}
         question={pages.tpuVsOther.question}
-        title="TPU film, or another film?"
-        lede="We only make TPU, so read this with that in mind. Here's where it wins, and where another film is the better call."
+        title="Is TPU the right film for your product?"
+        lede="TPU film can do some pretty amazing things, but it can't do everything. Is it the right choice for your project?"
       >
         <ActionLink href={pages.filmFinder.href} size="lg">Try the film finder</ActionLink>
       </PageIntro>
 
       <Section>
-        <Note className="mb-14" title="What makes TPU different.">
-          <p>TPU stands for thermoplastic polyurethane. It&apos;s a plastic that stretches like rubber and springs back, yet melts when heated, so it can be made into film and welded. That mix of stretch, toughness and weldability is why it ends up in wound dressings, rain jackets and inflatable structures.</p>
+        <Note className="mb-14" title="What is TPU film?">
+          <p>Thermoplastic polyurethane film is a plastic that stretches like rubber and springs back. That mix of stretch and toughness is why it ends up in everything from wound dressings and rain jackets to inflatable structures and paint protection.</p>
         </Note>
         {/* Desktop: one comparison grid. Mobile: one card per material. */}
         <div className="hidden lg:block">
@@ -148,7 +148,7 @@ export default function TpuVsOtherPage() {
             </ul>
           </Reveal>
           <Reveal delay={0.06}>
-            <SectionHeading title="When we'd point you elsewhere." />
+            <SectionHeading title="When another choice makes sense." />
             <ul className="mt-8 grid gap-4 text-[1.0625rem] leading-[1.6] text-muted-foreground">
               <li>You need PVC or polyethylene film. We don&apos;t make either.</li>
               <li>The part needs Shore D hardness. We work on the Shore A scale only.</li>

@@ -55,7 +55,7 @@ export default function SecondSourcePage() {
 
       <Section>
         <Note className="mb-14" title="Why two suppliers?">
-          <p>If one supplier makes all your film, one late truck or one shutdown can stop your product. A second qualified source means you have somewhere to turn. Qualifying one means proving the new film works in your product as well as the current one does.</p>
+          <p>If one supplier makes all your film, one late truck or one shutdown can stop your product. A second qualified source means you have somewhere to turn. To qualify, prove that the new film works in your product as well as the current one does.</p>
         </Note>
         <ol className="relative grid gap-0">
           {steps.map((s, i) => (
