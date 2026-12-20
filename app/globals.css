@@ -264,7 +264,7 @@ body.wireframe {
 }
 /* Hard coded tints (sky blue, pale blue) go gray too. Filter, not a token, so nothing is missed. */
 /* On each section, never on <main>: a filter on an ancestor would break the pinned scroll sections. */
-body.wireframe main > *:not(.pin-spacer), body.wireframe .pin-spacer > *, body.wireframe > footer, body.wireframe > section, body.wireframe > header { filter: grayscale(1); }
+body.wireframe main > *:not(.pin-spacer):not(.keep-color), body.wireframe .pin-spacer > *, body.wireframe > footer, body.wireframe > section, body.wireframe > header { filter: grayscale(1); }
 /* Photos and video disappear; their frame becomes a labeled gray box. */
 body.wireframe main img, body.wireframe main video, body.wireframe footer img, body.wireframe footer video,
 body.wireframe > section img, body.wireframe > section video, body.wireframe [data-slot=sheet-content] img, body.wireframe header img { opacity: 0 !important; }
