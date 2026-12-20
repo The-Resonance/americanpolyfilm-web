@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { REVIEW } from "@/lib/review";
 import { PAGES, MENUS } from "@/lib/wireframe-pages";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section } from "@/components/blocks/section";
@@ -12,8 +10,6 @@ export const metadata: Metadata = { title: "Review the site", robots: { index: f
 const ORDER = ["Home", ...MENUS];
 
 export default function ReviewPage() {
-  // On staging only until the team approves it for the client link (Dec 20).
-  if (!REVIEW) notFound();
   const navs = [...ORDER, ...Array.from(new Set(PAGES.map((p) => p.nav))).filter((n) => !ORDER.includes(n))];
   const groups: ReviewGroup[] = navs
     .map((name) => ({ name: name === "Home" ? "Homepage" : name, pages: PAGES.filter((p) => p.nav === name).map((p) => ({ label: p.label, path: p.path })) }))
