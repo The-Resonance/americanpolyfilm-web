@@ -264,7 +264,7 @@ body.wireframe {
 }
 /* Hard coded tints (sky blue, pale blue) go gray too. Filter, not a token, so nothing is missed. */
 /* On each section, never on <main>: a filter on an ancestor would break the pinned scroll sections. */
-body.wireframe main > *:not(.pin-spacer), body.wireframe .pin-spacer > *, body.wireframe > footer, body.wireframe > section, body.wireframe > header { filter: grayscale(1); }
+body.wireframe main > *:not(.pin-spacer):not(.keep-color), body.wireframe .pin-spacer > *, body.wireframe > footer, body.wireframe > section, body.wireframe > header { filter: grayscale(1); }
 /* Photos and video disappear; their frame becomes a labeled gray box. */
 body.wireframe main img, body.wireframe main video, body.wireframe footer img, body.wireframe footer video,
 body.wireframe > section img, body.wireframe > section video, body.wireframe [data-slot=sheet-content] img, body.wireframe header img { opacity: 0 !important; }
@@ -304,6 +304,32 @@ body.wireframe [data-wf-graphic]::after { content: attr(data-wf-graphic); positi
 .wf-review nav { display: flex; flex-shrink: 0; gap: 16px; }
 .wf-review a { color: #18181b; text-decoration: none; }
 .wf-review a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The client's review strip (Dec 20): same slim look, with the count, a tiny bar and this page's button */
+.rv-strip .rv-left { display: flex; align-items: center; gap: 10px; min-width: 0; white-space: nowrap; }
+.rv-strip .rv-bar { position: relative; width: 72px; height: 4px; background: #e4e4e7; overflow: hidden; flex-shrink: 0; }
+.rv-strip .rv-bar > span { position: absolute; inset: 0 auto 0 0; background: #15803d; transition: width .4s; }
+.rv-strip .rv-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.rv-strip .rv-btn { display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 9px; border: 1px solid #b91c1c; color: #b91c1c; background: #fff; font: inherit; cursor: pointer; white-space: nowrap; }
+.rv-strip .rv-btn .rv-dot { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; }
+.rv-strip .rv-btn.is-done { border-color: #15803d; color: #15803d; background: #f0fdf4; }
+.rv-strip .rv-btn.is-done .rv-dot { background: #16a34a; }
+.rv-strip .rv-left-wrap { position: relative; }
+.rv-strip .rv-menu { height: 24px; padding: 0 2px; border: 0; background: none; color: #18181b; font: inherit; cursor: pointer; white-space: nowrap; }
+.rv-strip .rv-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 80; width: min(320px, calc(100vw - 2 * var(--gutter, 20px))); max-height: min(60vh, 440px); overflow: auto;
+  background: #fff; border: 1px solid #e4e4e7; box-shadow: 0 8px 24px rgb(0 0 0 / .12); padding: 8px 0; line-height: 1.35; }
+.rv-strip .rv-pop-head { padding: 6px 14px 8px; color: #52525b; }
+.rv-strip .rv-pop ul { list-style: none; margin: 0; padding: 0; }
+.rv-strip .rv-pop li a { display: flex; align-items: center; gap: 9px; padding: 8px 14px; color: #18181b; }
+.rv-strip .rv-pop li a:hover, .rv-strip .rv-pop li a[aria-current] { background: #f4f4f5; text-decoration: none; }
+.rv-strip .rv-pop .rv-dot { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; flex-shrink: 0; }
+.rv-strip .rv-pop-all { display: block; margin-top: 6px; padding: 10px 14px 4px; border-top: 1px solid #e4e4e7; font-weight: 600; }
+.rv-strip .rv-short { display: none; }
+@media (max-width: 639px) {
+  .rv-strip .rv-long { display: none; }
+  .rv-strip .rv-short { display: inline; }
+  .rv-strip .rv-bar { display: none; }
+}
 
 /* Site IA and the page index */
 .wfx { padding-block: 48px 96px; color: #1c1c1c; }

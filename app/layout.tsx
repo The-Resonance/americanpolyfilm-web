@@ -5,6 +5,7 @@ import { Placeholders } from "@/components/wireframe/placeholders";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { ReviewBar } from "@/components/wireframe/review-bar";
+import { ReviewStrip } from "@/components/review/review-strip";
 import { Comments } from "@/components/wireframe/comments";
 import { REVIEW } from "@/lib/review";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className={`${telegraf.variable} ${plexMono.variable} antialiased wireframe`}>
         <ReviewBar />
+        <ReviewStrip />
         <SiteHeader />
         <main id="main" className="min-h-[60dvh]">
           {/* A plain crossfade between pages (the browser's View Transitions, no extra DOM). */}
