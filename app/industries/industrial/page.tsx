@@ -69,7 +69,7 @@ export default function IndustrialPage() {
         </div>
       </Section>
 
-      <CtaBand title="Tell us what your team needs." body="Describe the job and the test it has to pass. A person replies within one business day." action="Start your project" />
+      <CtaBand title="Tell us what your team needs." body="Describe the job and the test it has to pass." action="Start your project" />
       <Related keys={["films", "processing", "faq"]} />
     </>
   );

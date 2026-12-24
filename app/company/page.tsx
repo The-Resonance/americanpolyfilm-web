@@ -4,7 +4,6 @@ import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section, SectionHeading } from "@/components/blocks/section";
 import { PeopleRow } from "@/components/blocks/people-row";
-import { Statement } from "@/components/blocks/statement";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
@@ -18,11 +17,12 @@ const beliefs = [
 ];
 
 // Names and roles as John gave them in the copy doc and his review comments.
+// Dec 23 (Paul and John): Matt is President and goes first. His last name is still to confirm.
 const people = [
-  { name: "Paul Cassella", role: "Head of sales" },
+  { name: "Matt", role: "President" },
+  { name: "Paul Cassella", role: "Vice President of Sales" },
   { name: "John Ehmann", role: "General manager" },
   { name: "Lizzie Gutowski", role: "Customer service and inside sales" },
-  { name: "Matt", role: "Head of operations" },
 ];
 
 export default function CompanyPage() {
@@ -32,9 +32,15 @@ export default function CompanyPage() {
         crumbs={crumbs()}
         question={pages.company.question}
         title="A family owned film maker that still answers the phone."
-        lede={<>We&apos;ve been making TPU film in Branford, Connecticut, for more than 25 years. American Polyfilm was started by someone in the industry who needed a supplier that would actually help. That&apos;s still the whole idea.</>}
+        lede="For more than 25 years, we've been making TPU film in Branford, Connecticut."
         media={{ src: "/media/winder-2.webp", alt: "Winders taking up finished film on the Branford plant floor", priority: true }}
       />
+
+      {/* The people come first (Lizzie and John, Dec 23). Portrait on top, name and role below. */}
+      <Section>
+        <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">The people</h2>
+        <PeopleRow people={people} />
+      </Section>
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
@@ -53,41 +59,29 @@ export default function CompanyPage() {
         </div>
       </Section>
 
-      {/* One large sentence, after the agency about pattern (A1: Article): label left, statement right */}
-      <Section>
-        <div className="grid gap-8 border-t border-foreground pt-10 lg:grid-cols-12">
-          <p className="label text-muted-foreground lg:col-span-4">&ldquo;The new guys&rdquo;</p>
-          <Statement className="lg:col-span-8">
-            Some industry veterans still call us the new guys. We&apos;ve been at this for three decades, so we&apos;ll take it as a&nbsp;compliment.
-          </Statement>
-        </div>
-      </Section>
-
-      {/* A row of the brand grid: the warehouse photo and an ice cell */}
-      {/* The people: portrait on top, name and role below. A swipe row on phones, four across on desktop. */}
-      <Section>
-        <h2 className="display text-[length:var(--fs-h2)] leading-[1.04]">The people</h2>
-        <PeopleRow people={people} />
-      </Section>
-
       <section className="grid lg:grid-cols-3">
         <div className="relative aspect-[4/3] overflow-hidden bg-ink lg:col-span-2 lg:aspect-auto lg:min-h-[32rem]">
           <Image src="/media/warehouse.webp" alt="Finished film staged in the Branford warehouse" fill sizes="(min-width: 1024px) 66vw, 100vw" className="photo-grade object-cover" />
           <div aria-hidden className="photo-tint" />
         </div>
         <div className="flex flex-col justify-between bg-ice p-6 text-ink md:p-10">
-          <p className="label text-ink/60">Where we are</p>
+          <p className="label text-ink/60">Two production facilities</p>
           <div className="mt-16">
+            {/* Two production facilities (Paul, Dec 23): customers see that as risk mitigation. */}
             <address className="not-italic">
               <span className="display block text-[length:var(--step-4)]">15 Baldwin Drive</span>
               <span className="mt-2 block text-[length:var(--fs-lead)] text-ink/70">Branford, Connecticut 06405</span>
+            </address>
+            <address className="mt-8 border-t border-ink/15 pt-8 not-italic">
+              <span className="display block text-[length:var(--step-4)]">755 East Main Street</span>
+              <span className="mt-2 block text-[length:var(--fs-lead)] text-ink/70">Branford, Connecticut</span>
             </address>
             <p className="mt-8 max-w-[34ch] leading-[1.6] text-ink/70">Every roll we sell is extruded here, on our own lines.</p>
           </div>
         </div>
       </section>
 
-      <CtaBand title="Get in touch." body="Call and a person picks up. Or send what you have and we'll reply within one business day." secondary={{ label: "Contact", href: pages.contact.href }} />
+      <CtaBand title="Get in touch." body="Call and a person picks up. Or send us what you have and we'll start a conversation." secondary={{ label: "Contact", href: pages.contact.href }} />
       <Related keys={["customers", "quality", "contact"]} />
     </>
   );

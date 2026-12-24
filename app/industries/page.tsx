@@ -14,7 +14,7 @@ export default function IndustriesPage() {
       <PageIntro
         crumbs={crumbs()}
         question={pages.industries.question}
-        title="TPU film for products where other materials didn't work."
+        title="TPU film for products where other materials failed."
         lede="When your other options fail, TPU film can stretch, seal, and hold up to whatever your design needs."
       />
       <Section>
@@ -27,7 +27,7 @@ export default function IndustriesPage() {
             size="lg"
            
             title="Don't see your industry?"
-            intro="Tell us three things: what the film does, what it touches and what it has to survive. That's usually enough to know within a few minutes whether we can help. If we can't, we'll tell you."
+            intro="Tell us two things: what the film does and what it has to survive. That's usually enough to know within a few minutes whether we can help. If we can't, we'll tell you."
           />
           <ol className="lg:col-span-4 lg:col-start-9">
             {["What it does", "What it touches", "What it has to survive"].map((t, i) => (
@@ -39,7 +39,7 @@ export default function IndustriesPage() {
           </ol>
         </div>
       </Section>
-      <CtaBand title="Describe your application." body="A person replies within one business day." action="Describe your application" />
+      <CtaBand title="Describe your application." body="Send us what you have and we'll start a conversation." action="Describe your application" />
       <Related keys={["films", "checklist", "compare"]} />
     </>
   );

@@ -41,6 +41,8 @@ export default function MedicalPage() {
                 "Vacuum formed medical packaging, made on our flat die line without processing aids",
               ]}
             />
+            {/* Paul, Dec 23: there are dozens of other medical applications. */}
+            <p className="mt-8 text-[1.0625rem] leading-[1.6] text-muted-foreground">These are a few of the dozens of medical applications our film is used in.</p>
           </div>
         </div>
       </Section>
@@ -61,7 +63,7 @@ export default function MedicalPage() {
                 { glyph: "rolls", term: "Polyester TPU", detail: "The economical choice for high volume products used once." },
                 { glyph: "moisture", term: "Polyether TPU", detail: "Softer and stretchier, and it holds up to moisture over time." },
                 { glyph: "uv", term: "Aliphatic TPU", detail: "Stays clear and won't yellow." },
-                { glyph: "additives", term: "Antimicrobial additive", detail: "Available, mixed in when the film is made." },
+                { glyph: "additives", term: "Antimicrobial additive", detail: "Available, blended into the resin before extrusion." },
               ]}
             />
           </div>
@@ -81,8 +83,8 @@ export default function MedicalPage() {
         />
       </Section>
 
-      <CtaBand title="Start with samples." body="Tell us the product and what the film touches. We'll pick candidate films and ship them within days." action="Request medical samples" />
-      <Related keys={["argotec", "quality", "matte"]} />
+      <CtaBand title="Start with samples." body="Tell us about the product and how you need it to perform. We'll pick candidate films and ship them within days." action="Request medical samples" />
+      <Related keys={["compare", "quality", "films"]} />
     </>
   );
 }

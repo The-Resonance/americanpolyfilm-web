@@ -23,8 +23,8 @@ export default function ContactPage() {
       <PageIntro
         crumbs={crumbs()}
         question={pages.contact.question}
-        title="Call us, and a person picks up."
-        lede="For a quote, send your spec through the form. Our team replies within one business day. For anything else, call or email and you'll reach someone in our Branford building."
+        title="Call us, email us, fill out a form."
+        lede="We'll be there to respond, from your first inquiry through your production run."
       />
 
       <section className="bg-card">
@@ -90,7 +90,7 @@ export default function ContactPage() {
           ))}
         </ul>
       </Section>
-      <Related keys={["company", "firstOrder", "pricing"]} />
+      <Related keys={["company", "howToOrder", "faq"]} />
     </>
   );
 }

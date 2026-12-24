@@ -19,7 +19,7 @@ export default function TextilesPage() {
         crumbs={crumbs("industries")}
         question={pages.textiles.question}
         title="TPU film for laminating and bonding fabric."
-        lede="Film made to the thickness, width and hardness your line runs, from a U.S. supplier that ships samples in days, not weeks."
+        lede="Film made to the thickness, width and hardness your line requires, including waterproof breathable film."
         media={{ src: "/media/winder.webp", alt: "Film winding onto cores at the end of the line", priority: true }}
       />
 
@@ -72,7 +72,7 @@ export default function TextilesPage() {
         </MediaSplit>
       </Section>
 
-      <CtaBand title="Test it on your line." body="We'll match film to your fabric and bonding method, then ship samples within days." action="Request textile samples" />
+      <CtaBand title="Test it on your line." body="We'll offer our best match for your fabric and bonding method, then ship samples within days." action="Request textile samples" />
       <Related keys={["outdoor", "processing", "films"]} />
     </>
   );

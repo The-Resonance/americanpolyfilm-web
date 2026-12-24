@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Confirm } from "@/components/wireframe/confirm";
 import { crumbs, pages } from "@/lib/site";
 import { PageIntro } from "@/components/blocks/page-intro";
 import { Section } from "@/components/blocks/section";
 import { MediaSplit } from "@/components/blocks/media-split";
-import { Statement } from "@/components/blocks/statement";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
@@ -30,18 +28,18 @@ export default function InflatablesPage() {
         <Reveal className="bg-card bleed-l py-20 md:py-28">
           <p className="label text-muted-foreground">If it holds</p>
           <p className="display mt-6 text-[length:var(--fs-h1)]">Helium</p>
-          <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45] text-muted-foreground">Polyester TPU usually holds it better.</p>
+          <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45] text-muted-foreground">Polyester TPU holds it better.</p>
         </Reveal>
         <Reveal delay={0.06} className="bg-card bleed-r py-20 md:py-28">
           <p className="label text-muted-foreground">If it holds</p>
           <p className="display mt-6 text-[length:var(--fs-h1)]">Air</p>
           <p className="mt-8 max-w-sm text-[length:var(--fs-lead)] leading-[1.45] text-muted-foreground">
-            Polyether TPU is often the better fit, especially where flexibility matters.
+            Polyether TPU is often the better fit, especially where flexibility or long term moisture and humidity exposure matters.
           </p>
         </Reveal>
       </section>
       <div className="shell pt-8 pb-[clamp(3.5rem,2.5rem+4vw,7rem)]">
-        <p className="text-muted-foreground">Either way, we&apos;ll send both so you can test.</p>
+        <p className="text-muted-foreground">We&apos;ll talk it through with you and send the film that best suits your application.</p>
       </div>
 
       <Section>
@@ -49,13 +47,13 @@ export default function InflatablesPage() {
           <p className="label text-muted-foreground">Fewer seams</p>
           <h2 className="display mt-5 text-[length:var(--step-4)]">Wider film, fewer places to leak.</h2>
           <p className="mt-6 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-            Blown film runs up to about 100 inches wide, depending on thickness. Wider film means fewer seams on big panels, and fewer places to leak.
+            Blown film runs up to 100 inches wide, depending on thickness. Wider film means fewer seams on big panels, and fewer places to leak.
           </p>
         </MediaSplit>
       </Section>
 
       {/* John (Dec 16): soft robotics comes out here, saved for a case study or blog later. */}
-      <CtaBand title="Test both films." body="Tell us what it holds and for how long. We'll ship candidates within days." action="Request inflatable samples" />
+      <CtaBand title="Test the right film." body="Tell us what it holds and for how long. We'll ship samples within days." action="Request inflatable samples" />
       <Related keys={["films", "processing", "customers"]} />
     </>
   );

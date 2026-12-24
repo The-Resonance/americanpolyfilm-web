@@ -75,7 +75,7 @@ export default function ProcessingPage() {
 
       <Section tone="card">
         <div className="grid gap-12 lg:grid-cols-12">
-          <SectionHeading className="lg:col-span-4" title="Process by process." />
+          <SectionHeading className="lg:col-span-4" title="Film processing." />
           <FactRows
             className="lg:col-span-8"
             rows={[
@@ -104,7 +104,7 @@ export default function ProcessingPage() {
         />
       </Section>
 
-      <CtaBand title="List every step after extrusion." body="That way your quote covers the whole route to a finished part." />
+      <CtaBand title="List every step after extrusion." body="That way your inquiry covers the whole route to a finished part." />
       <Related keys={["films", "checklist", "spec"]} />
     </>
   );

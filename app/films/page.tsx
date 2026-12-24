@@ -16,9 +16,9 @@ import Image from "next/image";
 export const metadata: Metadata = { title: "Films we make to order", description: pages.films.question };
 
 const families: [string, string, string][] = [
-  ["Polyester TPU", "Tough and\u00a0economical", "High volume single use medical, industrial, inflatables that hold helium"],
-  ["Polyether TPU", "Softer, stretchier, holds up to moisture", "Skin contact products, textiles, products that get wet"],
-  ["Aliphatic TPU", "Stays clear and never\u00a0yellows", "Outdoor use and clear applications"],
+  ["Polyester TPU", "Tough and\u00a0economical", "High volume single use medical, industrial, inflatables that hold helium, heat activated adhesive applications"],
+  ["Polyether TPU", "Softer, stretchier, holds up to moisture", "Medical applications, skin contact products, textiles, products that get wet"],
+  ["Aliphatic TPU", "Stays clear and never\u00a0yellows", "Outdoor use, clear applications and glass lamination"],
 ];
 
 export default function FilmsPage() {
@@ -28,7 +28,7 @@ export default function FilmsPage() {
         crumbs={crumbs()}
         question={pages.films.question}
         title="Film made to your thickness, width, hardness and color."
-        lede="You tell us what the film needs to do. We'll match a film and send samples, usually within two days."
+        lede="Tell us what the film needs to do. We'll send samples, usually within two days."
       >
         <ActionLink href={primaryCta.href} size="lg">
           {primaryCta.label}
@@ -58,11 +58,11 @@ export default function FilmsPage() {
           <SpecGrid
             className="lg:col-span-8"
             items={[
-              { glyph: "dial", term: "Hardness", detail: <>Shore A scale only (for example, 87A). No Shore D.<Confirm q={2} /></> },
+              { glyph: "dial", term: "Hardness", detail: <>70 Shore A to 95 Shore A.<Confirm q={2} /></> },
               { glyph: "gauge", term: "Thickness", detail: <>1 to 40 mil, or 25 microns to 1 mm.<Confirm q={2} /></> },
-              { glyph: "width", term: "Width", detail: "Blown film up to about 100 inches, depending on thickness. Flat die film up to 36 inches." },
+              { glyph: "width", term: "Width", detail: "Blown film up to about 100 inches, depending on thickness. Flat die film up to 30 inches." },
               { glyph: "gloss", term: "Finish", detail: "Blown film is glossy. Flat die film is matte." },
-              { glyph: "additives", term: "Additives", detail: "Flame retardant, antimicrobial, UV, color and color matching." },
+              { glyph: "additives", term: "Additives", detail: "Flame retardant, antimicrobial, antistatic, UV, color and color matching." },
               { glyph: "rolls", term: "Standard run", detail: <>About 1,500 to 2,000 lb for a standard production run.<Confirm q={1} /></> },
             ]}
           />
@@ -88,11 +88,8 @@ export default function FilmsPage() {
             <LoopVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" label="Flat film running over a roller" className="aspect-[4/3]" />
             <h3 className="display mt-8 text-[length:var(--step-3)]">Flat die film</h3>
             <p className="mt-4 text-[1.0625rem] leading-[1.65] text-muted-foreground">
-              Flat die film comes out of a flat opening. It&apos;s narrower and matte, up to 36 inches, and it can be made without processing aids.
+              Flat die film comes out of a flat opening. It&apos;s narrower and matte, up to 30 inches, and it can be made without processing aids.
             </p>
-            <TextLink href={pages.matte.href} className="mt-6">
-              More on matte film
-            </TextLink>
           </Reveal>
         </div>
       </Section>
@@ -102,9 +99,9 @@ export default function FilmsPage() {
           <div className="lg:col-span-4">
             <SectionHeading
               title="Hardness, in plain terms."
-              intro="Durometer measures how hard or soft a material is. We work on the Shore A scale. If your spec says Shore D, we're not the supplier you're looking for."
+              intro="Durometer measures how hard or soft a material is. We make film from 70 Shore A to 95 Shore A."
             />
-            {/* The 70 and 95 notes sit with the intro; the Shore D row is cut because the intro already says it. */}
+            {/* The 70 and 95 notes sit with the intro. */}
             <dl className="mt-10 grid gap-5 text-[0.9375rem] leading-[1.55] text-muted-foreground">
               <div className="grid grid-cols-[3rem_1fr] gap-3 border-t border-border pt-5">
                 <dt className="num font-mono text-primary">70</dt>
@@ -122,7 +119,7 @@ export default function FilmsPage() {
 
       <Section id="sizes">
         <div className="grid gap-12 lg:grid-cols-12">
-          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. Cast film runs up to 36 inches. If you need it narrower than 6 inches, we have a trusted partner who cuts it down for you." />
+          <SectionHeading className="lg:col-span-4" title="Sizes we run." intro="Blown film runs up to about 100 inches wide on our lines. Cast film runs up to 30 inches. If you need it narrower than 6 inches, we have a trusted partner who slits it down for you." />
           <div data-wf-graphic="Illustration: roll of film, width and gauge" role="img" aria-label="Illustration placeholder: roll of film, width and gauge" className="aspect-[16/10] w-full bg-muted lg:col-span-7 lg:col-start-6" />
         </div>
       </Section>
@@ -132,15 +129,15 @@ export default function FilmsPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <SectionHeading
             className="lg:col-span-4"
-            title="UV protection two ways"
-            intro="You can add a UV additive to almost any film. Or you can choose aliphatic film, which is UV stable and needs no additive."
+            title="UV protection"
+            intro="You can choose aliphatic film, which is UV stable, or you can add a UV additive to almost any film which will extend the life and UV stability."
           />
           <div data-wf-graphic="Illustration: UV additive and aliphatic film" role="img" aria-label="Illustration placeholder: UV additive and aliphatic film" className="aspect-[16/10] w-full bg-muted lg:col-span-7 lg:col-start-6" />
         </div>
       </Section>
 
-      <CtaBand title="Tell us what you need film to do." body="We'll match a film and send samples, usually within two days." action={primaryCta.label} secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
-      <Related keys={["matte", "processing", "checklist"]} />
+      <CtaBand title="Tell us what you need film to do." body="We'll make a recommendation and send samples, usually within two days." action={primaryCta.label} secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
+      <Related keys={["processing", "checklist", "howToOrder"]} />
     </>
   );
 }

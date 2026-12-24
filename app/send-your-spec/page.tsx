@@ -19,21 +19,21 @@ export default function SpecPage() {
               <Reveal>
                 <h1 className="display mt-4 text-[length:var(--fs-h1)] md:mt-12">Bring your project to life.</h1>
                 <p className="mt-7 text-[length:var(--fs-lead)] leading-[1.5] text-muted-foreground">
-                  Only your name and work email are required, so leave blank anything you don&apos;t know yet. We&apos;ll send the price, the ship date and the
+                  Only your name and work email are required, so leave blank anything you don&apos;t know yet. We&apos;ll send the price, the lead time and the
                   minimum.
                 </p>
               </Reveal>
               <Reveal delay={0.08} className="mt-12 border-t border-border pt-8">
                 <p className="label text-muted-foreground">What to put in it</p>
                 <p className="mt-4 leading-[1.65] text-muted-foreground">
-                  What the film goes into matters more than a finished spec. If you know your first order and a yearly estimate, add both, since they change how a
+                  What the film needs to do matters more than a finished spec. If you know your first order and a yearly estimate, add both, since they change how a
                   first run gets sized.
                 </p>
               </Reveal>
               <Reveal delay={0.1} className="mt-10 border-t border-border pt-8">
                 <p className="label text-muted-foreground">Starting from an idea?</p>
                 <p className="mt-4 leading-[1.65] text-muted-foreground">
-                  You don&apos;t need the right words or a full spec. Describe what you&apos;re making, what the film touches and what it has to survive. Our engineers
+                  You don&apos;t need the right words or a full spec. Describe what you&apos;re making, what it needs to do and what it has to survive. Our engineers
                   will take it from there.
                 </p>
                 <TextLink href={pages.checklist.href} className="mt-5">
@@ -61,13 +61,13 @@ export default function SpecPage() {
             steps={[
               { title: "Share your ideas and ask your questions", body: "Blank fields are fine. Tell us how the film is used and processed. Our engineers work with you directly to fine tune how the film performs." },
               { title: "You'll get a sample, if you asked for one", body: "About two square yards of in-stock film, shipped within two business days, before you commit or place an order." },
-              { title: "We'll send a quote", body: "It states the minimum, the price and the ship date for your order." },
+              { title: "We'll send a quote", body: "It states the minimum, the price and the lead time for your order." },
               { title: "You send a purchase order when you're ready", body: "When the sample and the quote work for you, send a PO and we'll extrude your film to order." },
             ]}
           />
         </div>
       </Section>
-      <Related keys={["firstOrder", "pricing", "checklist"]} />
+      <Related keys={["howToOrder", "checklist", "faq"]} />
     </>
   );
 }

@@ -6,8 +6,8 @@ import { ApiLockup } from "./logo";
 const magnets: { k: PageKey; line: string }[] = [
   { k: "filmFinder", line: "Find your film" },
   { k: "checklist", line: "The TPU film spec checklist" },
-  { k: "supplierPacket", line: "Supplier packet for quality" },
-  { k: "pilotRun", line: "Pilot run planner" },
+  { k: "glossary", line: "TPU film glossary" },
+  { k: "faq", line: "Questions people ask" },
 ];
 
 const socialIcon = { LinkedIn: Linkedin, YouTube: Youtube, Instagram } as const;

@@ -50,26 +50,18 @@ export const PAGES: Page[] = [
   { nav: "Industries", label: "Military and defense", path: "/industries/military-and-defense", template: "Industry", question: "Who makes TPU film for defense programs in the US?" },
 
   { nav: "Films", label: "Films we make to order", path: "/films", template: "Film", example: true, question: "Do you make my gauge and width, and in which end markets?" },
-  { nav: "Films", label: "Matte film", path: "/films/matte-film", template: "Film", question: "Who makes matte TPU film?" },
   { nav: "Films", label: "Processing and fabricating", path: "/processing-and-fabricating", template: "Answer", question: "How do I die cut, laminate or seal TPU film?" },
 
   { nav: "Resources", label: "Compare suppliers", path: "/compare", template: "Hub", question: "What should I ask a TPU film supplier before I place an order?" },
-  { nav: "Resources", label: "Big converter or made to order", path: "/compare/big-converter-or-made-to-order", template: "Answer", example: true, question: "Should I buy from a big TPU film converter or a made to order maker?" },
-  { nav: "Resources", label: "Argotec alternatives", path: "/compare/argotec-alternatives", template: "Answer", question: "What are the alternatives to Argotec for medical TPU film made to order?" },
 
-  { nav: "Ordering", label: "How we price", path: "/pricing", template: "Answer", question: "How much does custom TPU film cost?" },
-  { nav: "Ordering", label: "Minimum order", path: "/minimum-order", template: "Answer", question: "What is the minimum order for blown TPU film?" },
-  { nav: "Ordering", label: "Made to order lead time", path: "/lead-time", template: "Answer", question: "How fast can made to order TPU film ship?" },
-  { nav: "Ordering", label: "Size your first order", path: "/size-your-first-order", template: "Tool", question: "How much TPU film should I order for my first run?" },
-  { nav: "Ordering", label: "Your first order", path: "/first-order", template: "Answer", question: "What exactly happens after I say yes, and when does the film arrive?" },
+
+  // Dec 23: five ordering pages folded into one (John and Lizzie).
+  { nav: "Ordering", label: "How to order", path: "/how-to-order", template: "Answer", question: "How do I order made to order TPU film, and what affects the price?" },
 
   { nav: "Resources", label: "Resources", path: "/resources", template: "Hub", question: "What should I know before I order TPU film?" },
   { nav: "Resources", label: "Film finder", path: "/resources/film-finder", template: "Tool", example: true, question: "Which TPU film fits my product?" },
-  { nav: "Resources", label: "Supplier packet", path: "/resources/supplier-packet", template: "Tool", question: "What will my quality team ask a new film supplier for?" },
   { nav: "Resources", label: "The TPU film checklist", path: "/tpu-film-checklist", template: "Tool", question: "What should go in a TPU film spec?" },
-  { nav: "Resources", label: "Pilot run planner", path: "/resources/pilot-run-planner", template: "Tool", question: "How much film does my pilot run need?" },
   { nav: "Resources", label: "TPU vs other films", path: "/resources/tpu-vs-other-films", template: "Answer", question: "Should my product use TPU film, or PVC, silicone or polyethylene?" },
-  { nav: "Resources", label: "Qualify a second source", path: "/resources/second-source-guide", template: "Answer", question: "How do I qualify a second TPU film supplier without stopping production?" },
   { nav: "Resources", label: "TPU film glossary", path: "/resources/tpu-film-glossary", template: "Answer", question: "What do mil, Shore A, MVTR and the rest mean?" },
   { nav: "Resources", label: "Questions people ask", path: "/faq", template: "Answer", question: "What do buyers ask before ordering TPU film?" },
 
@@ -96,7 +88,7 @@ export const TEMPLATES: { name: Template; what: string }[] = [
 
 // The 16 pages in the sitemap John's copy doc covers. Every other page was added to answer
 // questions from the workshop and the brief; the Site IA flags them for the client to confirm.
-export const DOC_PAGES = new Set(["/", "/industries", "/industries/medical", "/industries/industrial", "/industries/performance-textiles", "/industries/athletic-and-outdoor", "/industries/inflatables-and-structures", "/industries/military-and-defense", "/films", "/films/matte-film", "/quality", "/compare", "/compare/big-converter-or-made-to-order", "/compare/argotec-alternatives", "/company", "/customers"]);
+export const DOC_PAGES = new Set(["/", "/industries", "/industries/medical", "/industries/industrial", "/industries/performance-textiles", "/industries/athletic-and-outdoor", "/industries/inflatables-and-structures", "/industries/military-and-defense", "/films", "/quality", "/compare", "/company", "/customers"]);
 
 export const byNav = (nav: string) => PAGES.filter((p) => p.nav === nav);
 export const findPage = (path: string) => PAGES.find((p) => p.path === path) as Page;

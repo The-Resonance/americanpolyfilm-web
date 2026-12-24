@@ -55,10 +55,10 @@ export default function QualityPage() {
 
       <CtaBand
         title="The supplier packet."
-        body="Our ISO 9001:2015 certificate, a TDS and SDS for every grade, compliance letters and our supplier quality answers."
+        body="Our ISO 9001:2015 certificate and a TDS and SDS for every grade."
         action="Request our quality documents"
       />
-      <Related keys={["compare", "faq", "firstOrder"]} />
+      <Related keys={["compare", "faq", "howToOrder"]} />
     </>
   );
 }
