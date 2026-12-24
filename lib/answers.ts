@@ -22,7 +22,7 @@ export const answers: Partial<Record<PageKey, string>> = {
   outdoor: "Seams, bonded layers, shapewear and protective garments. Film that stretches, seals and holds up.",
   filmFinder: "No spec yet? Answer five questions about your product, and get a starting grade, hardness and finish.",
   contact: "We'll be there to respond, from your first inquiry through your production run.",
-  company: "We've been making TPU film in Branford, Connecticut, for more than 25 years. American Polyfilm was started by someone in the industry who needed a supplier that would actually help. That's still the whole idea.",
+  company: "For more than 25 years, we've been making TPU film in Branford, Connecticut.",
   tpuVsOther: "We only make TPU, so read this with that in mind. Here's where it wins, and where another film is the better call.",
   textiles: "Film made to the thickness, width and hardness your line requires, including waterproof breathable film.",
   industrial: "Flame retardant, UV protection, antimicrobial and custom colors. Made for whatever you need.",

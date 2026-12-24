@@ -9,6 +9,7 @@ import { Reveal } from "@/components/site/reveal";
 import Link from "next/link";
 import { Note } from "@/components/blocks/note";
 import { Confirm } from "@/components/wireframe/confirm";
+import { VideoFeature } from "@/components/blocks/video-feature";
 
 export const metadata: Metadata = { title: "Contact", description: pages.contact.question };
 
@@ -90,6 +91,8 @@ export default function ContactPage() {
           ))}
         </ul>
       </Section>
+      {/* From the January shoot plan (John, Dec 16) */}
+      <VideoFeature title="What happens after you reach out." line="A real person reads your inquiry, and you'll know quickly if we're a fit." video="Video: Lizzie on what happens after you reach out (30 s)" />
       <Related keys={["company", "howToOrder", "faq"]} />
     </>
   );

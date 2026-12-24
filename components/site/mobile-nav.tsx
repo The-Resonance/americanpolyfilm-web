@@ -125,10 +125,10 @@ export function MobileNav() {
             </a>
             <a
               href={contact.paymentPortal}
-              className="flex h-14 items-center justify-between gap-2.5 border border-border px-3.5 transition-colors active:bg-ice"
+              className="portal-link flex h-14 items-center justify-between gap-2.5 bg-brand px-3.5 text-white transition-colors active:bg-brand/85"
             >
-              <span className="whitespace-nowrap text-[0.875rem] text-ink">Payment portal</span>
-              <ArrowUpRight data-keep-icon aria-hidden className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+              <span className="whitespace-nowrap text-[0.875rem]">Payment portal</span>
+              <ArrowUpRight data-keep-icon aria-hidden className="size-4 shrink-0" strokeWidth={1.5} />
             </a>
           </div>
         </div>

@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 };
 
 const terms: { term: string; def: string }[] = [
-  { term: "Additive", def: "An ingredient mixed into the film to give it a property, such as flame resistance, UV protection or an antimicrobial effect." },
+  { term: "Additive", def: "An ingredient blended into the resin before extrusion to give the film a property, such as flame resistance, UV protection or antimicrobial properties." },
   { term: "Aliphatic TPU", def: "A TPU grade that's UV stable and optically clear. It doesn't yellow or break down in sunlight." },
   { term: "Aromatic TPU", def: "The more common TPU chemistry. Tough and cost effective, but it can yellow in sunlight over time." },
   { term: "Blown film", def: "Film extruded up through a round die and inflated into a tall bubble, then cooled, flattened and wound. It's how we make film up to about 100 inches wide." },
-  { term: "Core", def: "The tube a roll of film is wound on. Your equipment takes a certain core size, so it goes on your spec." },
+  { term: "Core", def: "The tube a roll of film is wound on. Your equipment takes a certain core size, so it goes on your spec. 3 inch and 6 inch cores are common." },
   { term: "Durometer", def: "A measure of how hard or soft a material is. Our film is measured on the Shore hardness scale." },
   { term: "Extrusion", def: "Melting plastic pellets and pushing the melt through a shaped opening, called a die, to form a continuous product. It's how we make all our film." },
   { term: "Flat die film", def: "Film extruded through a straight slot instead of a round die. Ours runs up to 30 inches wide with a matte finish." },

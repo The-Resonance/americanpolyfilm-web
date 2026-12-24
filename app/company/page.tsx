@@ -7,6 +7,7 @@ import { PeopleRow } from "@/components/blocks/people-row";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
 import { Reveal } from "@/components/site/reveal";
+import { VideoFeature } from "@/components/blocks/video-feature";
 
 export const metadata: Metadata = { title: "Company", description: pages.company.question };
 
@@ -17,9 +18,9 @@ const beliefs = [
 ];
 
 // Names and roles as John gave them in the copy doc and his review comments.
-// Dec 23 (Paul and John): Matt is President and goes first. His last name is still to confirm.
+// Dec 23 (Paul and John): Matt is President and goes first. Last name from John's shoot prep doc.
 const people = [
-  { name: "Matt", role: "President" },
+  { name: "Matt Cassella", role: "President" },
   { name: "Paul Cassella", role: "Vice President of Sales" },
   { name: "John Ehmann", role: "General manager" },
   { name: "Lizzie Gutowski", role: "Customer service and inside sales" },
@@ -81,6 +82,8 @@ export default function CompanyPage() {
         </div>
       </section>
 
+      {/* From the January shoot plan (John, Dec 16) */}
+      <VideoFeature title="How American Polyfilm started." line="What Paul and Matt Cassella's father built, what they kept, and what they've added." video="Video: Paul and Matt Cassella on how American Polyfilm started (90 to 120 s)" />
       <CtaBand title="Get in touch." body="Call and a person picks up. Or send us what you have and we'll start a conversation." secondary={{ label: "Contact", href: pages.contact.href }} />
       <Related keys={["customers", "quality", "contact"]} />
     </>

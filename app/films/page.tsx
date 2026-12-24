@@ -12,6 +12,7 @@ import { ActionLink, TextLink } from "@/components/site/action-link";
 import { Reveal } from "@/components/site/reveal";
 import { PageIntro } from "@/components/blocks/page-intro";
 import Image from "next/image";
+import { VideoFeature } from "@/components/blocks/video-feature";
 
 export const metadata: Metadata = { title: "Films we make to order", description: pages.films.question };
 
@@ -136,6 +137,8 @@ export default function FilmsPage() {
         </div>
       </Section>
 
+      {/* From the January shoot plan (John, Dec 16) */}
+      <VideoFeature title="Why we added flat die film." line="A second way to make film opens new uses, run by people who know it." video="Video: John Ehmann on why we added flat die film (60 to 90 s)" />
       <CtaBand title="Tell us what you need film to do." body="We'll make a recommendation and send samples, usually within two days." action={primaryCta.label} secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
       <Related keys={["processing", "checklist", "howToOrder"]} />
     </>

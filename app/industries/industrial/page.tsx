@@ -57,17 +57,7 @@ export default function IndustrialPage() {
         </MediaSplit>
       </Section>
 
-      <Section>
-        <div className="grid gap-10 border-t border-foreground pt-12 lg:grid-cols-12">
-          <h2 className="display text-[length:var(--step-4)] lg:col-span-5">What we don&apos;t do.</h2>
-          <Reveal className="lg:col-span-6 lg:col-start-7">
-            <p className="text-[length:var(--fs-lead)] leading-[1.55]">
-              We don&apos;t apply adhesives, add liner sheets or do other post processing. We work on the Shore A hardness scale only.
-            </p>
-            <p className="mt-5 text-[1.0625rem] leading-[1.65] text-muted-foreground">When it&apos;s not us, we&apos;ll point you to someone who can help.</p>
-          </Reveal>
-        </div>
-      </Section>
+      {/* "What we don't do" moved off this page: it lives on Home and the checklist (Lizzie, Dec 23). */}
 
       <CtaBand title="Tell us what your team needs." body="Describe the job and the test it has to pass." action="Start your project" />
       <Related keys={["films", "processing", "faq"]} />

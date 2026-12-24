@@ -38,7 +38,7 @@ export default function MedicalPage() {
                 "Advanced wound care, including dressings that use gentle suction",
                 "External catheters",
                 "Products that sit against skin",
-                "Vacuum formed medical packaging, made on our flat die line without processing aids",
+                "Medical packaging, made on our flat die line without processing aids",
               ]}
             />
             {/* Paul, Dec 23: there are dozens of other medical applications. */}
@@ -60,9 +60,9 @@ export default function MedicalPage() {
           <div className="lg:col-span-8">
             <SpecGrid
               items={[
-                { glyph: "rolls", term: "Polyester TPU", detail: "The economical choice for high volume products used once." },
+                { glyph: "rolls", term: "Polyester TPU", detail: "High tear and puncture resistance, and the economical choice for high volume products used once." },
                 { glyph: "moisture", term: "Polyether TPU", detail: "Softer and stretchier, and it holds up to moisture over time." },
-                { glyph: "uv", term: "Aliphatic TPU", detail: "Stays clear and won't yellow." },
+                { glyph: "dial", term: "Hardness", detail: "70 Shore A to 95 Shore A." },
                 { glyph: "additives", term: "Antimicrobial additive", detail: "Available, blended into the resin before extrusion." },
               ]}
             />

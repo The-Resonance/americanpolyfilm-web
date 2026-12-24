@@ -6,6 +6,7 @@ import { DataTable } from "@/components/blocks/data-table";
 import { TabTable } from "@/components/blocks/tab-table";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Reveal } from "@/components/site/reveal";
+import { VideoFeature } from "@/components/blocks/video-feature";
 
 export const metadata: Metadata = { title: "Compare TPU film suppliers", description: pages.compare.question };
 
@@ -93,6 +94,8 @@ export default function ComparePage() {
         <p className="mt-10 text-[length:var(--fs-lead)]">It&apos;s less about better or worse, and more about which fits your project.</p>
       </Section>
 
+      {/* From the January shoot plan (John, Dec 16) */}
+      <VideoFeature title="The claims we make, and how we keep them." line="Each promise on the site, with how it actually works day to day." video="Video: Paul Cassella on the claims we make (90 s)" />
       <CtaBand title="Run the checklist on us." body="Then run it on everyone else, and go with the better fit." secondary={{ label: "Download the spec checklist", href: pages.checklist.href }} />
     </>
   );

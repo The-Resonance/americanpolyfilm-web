@@ -40,6 +40,7 @@ export const PLANNED: Planned[] = [
 
 export const PAGES: Page[] = [
   { nav: "Home", label: "Homepage", path: "/", template: "Homepage", example: true, status: "draft", question: "Which of these suppliers will actually make my film in my quantity?" },
+  { nav: "Home", label: "Homepage with video", path: "/home-video", template: "Homepage", status: "draft", question: "Which of these suppliers will actually make my film in my quantity?" },
 
   { nav: "Industries", label: "Industries we serve", path: "/industries", template: "Hub", example: true, question: "Do you make TPU film for my industry?" },
   { nav: "Industries", label: "Medical", path: "/industries/medical", template: "Industry", example: true, question: "Who makes TPU film for medical devices in the US, made to order?" },
