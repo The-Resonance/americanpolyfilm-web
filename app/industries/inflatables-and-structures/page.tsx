@@ -43,7 +43,7 @@ export default function InflatablesPage() {
       </div>
 
       <Section>
-        <MediaSplit media={{ src: "/media/tower.webp", alt: "The blown film tower rising through the plant" }} ratio="aspect-[4/5]">
+        <MediaSplit media={{ src: "/media/tower.webp", alt: "The blown film tower rising through the plant" }} ratio="aspect-[4/3]">
           <p className="label text-muted-foreground">Fewer seams</p>
           <h2 className="display mt-5 text-[length:var(--step-4)]">Wider film, fewer places to leak.</h2>
           <p className="mt-6 text-[1.0625rem] leading-[1.65] text-muted-foreground">
