@@ -63,7 +63,8 @@ export function HomeContent({ heroMedia, story }: { heroMedia?: React.ReactNode;
       <GradeCards />
 
       {/* Proof, as a row of the brand grid: the plant photo and an ice cell */}
-      <section className="grid lg:grid-cols-3">
+      {/* Phones: inset with the page margins and one section gap above, so it doesn't sit glued to the dark band (Israel, Dec 28). Desktop unchanged. */}
+      <section className="grid max-lg:section-y max-lg:px-[var(--gutter)] max-lg:pb-0 lg:grid-cols-3">
         <div className="relative aspect-[4/3] overflow-hidden bg-ink lg:col-span-2 lg:aspect-auto lg:min-h-[36rem]">
           <Image src="/media/rolls-crop.webp" alt="Rolls of finished TPU film on the floor in Branford" fill sizes="(min-width: 1024px) 66vw, 100vw" className="photo-grade object-cover" />
           <div aria-hidden className="photo-tint" />

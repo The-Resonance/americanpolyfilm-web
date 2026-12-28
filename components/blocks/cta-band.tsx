@@ -26,9 +26,9 @@ export function CtaBand({
   void tone;
   const blue = false;
   return (
-    <section className={cn(blue ? "on-brand bg-primary text-primary-foreground" : "")}>
+    <section className={cn("section-y", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
       <div className="shell">
-        <Reveal className={cn("grid gap-8 py-16 md:grid-cols-12 md:items-end md:py-20", !blue && "cta-rule border-t border-border")}>
+        <Reveal className={cn("grid gap-8 pt-10 md:grid-cols-12 md:items-end md:pt-14", !blue && "cta-rule border-t border-border")}>
           <div className={action === null && !secondary ? "md:col-span-10" : "md:col-span-7"}>
             <h2 className="display text-[length:var(--step-4)]">{title}</h2>
             {body ? <p className={cn("measure mt-4 text-[1.0625rem] leading-[1.6]", blue ? "text-brand-foreground/90" : "text-muted-foreground")}>{body}</p> : null}

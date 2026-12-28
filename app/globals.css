@@ -252,6 +252,14 @@ video::-webkit-media-controls-overlay-play-button {
   padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem);
 }
 
+/* Two white sections in a row share one gap instead of stacking both
+   paddings (Israel, Dec 28: same spacing everywhere). Colored bands keep
+   their full padding, so every gap on the page is one section-y. */
+main > .section-y:not(.bg-card, .bg-ink, .bg-primary, .bg-muted, .bg-ice) + .section-y:not(.bg-card, .bg-ink, .bg-primary, .bg-muted, .bg-ice),
+main > .page-intro:not(.bg-primary) + .section-y:not(.bg-card, .bg-ink, .bg-primary, .bg-muted, .bg-ice) {
+  padding-top: 0;
+}
+
 
 /* ===== Wireframe mode =====================================================
    Alex's review format: structure only. Gray, one system font, no photos,
@@ -499,7 +507,7 @@ main th { font-weight: 400; }
 
 /* A CTA band right after a block with its own background needs no hairline:
    the color change already separates them, and a line there floats. */
-section:is(.bg-card, .bg-muted, :has(> [class*="bg-"])) + section .cta-rule { border-top-color: transparent; }
+section:is(.bg-card, .bg-muted, :has(> [class*="bg-"])) + section .cta-rule { border-top-color: transparent; padding-top: 0; }
 
 /* Eyebrow labels read as small boxed tags, not loose mono text (Israel) */
 main .label:not(dt):not(th):not(td) {

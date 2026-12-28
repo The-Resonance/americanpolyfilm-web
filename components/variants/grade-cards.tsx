@@ -19,11 +19,11 @@ export function GradeCards() {
   return (
     <section className="on-ink bg-ink text-white">
       <div className="shell section-y">
-        <h2 className="display mx-auto max-w-[20ch] text-balance text-center text-[length:var(--fs-h2)] leading-[1.06]">
+        <h2 className="display max-w-[20ch] text-balance text-left text-[length:var(--fs-h2)] leading-[1.06] lg:mx-auto lg:text-center">
           Three materials, <span className="text-white/45">determined by how your product needs to&nbsp;succeed.</span>
         </h2>
 
-        <ul className="mx-auto mt-12 grid max-w-[44rem] gap-4 md:mt-16 lg:max-w-none lg:grid-cols-3 lg:gap-5">
+        <ul className="mt-12 grid max-w-[44rem] lg:mx-auto gap-4 md:mt-16 lg:max-w-none lg:grid-cols-3 lg:gap-5">
           {grades.map((g) => (
             <li key={g.name}>
               <Link

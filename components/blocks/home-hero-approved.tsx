@@ -39,7 +39,7 @@ export function HomeHeroApproved({ media }: { media?: React.ReactNode }) {
           <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink">
             {media ?? <HeroVideo src="/media/film-run.mp4" poster="/media/film-run-poster.jpg" />}
           </div>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-4 bg-white p-5 md:px-6">
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4 lg:mt-0 lg:bg-white lg:p-5 lg:px-6">
             <ActionLink href={pages.spec.href} tone="ink" className="w-full sm:w-auto">{primaryCta.label}</ActionLink>
             <TextLink href={pages.checklist.href}>Get the spec checklist</TextLink>
           </div>
