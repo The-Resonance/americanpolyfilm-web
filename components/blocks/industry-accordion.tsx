@@ -49,7 +49,7 @@ export function IndustryAccordion() {
                   aria-controls={id}
                   onClick={() => setOpen(k)}
                   className={cn(
-                    "flex w-full items-center gap-4 px-5 py-5 text-left transition-colors md:px-8",
+                    "flex w-full items-center gap-4 px-5 py-5 text-left transition-colors duration-300 md:px-8",
                     isOpen ? "bg-card" : "hover:bg-card/60",
                   )}
                 >
@@ -62,7 +62,17 @@ export function IndustryAccordion() {
                   )}
                 </button>
               </h3>
-              <div id={id} hidden={!isOpen} className="bg-card px-5 pb-7 md:px-8 md:pl-[4.75rem]">
+              {/* Opens and closes smoothly (Israel, Dec 28): the row's height eases between 0fr and 1fr. */}
+              <div
+                id={id}
+                inert={!isOpen}
+                className={cn(
+                  "grid bg-card transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                  isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                )}
+              >
+                <div className="min-h-0 overflow-hidden">
+                <div className="px-5 pb-7 md:px-8 md:pl-[4.75rem]">
                 <div className="relative mb-5 aspect-[4/3] overflow-hidden bg-ink md:hidden">
                   <Image src={industryImages[k].src} alt={industryImages[k].alt} fill sizes="100vw" className="photo-grade object-cover" />
                   <div aria-hidden className="photo-tint" />
@@ -79,6 +89,8 @@ export function IndustryAccordion() {
                 <TextLink href={pages[k].href} className="mt-5 inline-flex">
                   Learn more
                 </TextLink>
+                </div>
+                </div>
               </div>
             </li>
           );

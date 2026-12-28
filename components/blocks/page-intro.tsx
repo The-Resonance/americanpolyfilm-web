@@ -27,8 +27,9 @@ export function PageIntro({
   // The full electric blue intro is retired: every page opens on the white surface.
   const blue = variant === "never";
   return (
-    <section className={cn("relative", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
-      <div className={cn("shell grid gap-10 pt-10 md:pt-14", lede || children || media ? "pb-[clamp(3.5rem,2.5rem+4vw,7rem)]" : "pb-[clamp(3.5rem,2.5rem+4vw,7rem)]", variant === "split" && media ? "lg:grid-cols-12 lg:items-start" : "")}>
+    <section className={cn("page-intro relative", blue ? "on-brand bg-primary text-primary-foreground" : "")}>
+      {/* One section gap below the intro, the same as between any two sections (Dec 28). With a wide photo under the text, the photo gets the same gap below it. */}
+      <div className={cn("shell grid gap-10 pt-10 md:pt-14", "pb-[clamp(3.5rem,2.5rem+4vw,7rem)]", variant === "split" && media ? "lg:grid-cols-12 lg:items-start" : "")}>
         <div className={cn(variant === "split" && media ? "lg:col-span-7" : "")}>
           <Reveal delay={0.06}>
             <h1 className="display mt-4 max-w-[16ch] text-[length:var(--fs-h1)] md:mt-12">{nb(title)}</h1>
@@ -56,7 +57,7 @@ export function PageIntro({
         ) : null}
       </div>
       {variant === "plain" && media ? (
-        <div className="shell">
+        <div className="shell pb-[clamp(3.5rem,2.5rem+4vw,7rem)]">
           <div className="relative aspect-[21/9] w-full overflow-hidden bg-muted">
             <Image src={media.src} alt={media.alt} fill priority={media.priority} sizes="100vw" className="photo-grade object-cover" />
               <div aria-hidden className="photo-tint" />

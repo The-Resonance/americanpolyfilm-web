@@ -38,7 +38,7 @@ export default function InflatablesPage() {
           </p>
         </Reveal>
       </section>
-      <div className="shell pt-8 pb-[clamp(3.5rem,2.5rem+4vw,7rem)]">
+      <div className="shell pt-8">
         <p className="text-muted-foreground">We&apos;ll talk it through with you and send the film that best suits your application.</p>
       </div>
 
