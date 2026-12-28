@@ -86,10 +86,6 @@ export function DurometerDial({ tone = "paper", className }: { tone?: "paper" | 
           <dt className="num font-mono text-primary">95</dt>
           <dd>Tougher, with more puncture, abrasion and chemical resistance.</dd>
         </div>
-        <div className="grid grid-cols-[3rem_1fr] gap-3">
-          <dt className={cn("num font-mono", onInk ? "text-ink-foreground" : "text-foreground")}>D</dt>
-          <dd>Past 95 the scale switches to Shore D. We don&apos;t make Shore D film.</dd>
-        </div>
       </dl>
     </div>
   );

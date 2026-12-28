@@ -14,6 +14,12 @@ type Errors = Partial<Record<"name" | "email", string>>;
 const grades = ["Polyether", "Polyester", "Aliphatic", "Not sure yet"] as const;
 const projectTypes = ["New product", "Replacing a current film"] as const;
 const exposure = ["Indoor", "Outdoor", "Both"] as const;
+const unitSystems = ["Imperial", "Metric"] as const;
+// Paul, Dec 23: buyers can enter the numbers in metric.
+const units = {
+  Imperial: { thk: "mil", wid: "in", wt: "lb", thk2: "1 to 40 mil", thk2Long: "1 to 40 mil. A mil is a thousandth of an inch.", wid2: "Up to about 100 in", wid2Long: "Up to about 100 in." },
+  Metric: { thk: "µm", wid: "mm", wt: "kg", thk2: "25 µm to 1 mm", thk2Long: "25 microns to 1 mm.", wid2: "Up to about 2,500 mm", wid2Long: "Up to about 2,500 mm." },
+} as const;
 
 const MAX_FILE = 25 * 1024 * 1024;
 
@@ -34,6 +40,8 @@ export function SpecForm({ compact }: { compact?: boolean }) {
   const [project, setProject] = useState<string>("");
   const [where, setWhere] = useState<string>("");
   const [sample, setSample] = useState(true);
+  const [system, setSystem] = useState<string>("Imperial");
+  const u = units[system as keyof typeof units];
   const [ref, setRef] = useState("");
   const [rows, setRows] = useState<TicketRow[]>([]);
   const formRef = useRef<HTMLFormElement>(null);
@@ -60,10 +68,10 @@ export function SpecForm({ compact }: { compact?: boolean }) {
       return `${Number.isFinite(n) ? n.toLocaleString("en-US") : v} ${unit}`;
     };
     setRows([
-      { label: "Going into", value: field("application") || "Not described yet" },
-      { label: "Thickness", value: withUnit(field("thickness"), "mil") },
-      { label: "Width", value: withUnit(field("width"), "in") },
-      { label: "First order", value: withUnit(field("firstOrder"), "lb") },
+      { label: "Application", value: field("application") || "Not described yet" },
+      { label: "Thickness", value: withUnit(field("thickness"), u.thk) },
+      { label: "Width", value: withUnit(field("width"), u.wid) },
+      { label: "First order", value: withUnit(field("firstOrder"), u.wt) },
       { label: "Color", value: field("color") || "Open" },
       { label: "Hardness", value: withUnit(field("durometer"), "Shore A") },
       { label: "Sample", value: sample ? "Yes, please" : "Not this time" },
@@ -93,8 +101,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
         <h3 className="display text-[length:var(--step-4)]">Thanks. It&apos;s with the team.</h3>
         <SpecTicket className="mt-8" reference={ref} rows={rows} />
         <ul className="mt-10 flex flex-col gap-3 text-[1.0625rem] text-ink-muted">
-          <li>A person at American Polyfilm replies within one business day.</li>
-          <li>Your quote states the minimum, the price and the ship date.</li>
+          <li>Your quote states the minimum, the price and the lead time.</li>
           {sample ? <li>You asked for a sample. In-stock film ships within two business days.</li> : null}
           <li>
             Need it sooner? Call{" "}
@@ -135,12 +142,12 @@ export function SpecForm({ compact }: { compact?: boolean }) {
 
       <fieldset className="border-b border-border p-8 md:p-12">
         <legend className="sr-only">The film</legend>
-        <Step n="01" title="The film" hint="What it goes into matters more than a finished spec. Leave blank anything you don't know yet." />
+        <Step n="01" title="The film" hint="What the film needs to do matters more than a finished spec. Leave blank anything you don't know yet." />
         <div className="mt-8 grid gap-6">
           <TextArea
             id={`${id}-app`}
             name="application"
-            label="What's it going into?"
+            label="What will you use the film for?"
             placeholder={
               compact
                 ? "For example: a single use surgical drape that sits against skin and gets RF welded."
@@ -148,11 +155,12 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             }
           />
           {/* The full form carries John's longer helper lines (Dec 18), so it runs two columns; Home keeps its three. */}
+          <Choice legend="Units" name="units" options={unitSystems} value={system} onChange={setSystem} />
           <div className={cn("grid gap-6", compact ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
-            <NumberField id={`${id}-thk`} name="thickness" label="Thickness" unit="mil" hint={compact ? "1 to 40 mil" : "1 to 40 mil. A mil is a thousandth of an inch."} />
-            <NumberField id={`${id}-wid`} name="width" label="Width" unit="in" hint={compact ? "Up to about 100 in" : "Up to about 100 in."} />
+            <NumberField id={`${id}-thk`} name="thickness" label="Thickness" unit={u.thk} hint={compact ? u.thk2 : u.thk2Long} />
+            <NumberField id={`${id}-wid`} name="width" label="Width" unit={u.wid} hint={compact ? u.wid2 : u.wid2Long} />
             <div className={compact ? "" : "sm:col-span-2"}>
-              <NumberField id={`${id}-qty`} name="firstOrder" label="First order" unit="lb" hint={compact ? "About 1,500 to 2,000 lb" : "A standard run is about 1,500 to 2,000 lb. Just want a sample? Leave this blank."} />
+              <NumberField id={`${id}-qty`} name="firstOrder" label="First order" unit={u.wt} hint={compact ? "Leave blank for a sample" : "Just want a sample? Leave this blank."} />
             </div>
           </div>
           {/* Color and durometer, from the Dec 6 creative brief: for buyers who already know them. Optional. */}
@@ -172,7 +180,7 @@ export function SpecForm({ compact }: { compact?: boolean }) {
             <Choice legend="Grade" name="grade" options={grades} value={grade} onChange={setGrade} />
             <Choice legend="Indoor or outdoor" name="exposure" options={exposure} value={where} onChange={setWhere} />
             <div className="grid gap-6 sm:grid-cols-2">
-              <NumberField id={`${id}-yr`} name="yearly" label="Yearly estimate" unit="lb" />
+              <NumberField id={`${id}-yr`} name="yearly" label="Yearly estimate" unit={u.wt} />
               <TextField id={`${id}-need`} name="neededBy" label="Needed by" type="date" hint="The date you need film in hand." />
             </div>
           </div>
@@ -260,7 +268,6 @@ export function SpecForm({ compact }: { compact?: boolean }) {
               "Start your project"
             )}
           </button>
-          <p className="text-[0.875rem] text-muted-foreground">A person replies within one business day, not an auto reply.</p>
         </div>
       </fieldset>
     </form>

@@ -70,7 +70,7 @@ export default function CustomersPage() {
         </div>
       </Section>
 
-      <CtaBand title="Your product could be next." body="Send what you have. A person replies within one business day." action="Start your project" />
+      <CtaBand title="Your product could be next." body="Send us what you have and we'll start a conversation." action="Start your project" />
       <Related keys={["company", "outdoor", "medical"]} />
     </>
   );

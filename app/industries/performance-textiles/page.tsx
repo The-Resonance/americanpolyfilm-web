@@ -19,7 +19,7 @@ export default function TextilesPage() {
         crumbs={crumbs("industries")}
         question={pages.textiles.question}
         title="TPU film for laminating and bonding fabric."
-        lede="Film made to the thickness, width and hardness your line runs, from a U.S. supplier that ships samples in days, not weeks."
+        lede="Film made to the thickness, width and hardness your line requires, including waterproof breathable film."
         media={{ src: "/media/winder.webp", alt: "Film winding onto cores at the end of the line", priority: true }}
       />
 
@@ -28,7 +28,7 @@ export default function TextilesPage() {
           <SectionHeading
             className="lg:col-span-5"
             title={<>Ready to get started? <span className="text-muted-foreground">If you can answer these questions you&apos;re ready to reach out.</span></>}
-            intro="Come with answers and we can usually recommend a film on the first call — and ship you a sample within two days."
+            intro="Come with answers and we can usually recommend a film on the first call, and ship you a sample within two days."
           />
           <div className="lg:col-span-7">
             <BarList
@@ -46,7 +46,7 @@ export default function TextilesPage() {
       <Section>
         <p className="label mb-6 text-muted-foreground">Picking a film</p>
         <Statement>Yes, polyester TPU costs less. But will your product be washed, flexed or wet most of the time? Then polyether usually lasts longer.</Statement>
-        <p className="mt-8 text-[1.0625rem] text-muted-foreground">Not sure? We&apos;ll send both.</p>
+        <p className="mt-8 text-[1.0625rem] text-muted-foreground">Not sure? Ask us and we&apos;ll recommend one.</p>
       </Section>
 
       <Section tone="card">
@@ -57,13 +57,14 @@ export default function TextilesPage() {
           head={["Process", "Width", "Finish"]}
           rows={[
             ["Blown film", "Up to about 100 in, depending on thickness", "A slight sheen"],
-            ["Flat die film", "Up to 36 in", "Matte"],
+            ["Flat die film", "Up to 30 in", "Matte"],
           ]}
         />
       </Section>
 
       <Section>
-        <MediaSplit flip media={{ src: "/media/warehouse.webp", alt: "Rolls of film staged in the Branford warehouse" }}>
+        {/* Lizzie, Dec 23: the rotating stamp sits on this image */}
+        <MediaSplit flip badge media={{ src: "/media/warehouse.webp", alt: "Rolls of film staged in the Branford warehouse" }}>
           <p className="label text-muted-foreground">Made in the U.S.</p>
           <h2 className="display mt-5 text-[length:var(--step-4)]">Our film is made in the USA</h2>
           <p className="mt-6 text-[1.0625rem] leading-[1.65] text-muted-foreground">
@@ -72,7 +73,7 @@ export default function TextilesPage() {
         </MediaSplit>
       </Section>
 
-      <CtaBand title="Test it on your line." body="We'll match film to your fabric and bonding method, then ship samples within days." action="Request textile samples" />
+      <CtaBand title="Test it on your line." body="We'll offer our best match for your fabric and bonding method, then ship samples within days." action="Request textile samples" />
       <Related keys={["outdoor", "processing", "films"]} />
     </>
   );

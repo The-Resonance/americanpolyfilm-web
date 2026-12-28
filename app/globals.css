@@ -262,9 +262,11 @@ body.wireframe {
   --ink: #2b2b2b; --ink-foreground: #f2f2f2; --ink-muted: #b5b5b5; --ink-line: #444444;
   --ice: #ececec; --film: #cfcfcf; --ring: #2b2b2b;
 }
+/* The payment portal keeps the APi blue even in the wireframes (Lizzie and John, Dec 23). */
+body.wireframe .portal-link { --brand: #0077ff; }
 /* Hard coded tints (sky blue, pale blue) go gray too. Filter, not a token, so nothing is missed. */
 /* On each section, never on <main>: a filter on an ancestor would break the pinned scroll sections. */
-body.wireframe main > *:not(.pin-spacer):not(.keep-color), body.wireframe .pin-spacer > *, body.wireframe > footer, body.wireframe > section, body.wireframe > header { filter: grayscale(1); }
+body.wireframe main > *:not(.pin-spacer):not(.keep-color), body.wireframe .pin-spacer > *, body.wireframe > footer, body.wireframe > section, body.wireframe > header > *:not(.keep-color) { filter: grayscale(1); }
 /* Photos and video disappear; their frame becomes a labeled gray box. */
 body.wireframe main img, body.wireframe main video, body.wireframe footer img, body.wireframe footer video,
 body.wireframe > section img, body.wireframe > section video, body.wireframe [data-slot=sheet-content] img, body.wireframe header img { opacity: 0 !important; }

@@ -20,14 +20,15 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <div className="on-ink hidden bg-ink text-white md:block">
+      <div className="on-ink keep-color hidden bg-ink text-white md:block">
         <div className="shell flex h-9 items-center justify-end font-mono text-[0.6875rem] uppercase tracking-[0.06em]">
-          <div className="flex items-center gap-6">
+          <div className="flex h-full items-center gap-6">
             <a href={contact.phoneHref} className="num inline-flex items-center gap-2 text-white transition-colors hover:text-white/70">
               <Phone aria-hidden className="size-3" strokeWidth={1.75} />
               {contact.phone}
             </a>
-            <a href={contact.paymentPortal} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-white transition-colors hover:text-white/70">
+            {/* Lizzie and John, Dec 23: the portal stands out in color so it doesn't blend into the bar. */}
+            <a href={contact.paymentPortal} target="_blank" rel="noreferrer" className="portal-link inline-flex h-9 items-center gap-1 bg-brand px-3 text-white transition-colors hover:bg-brand/85">
               Payment portal
               <ArrowUpRight aria-hidden className="size-3" strokeWidth={1.75} />
             </a>

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export type ChecklistItem = { k: string; body: string; tip?: string };
 
 /**
- * The ten lines of a TPU film spec. Mark each one known or not yet, so nobody
+ * The twelve lines of a TPU film spec. Mark each one known or not yet, so nobody
  * mistakes a guess for a requirement. State lives on the page only.
  */
 export function ChecklistTool({ items }: { items: ChecklistItem[] }) {

@@ -7,6 +7,7 @@ import { Section } from "@/components/blocks/section";
 import { MediaSplit } from "@/components/blocks/media-split";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Related } from "@/components/blocks/related";
+import { VideoFeature } from "@/components/blocks/video-feature";
 
 export const metadata: Metadata = { title: "Quality and certification", description: pages.quality.question };
 
@@ -53,12 +54,14 @@ export default function QualityPage() {
         </MediaSplit>
       </Section>
 
+      {/* From the January shoot plan (John, Dec 16) */}
+      <VideoFeature title="The claims we make, and how we keep them." line="Each promise on the site, with how it actually works day to day." video="Video: Paul Cassella on the claims we make (90 s)" />
       <CtaBand
         title="The supplier packet."
-        body="Our ISO 9001:2015 certificate, a TDS and SDS for every grade, compliance letters and our supplier quality answers."
+        body="Our ISO 9001:2015 certificate and a TDS and SDS for every grade."
         action="Request our quality documents"
       />
-      <Related keys={["compare", "faq", "firstOrder"]} />
+      <Related keys={["compare", "faq", "howToOrder"]} />
     </>
   );
 }

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { ActionLink } from "@/components/site/action-link";
 
 type Option = { id: string; label: string };
-type Question = { id: "market" | "light" | "faces" | "breathe" | "feel"; title: string; help: string; options: Option[] };
+type Question = { id: "market" | "light" | "faces" | "breathe" | "feel"; title: string; help: string; options: Option[]; multi?: boolean };
 
 const questions: Question[] = [
   {
@@ -26,18 +26,19 @@ const questions: Question[] = [
   },
   {
     id: "light",
-    title: "Does it have to stay clear in sunlight?",
+    title: "Is the project for outdoor or indoor use?",
     help: "Some film yellows in sunlight over time. If it has to stay clear outdoors, that changes the grade.",
     options: [
-      { id: "clear-uv", label: "Yes, clear and outdoors" },
+      { id: "clear-uv", label: "Outdoors, and it has to stay clear" },
       { id: "outdoor", label: "Outdoors, but clarity doesn't matter" },
-      { id: "indoor", label: "No, it stays indoors" },
+      { id: "indoor", label: "Indoors" },
     ],
   },
   {
     id: "faces",
     title: "What does it have to stand up to?",
-    help: "Pick the one that worries you most.",
+    help: "Pick everything that applies.",
+    multi: true,
     options: [
       { id: "moisture", label: "Moisture, humidity or skin" },
       { id: "cold", label: "Cold, and staying flexible in it" },
@@ -67,7 +68,7 @@ const questions: Question[] = [
   },
 ];
 
-type Answers = Partial<Record<Question["id"], string>>;
+type Answers = Partial<Record<Exclude<Question["id"], "faces">, string>> & { faces?: string[] };
 
 const grades = {
   polyether: {
@@ -88,15 +89,19 @@ const grades = {
 function recommend(a: Answers) {
   let grade: keyof typeof grades = "polyether";
   const why: string[] = [];
+  const faces = a.faces ?? [];
   if (a.light === "clear-uv") {
     grade = "aliphatic";
     why.push("It has to stay clear in sunlight.");
-  } else if (a.faces === "chemical" || a.faces === "wear") {
+  } else if (faces.includes("chemical") || faces.includes("wear")) {
     grade = "polyester";
-    why.push(a.faces === "chemical" ? "It has to stand up to fuels, solvents or oils." : "Tearing, puncture and abrasion are the main risk.");
+    if (faces.includes("chemical")) why.push("It has to stand up to fuels, solvents or oils.");
+    if (faces.includes("wear")) why.push("Tearing, puncture and abrasion are a risk.");
+    if (faces.includes("moisture")) why.push("Polyester breaks down over time in high humidity, so ask about polyether too.");
   } else {
     grade = "polyether";
-    why.push(a.faces === "cold" ? "It has to stay flexible in the cold." : "It lives with moisture, humidity or skin.");
+    if (faces.includes("cold")) why.push("It has to stay flexible in the cold.");
+    if (faces.includes("moisture") || !faces.length) why.push("It lives with moisture, humidity or skin.");
   }
   if (a.market === "textile" && grade !== "polyester") why.push("For a fabric laminate, ask about polyester too: it makes the fabric weldable.");
 
@@ -117,7 +122,7 @@ function recommend(a: Answers) {
   const finish =
     a.market === "medical"
       ? "Clear or frosted is usual. If it's for medical packaging, ask about matte flat die film."
-      : "Clear, frosted or matte. Matte comes off the flat die line, up to 36 inches wide.";
+      : "Clear, frosted or matte. Matte comes off the flat die line, up to 30 inches wide.";
 
   return { grade: grades[grade], why, hardness, breathe, finish };
 }
@@ -135,7 +140,15 @@ export function FilmFinder() {
   const result = useMemo(() => (done ? recommend(answers) : null), [done, answers]);
   const q = questions[Math.min(step, questions.length - 1)];
 
+  const picked = (id: string) => (q.multi ? (answers.faces ?? []).includes(id) : answers[q.id as Exclude<Question["id"], "faces">] === id);
   const pick = (id: string) => {
+    if (q.multi) {
+      setAnswers((a) => {
+        const cur = a.faces ?? [];
+        return { ...a, faces: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] };
+      });
+      return;
+    }
     setAnswers((a) => ({ ...a, [q.id]: id }));
     setStep((s) => s + 1);
   };
@@ -168,22 +181,34 @@ export function FilmFinder() {
                   key={o.id}
                   type="button"
                   onClick={() => pick(o.id)}
-                  aria-pressed={answers[q.id] === o.id}
+                  aria-pressed={picked(o.id)}
                   className={cn(
                     " min-h-16 bg-background px-6 py-4 text-left text-[1.0625rem] font-medium shadow-[inset_0_0_0_1px_var(--input)] transition-[box-shadow,background-color,color,transform] duration-200 hover:bg-accent hover:shadow-[inset_0_0_0_1px_var(--brand)] active:scale-[0.99]",
-                    answers[q.id] === o.id && "bg-accent shadow-[inset_0_0_0_1.5px_var(--brand)]",
+                    picked(o.id) && "bg-accent shadow-[inset_0_0_0_1.5px_var(--brand)]",
                   )}
                 >
                   {o.label}
                 </button>
               ))}
             </div>
-            {step > 0 ? (
-              <button type="button" onClick={() => setStep((s) => s - 1)} className="mt-8 inline-flex items-center gap-2 font-medium text-muted-foreground transition-colors hover:text-foreground">
-                <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
-                Back
-              </button>
-            ) : null}
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 empty:hidden">
+              {q.multi ? (
+                <button
+                  type="button"
+                  disabled={!(answers.faces ?? []).length}
+                  onClick={() => setStep((s) => s + 1)}
+                  className="inline-flex h-12 items-center bg-primary px-6 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-primary-foreground transition-opacity disabled:opacity-40"
+                >
+                  Next
+                </button>
+              ) : null}
+              {step > 0 ? (
+                <button type="button" onClick={() => setStep((s) => s - 1)} className="inline-flex items-center gap-2 font-medium text-muted-foreground transition-colors hover:text-foreground">
+                  <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
+                  Back
+                </button>
+              ) : null}
+            </div>
           </motion.fieldset>
         ) : result ? (
           <motion.div key="result" {...anim} className="mt-10 md:mt-14" role="status">

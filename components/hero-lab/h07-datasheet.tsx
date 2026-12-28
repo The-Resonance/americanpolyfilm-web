@@ -7,7 +7,7 @@ const rows = [
   ["Material", "TPU film, Shore A"],
   ["Thickness", "1 to 40 mil"],
   ["Width", "Up to 100 in, blown"],
-  ["Flat die", "Up to 36 in, matte"],
+  ["Flat die", "Up to 30 in, matte"],
   ["Color", "Clear or matched"],
   ["Samples", "Ship in 2 days"],
   ["Made in", "Branford, CT"],

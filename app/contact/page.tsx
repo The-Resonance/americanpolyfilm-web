@@ -9,6 +9,7 @@ import { Reveal } from "@/components/site/reveal";
 import Link from "next/link";
 import { Note } from "@/components/blocks/note";
 import { Confirm } from "@/components/wireframe/confirm";
+import { VideoFeature } from "@/components/blocks/video-feature";
 
 export const metadata: Metadata = { title: "Contact", description: pages.contact.question };
 
@@ -23,8 +24,8 @@ export default function ContactPage() {
       <PageIntro
         crumbs={crumbs()}
         question={pages.contact.question}
-        title="Call us, and a person picks up."
-        lede="For a quote, send your spec through the form. Our team replies within one business day. For anything else, call or email and you'll reach someone in our Branford building."
+        title="Call us, email us, fill out a form."
+        lede="We'll be there to respond, from your first inquiry through your production run."
       />
 
       <section className="bg-card">
@@ -90,7 +91,9 @@ export default function ContactPage() {
           ))}
         </ul>
       </Section>
-      <Related keys={["company", "firstOrder", "pricing"]} />
+      {/* From the January shoot plan (John, Dec 16) */}
+      <VideoFeature title="What happens after you reach out." line="A real person reads your inquiry, and you'll know quickly if we're a fit." video="Video: Lizzie on what happens after you reach out (30 s)" />
+      <Related keys={["company", "howToOrder", "faq"]} />
     </>
   );
 }

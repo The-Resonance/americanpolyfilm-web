@@ -25,7 +25,7 @@ const materials: { name: string; ours?: boolean; best: string; rows: Record<(typ
     rows: {
       "Stretch and recovery": "Stretches and comes back to shape.",
       Toughness: "High abrasion, tear and puncture resistance.",
-      "Welding and sealing": "Heat and radio frequency (RF) welds. Polyether welds easily.",
+      "Welding and sealing": "Heat, radio frequency (RF) and ultrasonic welds. Polyether welds easily.",
       Breathability: "Breathable grades let vapor out. Barrier grades keep it in.",
       "How it stays flexible": "Flexible by its chemistry, with no plasticizer added.",
     },
@@ -34,11 +34,11 @@ const materials: { name: string; ours?: boolean; best: string; rows: Record<(typ
     name: "Flexible PVC",
     best: "Low cost parts where plasticizers aren't a concern.",
     rows: {
-      "Stretch and recovery": "Flexible, with less recovery than TPU.",
+      "Stretch and recovery": "Flexible, with less recovery and less low temperature flexibility than TPU.",
       Toughness: "Moderate.",
       "Welding and sealing": "RF welds well.",
       Breathability: "A barrier.",
-      "How it stays flexible": "Added plasticizers improve flexibility.",
+      "How it stays flexible": "Added plasticizers, which leach out and make PVC brittle over time.",
     },
   },
   {
@@ -56,9 +56,9 @@ const materials: { name: string; ours?: boolean; best: string; rows: Record<(typ
     name: "Polyethylene",
     best: "Low cost moisture barriers and\u00a0packaging.",
     rows: {
-      "Stretch and recovery": "Stretches, but doesn't fully recover.",
+      "Stretch and recovery": "Flexible, but not elastic.",
       Toughness: "Lower abrasion resistance than TPU.",
-      "Welding and sealing": "Heat seals well.",
+      "Welding and sealing": "Heat seals, but is notoriously difficult to bond.",
       Breathability: "A good moisture barrier.",
       "How it stays flexible": "Flexible by its chemistry.",
     },
@@ -143,15 +143,14 @@ export default function TpuVsOtherPage() {
             <ul className="mt-8 grid gap-4 text-[1.0625rem] leading-[1.6]">
               <li>The film flexes, stretches or gets handled, and has to keep its shape.</li>
               <li>It sits against skin, or has to breathe.</li>
-              <li>It gets heat or RF welded into a bag, bladder or seam.</li>
-              <li>Your program wants to avoid plasticizers.</li>
+              <li>It gets heat, RF or ultrasonic welded into a bag, bladder or seam.</li>
+              <li>Your program wants to avoid plasticizers. TPU is the go to replacement for PVC.</li>
             </ul>
           </Reveal>
           <Reveal delay={0.06}>
             <SectionHeading title="When another choice makes sense." />
             <ul className="mt-8 grid gap-4 text-[1.0625rem] leading-[1.6] text-muted-foreground">
               <li>You need PVC or polyethylene film. We don&apos;t make either.</li>
-              <li>The part needs Shore D hardness. We work on the Shore A scale only.</li>
               <li>You need adhesive backed or lined film. We&apos;ll name partners who do it.</li>
             </ul>
           </Reveal>
